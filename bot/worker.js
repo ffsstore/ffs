@@ -40,7 +40,7 @@ async function hookSecret(env) {
 }
 
 // ---------- счётчики товаров (D1, привязка DB) ----------
-const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET,POST,OPTIONS', 'access-control-allow-headers': 'content-type' };
+const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET,POST,OPTIONS', 'access-control-allow-headers': 'content-type, x-api-key' };
 const json = (o, st = 200, extra = {}) => new Response(JSON.stringify(o), { status: st, headers: { 'content-type': 'application/json', ...CORS, ...extra } });
 
 async function hmac(key, data) {
@@ -298,9 +298,11 @@ async function saveP(env, P, sha, message) {
 function parseItem(text, P) {
   const parts = text.replace(/^\/add(@\w+)?\s*/i, '').split('|').map(s => s.trim());
   if (parts.length < 3) return null;
-  let [title, size, bynS, rubS] = parts;
+  let [title, size, bynS, rubS, kztS] = parts;
   const flags = parts.join(' ').toLowerCase().replace(/ё/g, 'е');   // метки можно писать где угодно, даже без «|»
-  const byn = parseInt(bynS, 10), rub = parseInt((String(rubS || '').match(/\d[\d\s]*/) || ['0'])[0].replace(/\s/g, ''), 10) || 0;
+  const byn = parseInt(bynS, 10);
+  const rub = parseInt((String(rubS || '').match(/\d[\d\s]*/) || ['0'])[0].replace(/\s/g, ''), 10) || 0;
+  const kzt = parseInt((String(kztS || '').match(/^\s*(\d[\d\s]*)/) || ['', '0'])[1].replace(/\s/g, ''), 10) || 0;
   const SZ = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'];
   const rg = String(size).toUpperCase().replace(/XXL/g, '2XL').match(/^(\d?X{0,1}[SML]|\dXL|XL)\s*[-–—]\s*(\d?X{0,1}[SML]|\dXL|XL)$/);
   if (rg && SZ.includes(rg[1]) && SZ.includes(rg[2])) size = SZ.slice(SZ.indexOf(rg[1]), SZ.indexOf(rg[2]) + 1).join(' / ');
@@ -324,21 +326,30 @@ function parseItem(text, P) {
   }
   Object.assign(o, { size, byn });
   if (rub) o.rub = rub;
-  o.stock = /под заказ/.test(flags) ? 'Под заказ' : 'В наличии';
-  if (o.stock === 'Под заказ') o.sup = true;
-  else if (o.cat === 'boots') o.ship = 'warehouse'; // бутсы в наличии: доставка 4–10 дней
+  if (kzt) o.kzt = kzt;
+  const warehouse = /(?:доставка\s+)?со\s+склада/.test(flags);
+  if (warehouse) {
+    o.stock = 'В наличии';
+    o.ship = 'warehouse';
+  } else if (/под заказ/.test(flags)) {
+    o.stock = 'Под заказ';
+    o.sup = true;
+  } else {
+    o.stock = 'В наличии';
+    if (o.cat === 'boots') o.ship = 'warehouse'; // бутсы в наличии: доставка 4–10 дней
+  }
   return o;
 }
 const say = (env, chat, text, extra = {}) => tg(env, 'sendMessage', { chat_id: chat, text, parse_mode: 'HTML', disable_web_page_preview: true, ...extra });
 const HELP =
   '🛠 <b>Добавить товар</b>\n' +
   '1. Пришли сюда фото (по одному или альбомом). Первое фото будет главным.\n' +
-  '2. Отправь строку:\n<code>/add Название | Размер | BYN | ₽ | метки</code>\n\n' +
+  '2. Отправь строку:\n<code>/add Название | Размер | BYN | ₽ | ₸ | метки</code>\n\n' +
   'Примеры:\n<code>/add Челси 19/20 третья Ковачич 17 | S | 75 | 2690</code>\n' +
-  '<code>/add Арсенал 26/27 домашняя | M | 50 | 1890 | игровая</code>\n' +
+  '<code>/add Арсенал 26/27 домашняя | M | 50 | 1890 | 9500 | игровая</code>\n' +
   '<code>/add Nike Phantom GT2 Elite FG | 42.5 (27 см) | 360 | 11490 | оригинал б/у</code>\n\n' +
-  'Метки (необязательно): игровая, оригинал, под заказ, б/у, длинный рукав. ₽ можно не писать — посчитается по курсу.\n\n' +
-  '<b>Другое:</b>\n/photos 12 — заменить фото у товара (сначала пришли фото)\n/list — последние товары с номерами\n/sold 45 — убрать проданный товар\n/price 45 70 2490 — новая цена (BYN и ₽)\n/cancel — сбросить присланные фото\n/users — сколько пользователей у бота';
+  'Метки (необязательно): игровая, оригинал, под заказ, доставка со склада, б/у, длинный рукав. ₽ и ₸ можно не писать — ₽ посчитается по курсу.\n\n' +
+  '<b>Другое:</b>\n/photos 12 — заменить фото у товара (сначала пришли фото)\n/list — последние товары с номерами\n/sold 45 — убрать проданный товар\n/price 45 70 2490 15000 — новая цена (BYN, ₽, ₸)\n/cancel — сбросить присланные фото\n/users — сколько пользователей у бота';
 
 async function download(env, ph, prefix) {
   const out = [];
@@ -377,11 +388,13 @@ async function adminCmd(env, msg) {
       return true;
     }
     if (/^\/price/.test(text)) {
-      const [, idS, bynS, rubS] = text.split(/\s+/), p = P.find(x => x.id === parseInt(idS, 10));
-      if (!p || !parseInt(bynS, 10)) { await say(env, chat, '❌ Формат: <code>/price 45 70 2490</code> (номер, BYN, ₽)'); return true; }
-      p.byn = parseInt(bynS, 10); if (parseInt(rubS, 10)) p.rub = parseInt(rubS, 10); else delete p.rub;
+      const [, idS, bynS, rubS, kztS] = text.split(/\s+/), p = P.find(x => x.id === parseInt(idS, 10));
+      if (!p || !parseInt(bynS, 10)) { await say(env, chat, '❌ Формат: <code>/price 45 70 2490 15000</code> (номер, BYN, ₽, ₸)'); return true; }
+      p.byn = parseInt(bynS, 10);
+      if (parseInt(rubS, 10)) p.rub = parseInt(rubS, 10); else delete p.rub;
+      if (parseInt(kztS, 10)) p.kzt = parseInt(kztS, 10); else delete p.kzt;
       await saveP(env, P, sha, 'Цена: ' + p.title);
-      await say(env, chat, '✅ Новая цена у <b>' + esc(p.title) + '</b>: ' + p.byn + ' BYN' + (p.rub ? ' / ' + p.rub + ' ₽' : ''));
+      await say(env, chat, '✅ Новая цена у <b>' + esc(p.title) + '</b>: ' + p.byn + ' BYN' + (p.rub ? ' / ' + p.rub + ' ₽' : '') + (p.kzt ? ' / ' + p.kzt + ' ₸' : ''));
       return true;
     }
     if (/^\/photos/.test(text)) {
@@ -412,7 +425,8 @@ async function adminCmd(env, msg) {
     await saveWithImgs(env, imgs, [o, ...fresh.P].sort((a, b) => b.id - a.id), 'Добавлен: ' + o.title);
     await d.prepare('DELETE FROM draft WHERE uid=?').bind(chat).run();
     const rows = [['Категория', o.cat === 'boots' ? 'Бутсы' : 'Джерси'], ['Клуб', o.club], ['Лига', o.league], ['Тип', o.era], ['Версия', o.version],
-      ['Размер', o.size], ['Цена', o.byn + ' BYN' + (o.rub ? ' / ' + o.rub + ' ₽' : ' (₽ по курсу)')], ['Наличие', o.stock], ['Оригинал/реплика', o.auth === 'original' ? 'Оригинал' : 'Реплика']]
+      ['Размер', o.size], ['Цена', o.byn + ' BYN' + (o.rub ? ' / ' + o.rub + ' ₽' : ' (₽ по курсу)') + (o.kzt ? ' / ' + o.kzt + ' ₸' : '')],
+      ['Наличие', o.ship === 'warehouse' ? o.stock + ' (доставка со склада)' : o.stock], ['Оригинал/реплика', o.auth === 'original' ? 'Оригинал' : 'Реплика']]
       .filter(r => r[1]).map(r => r[0] + ': ' + esc(r[1])).join('\n');
     await say(env, chat, '✅ <b>Добавлено на сайт</b> (номер ' + o.id + ')\n' + esc(o.title) + '\n\n' + rows + '\n\nПоявится через 1–2 минуты. Ошибся — /sold ' + o.id + ' и добавь заново.',
       { reply_markup: appBtn('👀 Посмотреть', '?p=' + o.id) });
@@ -495,6 +509,53 @@ async function handle(env, update) {
   });
 }
 
+function decodeBase64Img(b64Str, prefix, index) {
+  const m = String(b64Str).match(/^data:image\/(webp|png|jpe?g);base64,([\s\S]+)$/i);
+  let ext = 'jpg', raw = String(b64Str);
+  if (m) {
+    ext = m[1].toLowerCase() === 'jpeg' ? 'jpg' : m[1].toLowerCase();
+    raw = m[2];
+  }
+  const bytes = unb64(raw);
+  if (!m && bytes.length >= 12) {
+    if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) ext = 'png';
+    else if (bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+             bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) ext = 'webp';
+  }
+  return { path: `${prefix}_${index + 1}.${ext}`, bytes };
+}
+
+async function sniperAdd(env, request) {
+  const apiKey = request.headers.get('X-API-Key');
+  if (!env.SNIPER_API_KEY || apiKey !== env.SNIPER_API_KEY) {
+    return json({ ok: false, error: 'Unauthorized' }, 401);
+  }
+  if (!env.GH_TOKEN) return json({ ok: false, error: 'GH_TOKEN not configured' }, 500);
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body.text !== 'string' || !Array.isArray(body.images) || !body.images.length) {
+    return json({ ok: false, error: 'Invalid payload: text and images[] required' }, 400);
+  }
+  try {
+    const { P } = await loadP(env);
+    const o = parseItem(body.text, P);
+    if (!o) return json({ ok: false, error: 'Could not parse text' }, 400);
+    const bodyKzt = parseInt(body.priceKzt ?? body.kzt, 10) || 0;
+    if (!o.kzt && bodyKzt) o.kzt = bodyKzt;
+    const prefix = 'img/p' + o.id + '_' + Date.now().toString(36);
+    let imgs;
+    try {
+      imgs = body.images.map((b, i) => decodeBase64Img(b, prefix, i));
+    } catch {
+      return json({ ok: false, error: 'Invalid base64 in images' }, 400);
+    }
+    o.photos = imgs.map(f => f.path);
+    await saveWithImgs(env, imgs, [o, ...P].sort((a, b) => b.id - a.id), 'Добавлен: ' + o.title);
+    return json({ ok: true, id: o.id, title: o.title });
+  } catch (e) {
+    return json({ ok: false, error: e.message }, 500);
+  }
+}
+
 export default {
   async scheduled(event, env, ctx) { ctx.waitUntil(cron(env)); },
   async fetch(request, env, ctx) {
@@ -502,6 +563,7 @@ export default {
     if (!env.BOT_TOKEN) return new Response('Не задан секрет BOT_TOKEN', { status: 500 });
 
     if (request.method === 'OPTIONS') return new Response(null, { headers: CORS });
+    if (request.method === 'POST' && url.pathname === '/api/sniper-add') return sniperAdd(env, request);
     if (request.method === 'GET' && url.pathname.startsWith('/img/')) return serveImg(env, request, ctx, url.pathname.slice(1));
     if (['/stats', '/track', '/sub', '/mysubs'].includes(url.pathname)) {
       if (!env.DB) return json({ ok: false, reason: 'no DB binding' }, 503);
