@@ -1,0 +1,2413 @@
+<?xml version="1.0" encoding="utf-8"?>
+<yml_catalog date="2026-12-10 06:49">
+  <shop>
+    <name>FootballFitStore</name>
+    <company>FootballFitStore</company>
+    <url>https://t.me/FootballFitStore_Bot</url>
+    <currencies>
+      <currency id="RUB" rate="1"/>
+    </currencies>
+    <categories>
+      <category id="1">Джерси в наличии</category>
+      <category id="2">Джерси под заказ</category>
+      <category id="3">Бутсы в наличии</category>
+      <category id="4">Бутсы под заказ</category>
+    </categories>
+    <offers>
+      <offer id="128" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_128</url>
+        <name>Adidas Copa Pure 2 Elite FG</name>
+        <price>6790</price>
+        <oldprice>9290</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-128</vendorCode>
+        <vendor>Adidas</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p128_mwg3mpee_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p128_mwg3mpee_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p128_mwg3mpee_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p128_mwg3mpee_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p128_mwg3mpee_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Adidas Copa Pure 2 Elite FG
+• Размеры: 42.5 ( 27 см )
+• Покрытие: FG (натуральный газон)
+• Состояние: Б/у
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">42.5 ( 27 см )</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="127" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_127</url>
+        <name>Puma Future Z 1.4 FG</name>
+        <price>9790</price>
+        <oldprice>12290</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-127</vendorCode>
+        <vendor>Puma</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p127_mwg3jbr3_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p127_mwg3jbr3_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p127_mwg3jbr3_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p127_mwg3jbr3_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p127_mwg3jbr3_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Puma Future Z 1.4 FG
+• Размеры: 40 ( 25.5 см )
+• Покрытие: FG (натуральный газон)
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">40 ( 25.5 см )</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="126" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_126</url>
+        <name>Adidas Copa 19+ FG</name>
+        <price>12690</price>
+        <oldprice>15190</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-126</vendorCode>
+        <vendor>Adidas</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p126_mwg3g64q_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p126_mwg3g64q_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p126_mwg3g64q_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p126_mwg3g64q_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p126_mwg3g64q_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Adidas Copa 19+ FG
+• Размеры: 42 ( 26.5 см )
+• Покрытие: FG (натуральный газон)
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">42 ( 26.5 см )</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="125" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_125</url>
+        <name>Джерси Барселона 03/04 Домашняя Иньеста 14</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-125</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p125_mwdckw5j_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p125_mwdckw5j_2.jpg</picture>
+        <description>Футбольная джерси Барселона 03/04 Домашняя Иньеста 14
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="124" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_124</url>
+        <name>Джерси Барселона 10/11 Гостевая Давид Вилья 7</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-124</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p124_mwdckk7g_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p124_mwdckk7g_2.jpg</picture>
+        <description>Футбольная джерси Барселона 10/11 Гостевая Давид Вилья 7
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="123" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_123</url>
+        <name>Джерси Барселона 14/15 Гостевая Неймар 11</name>
+        <price>3490</price>
+        <oldprice>4490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-123</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p123_mwdcbjtx_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p123_mwdcbjtx_2.jpg</picture>
+        <description>Футбольная джерси Барселона 14/15 Гостевая Неймар 11
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Длинный
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="122" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_122</url>
+        <name>Джерси Барселона 04/05 Домашняя Месси10</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-122</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p122_mwdc8xgx_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p122_mwdc8xgx_2.jpg</picture>
+        <description>Футбольная джерси Барселона 04/05 Домашняя Месси10
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="121" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_121</url>
+        <name>Джерси Барселона 03/04 Домашняя Луис Энрике 21</name>
+        <price>3490</price>
+        <oldprice>4490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-121</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p121_mwdc58qb_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p121_mwdc58qb_2.jpg</picture>
+        <description>Футбольная джерси Барселона 03/04 Домашняя Луис Энрике 21
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="120" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_120</url>
+        <name>Джерси Лацио 14/15 Домашняя</name>
+        <price>1990</price>
+        <oldprice>2990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-120</vendorCode>
+        <vendor>Лацио</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p120_mwcckx2d_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p120_mwcckx2d_2.jpg</picture>
+        <description>Футбольная джерси Лацио 14/15 Домашняя
+• Размеры: XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">XL</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="119" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_119</url>
+        <name>Джерси Ливерпуль 20/21 Домашняя Тьяго Алькантра 6</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-119</vendorCode>
+        <vendor>Ливерпуль</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p119_mwccjbpx_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p119_mwccjbpx_2.jpg</picture>
+        <description>Футбольная джерси Ливерпуль 20/21 Домашняя Тьяго Алькантра 6
+• Размеры: M
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Современные
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">M</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="118" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_118</url>
+        <name>Джерси Интер Милан 19/20 Домашняя</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-118</vendorCode>
+        <vendor>Интер</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p118_mwccfxgr_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p118_mwccfxgr_2.jpg</picture>
+        <description>Футбольная джерси Интер Милан 19/20 Домашняя
+• Размеры: M
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">M</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="117" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_117</url>
+        <name>Джерси ПСЖ 19/20 Гостевая</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-117</vendorCode>
+        <vendor>ПСЖ</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p117_mwcce7z7_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p117_mwcce7z7_2.jpg</picture>
+        <description>Футбольная джерси ПСЖ 19/20 Гостевая
+• Размеры: L
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">L</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="116" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_116</url>
+        <name>Джерси Реал Мадрид 19/20 Третья</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-116</vendorCode>
+        <vendor>Реал Мадрид</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p116_mwccdg3p_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p116_mwccdg3p_2.jpg</picture>
+        <description>Футбольная джерси Реал Мадрид 19/20 Третья
+• Размеры: M/L/XL
+• Версия: Игровая
+• Рукав: Длинный
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">M/L/XL</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="115" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_115</url>
+        <name>Джерси Бавария 19/20 Гостевая</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-115</vendorCode>
+        <vendor>Бавария</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p115_mwcccv1c_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p115_mwcccv1c_2.jpg</picture>
+        <description>Футбольная джерси Бавария 19/20 Гостевая
+• Размеры: M/L/XL
+• Версия: Фанатская
+• Рукав: Длинный
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">M/L/XL</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="114" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_114</url>
+        <name>Джерси Атлетико Мадрид 04/05 Домашняя Торрес 9</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-114</vendorCode>
+        <vendor>Атлетико Мадрид</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p114_mwccbtn0_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p114_mwccbtn0_2.jpg</picture>
+        <description>Футбольная джерси Атлетико Мадрид 04/05 Домашняя Торрес 9
+• Размеры: S
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="112" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_112</url>
+        <name>Джерси Португалия 16/18 гостевая Нани 17</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-112</vendorCode>
+        <vendor>Португалия</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p112_mwcc2qe8_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p112_mwcc2qe8_2.jpg</picture>
+        <description>Футбольная джерси Португалия 16/18 гостевая Нани 17
+• Размеры: S
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="111" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_111</url>
+        <name>Джерси Аталанта 24/25 Домашняя Скамакка 90</name>
+        <price>1990</price>
+        <oldprice>2990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-111</vendorCode>
+        <vendor>Аталанта</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p111_mwcc0in5_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p111_mwcc0in5_2.jpg</picture>
+        <description>Футбольная джерси Аталанта 24/25 Домашняя Скамакка 90
+• Размеры: S
+• Версия: Игровая
+• Рукав: Короткий
+• Эпоха: Современные
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="110" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_110</url>
+        <name>Джерси Манчестер Юнайтед 18/19 Гостевая</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-110</vendorCode>
+        <vendor>Манчестер Юнайтед</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p110_mwcbxsgq_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p110_mwcbxsgq_2.jpg</picture>
+        <description>Футбольная джерси Манчестер Юнайтед 18/19 Гостевая
+• Размеры: L
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">L</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="108" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_108</url>
+        <name>Джерси Барселона 10/11 Домашняя Месси 10</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-108</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p108_mwc5okbr_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p108_mwc5okbr_2.jpg</picture>
+        <description>Футбольная джерси Барселона 10/11 Домашняя Месси 10
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="107" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_107</url>
+        <name>Джерси Барселона 14/15 Домашняя Суарес 9</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-107</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p107_mwc5ni75_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p107_mwc5ni75_2.jpg</picture>
+        <description>Футбольная джерси Барселона 14/15 Домашняя Суарес 9
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="106" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_106</url>
+        <name>Джерси Барселона 20/21 Домашняя Де Йонг 21</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-106</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p106_mwc4xpsy_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p106_mwc4xpsy_2.jpg</picture>
+        <description>Футбольная джерси Барселона 20/21 Домашняя Де Йонг 21
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Современные
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="105" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_105</url>
+        <name>Джерси Барселона 12/13 Домашняя Пуйоль 5</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-105</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p105_mwc4v40p_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p105_mwc4v40p_2.jpg</picture>
+        <description>Футбольная джерси Барселона 12/13 Домашняя Пуйоль 5
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="104" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_104</url>
+        <name>Джерси Барселона 1998/00 Гостевая Ривалдо 11</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-104</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p104_mwc4t6b4_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p104_mwc4t6b4_2.jpg</picture>
+        <description>Футбольная джерси Барселона 1998/00 Гостевая Ривалдо 11
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Современные
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="103" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_103</url>
+        <name>Джерси Барселона 1998/00 Домашняя Ривалдо 11</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-103</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p103_mwc44vws_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p103_mwc44vws_2.jpg</picture>
+        <description>Футбольная джерси Барселона 1998/00 Домашняя Ривалдо 11
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Современные
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="102" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_102</url>
+        <name>Джерси Барселона 11/12 Гостевая Иньеста 8</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-102</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p102_mwc3vng3_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p102_mwc3vng3_2.jpg</picture>
+        <description>Футбольная джерси Барселона 11/12 Гостевая Иньеста 8
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="101" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_101</url>
+        <name>Джерси Барселона 11/12 Домашняя Иньеста</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-101</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p101_mwc3ukdp_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p101_mwc3ukdp_2.jpg</picture>
+        <description>Футбольная джерси Барселона 11/12 Домашняя Иньеста
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="100" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_100</url>
+        <name>Джерси Барселона 07/08 Домашняя Анри</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-100</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p100_mwc3pwtm_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p100_mwc3pwtm_2.jpg</picture>
+        <description>Футбольная джерси Барселона 07/08 Домашняя Анри
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="97" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_97</url>
+        <name>Джерси Атлетико Мадрид 04/05 Гостевая</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-97</vendorCode>
+        <vendor>Атлетико Мадрид</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p97_mwbvctpe_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p97_mwbvctpe_2.jpg</picture>
+        <description>Футбольная джерси Атлетико Мадрид 04/05 Гостевая
+• Размеры: L
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">L</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="96" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_96</url>
+        <name>Джерси Бразилия 02/04 Домашняя Ривалдо 10</name>
+        <price>2690</price>
+        <oldprice>3690</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-96</vendorCode>
+        <vendor>Бразилия</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p96_mwbvazp7_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p96_mwbvazp7_2.jpg</picture>
+        <description>Футбольная джерси Бразилия 02/04 Домашняя Ривалдо 10
+• Размеры: S
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="94" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_94</url>
+        <name>Джерси Португалия 2002 Гостевая</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-94</vendorCode>
+        <vendor>Португалия</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p94_mwbv9cx9_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p94_mwbv9cx9_2.jpg</picture>
+        <description>Футбольная джерси Португалия 2002 Гостевая
+• Размеры: M
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Современные
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">M</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="92" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_92</url>
+        <name>Джерси Монако 17/18 Домашняя 9 Фалькао</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-92</vendorCode>
+        <vendor>Монако</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p92_mwbv7zhp_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p92_mwbv7zhp_2.jpg</picture>
+        <description>Футбольная джерси Монако 17/18 Домашняя 9 Фалькао
+• Размеры: L
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">L</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="89" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_89</url>
+        <name>Джерси Барселона 13/14 Домашняя Неймар 11</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-89</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p89_mwaijxw5_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p89_mwaijxw5_2.jpg</picture>
+        <description>Футбольная джерси Барселона 13/14 Домашняя Неймар 11
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="88" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_88</url>
+        <name>Джерси Барселона 19/20 Домашняя Дембеле 11</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-88</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p88_mwaiikcy_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p88_mwaiikcy_2.jpg</picture>
+        <description>Футбольная джерси Барселона 19/20 Домашняя Дембеле 11
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="87" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_87</url>
+        <name>Джерси Барселона 07/08 Домашняя Месси 19</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-87</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p87_mwaigwdf_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p87_mwaigwdf_2.jpg</picture>
+        <description>Футбольная джерси Барселона 07/08 Домашняя Месси 19
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="86" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_86</url>
+        <name>Джерси Барселона 08/10 Гостевая Месси 10</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-86</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p86_mwaif2ih_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p86_mwaif2ih_2.jpg</picture>
+        <description>Футбольная джерси Барселона 08/10 Гостевая Месси 10
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="84" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_84</url>
+        <name>Джерси Барселона 13/15 Гостевая Месси 10</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-84</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p84_mwaiak38_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p84_mwaiak38_2.jpg</picture>
+        <description>Футбольная джерси Барселона 13/15 Гостевая Месси 10
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="83" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_83</url>
+        <name>Джерси Барселона 11/12 Домашняя Месси 10</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-83</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p83_mw7uoqhn_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p83_mw7uoqhn_2.jpg</picture>
+        <description>Футбольная джерси Барселона 11/12 Домашняя Месси 10
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="82" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_82</url>
+        <name>Джерси Барселона 12/13 Гостевая Месси 10</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-82</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p82_mw7u5abf_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p82_mw7u5abf_2.jpg</picture>
+        <description>Футбольная джерси Барселона 12/13 Гостевая Месси 10
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="81" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_81</url>
+        <name>Джерси Барселона 19/20 Домашняя Месси 10</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-81</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p81_mw7ts2vj_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p81_mw7ts2vj_2.jpg</picture>
+        <description>Футбольная джерси Барселона 19/20 Домашняя Месси 10
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="80" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_80</url>
+        <name>Джерси Арсенал 17/18 Рэмси 8</name>
+        <price>2190</price>
+        <oldprice>3190</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-80</vendorCode>
+        <vendor>Арсенал</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p80_mw7m3113_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p80_mw7m3113_2.jpg</picture>
+        <description>Футбольная джерси Арсенал 17/18 Рэмси 8
+• Размеры: L
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">L</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="79" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_79</url>
+        <name>Джерси Интер Милан 12/13 Гостевая</name>
+        <price>1990</price>
+        <oldprice>2990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-79</vendorCode>
+        <vendor>Интер</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p79_mw7lwsuc_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p79_mw7lwsuc_2.jpg</picture>
+        <description>Футбольная джерси Интер Милан 12/13 Гостевая
+• Размеры: S
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="78" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_78</url>
+        <name>Джерси Тоттенхэм 19/20 домашняя</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-78</vendorCode>
+        <vendor>Тоттенхэм</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p78_mw7liv79_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p78_mw7liv79_2.jpg</picture>
+        <description>Футбольная джерси Тоттенхэм 19/20 домашняя
+• Размеры: L
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">L</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="77" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_77</url>
+        <name>Джерси Интер гостевая 18/19</name>
+        <price>2190</price>
+        <oldprice>3190</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-77</vendorCode>
+        <vendor>Интер</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p77_mw7lcjjb_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p77_mw7lcjjb_2.jpg</picture>
+        <description>Футбольная джерси Интер гостевая 18/19
+• Размеры: S
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="76" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_76</url>
+        <name>Джерси Турция Домашняя 20/21</name>
+        <price>1990</price>
+        <oldprice>2990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-76</vendorCode>
+        <vendor>Турция Домашняя</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p76_mw7l302m_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p76_mw7l302m_2.jpg</picture>
+        <description>Футбольная джерси Турция Домашняя 20/21
+• Размеры: 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Современные
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">2XL</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="75" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_75</url>
+        <name>Джерси Бразилия 04/05</name>
+        <price>1990</price>
+        <oldprice>2990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-75</vendorCode>
+        <vendor>Бразилия</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p75_mw7ksru3_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p75_mw7ksru3_2.jpg</picture>
+        <description>Футбольная джерси Бразилия 04/05
+• Размеры: L
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">L</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="74" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_74</url>
+        <name>Джерси Бавария домашняя 19/20 Перишич 14</name>
+        <price>1990</price>
+        <oldprice>2990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-74</vendorCode>
+        <vendor>Бавария</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p74_mw7kmyhp_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p74_mw7kmyhp_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p74_mw7kmyhp_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p74_mw7kmyhp_4.jpg</picture>
+        <description>Футбольная джерси Бавария домашняя 19/20 Перишич 14
+• Размеры: M
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">M</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="73" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_73</url>
+        <name>Джерси Валенсия 06/07 гостевая Давид Вилья 7</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-73</vendorCode>
+        <vendor>Валенсия</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p73_mw7kbin1_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p73_mw7kbin1_2.jpg</picture>
+        <description>Футбольная джерси Валенсия 06/07 гостевая Давид Вилья 7
+• Размеры: M
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">M</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="71" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_71</url>
+        <name>Джерси Ливерпуль 23/24 гостевая Мак Алистер 10</name>
+        <price>2600</price>
+        <oldprice>3600</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-71</vendorCode>
+        <vendor>Ливерпуль</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p71_mw7imgw0_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p71_mw7imgw0_2.jpg</picture>
+        <description>Футбольная джерси Ливерпуль 23/24 гостевая Мак Алистер 10
+• Размеры: XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Современные
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">XL</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="70" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_70</url>
+        <name>Puma Future 7 Ultimate FG/AG</name>
+        <price>11490</price>
+        <oldprice>13990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <vendorCode>FFS-70</vendorCode>
+        <vendor>Puma</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p70_mw4u82g3_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p70_mw4u82g3_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p70_mw4u82g3_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p70_mw4u82g3_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p70_mw4u82g3_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Puma Future 7 Ultimate FG/AG
+• Размеры: 43 (28 см)
+• Покрытие: AG (искусственный газон)
+• Состояние: Новые
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">43 (28 см)</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="69" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_69</url>
+        <name>Puma Future 7 Ultimate FG/AG</name>
+        <price>14000</price>
+        <oldprice>16500</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-69</vendorCode>
+        <vendor>Puma</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p69_mw4tuclt_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p69_mw4tuclt_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p69_mw4tuclt_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p69_mw4tuclt_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p69_mw4tuclt_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Puma Future 7 Ultimate FG/AG
+• Размеры: 43 (28 см)
+• Покрытие: AG (искусственный газон)
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">43 (28 см)</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="68" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_68</url>
+        <name>Adidas Predator Elite FT FG</name>
+        <price>15890</price>
+        <oldprice>18390</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <vendorCode>FFS-68</vendorCode>
+        <vendor>Adidas</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p68_mw4tg5f3_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p68_mw4tg5f3_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p68_mw4tg5f3_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p68_mw4tg5f3_4.jpg</picture>
+        <description>Оригинальные футбольные бутсы Adidas Predator Elite FT FG
+• Размеры: 40.5/42.5
+• Покрытие: FG (натуральный газон)
+• Состояние: Новые
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">40.5/42.5</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="67" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_67</url>
+        <name>Adidas Predator Elite FT FG</name>
+        <price>20190</price>
+        <oldprice>22690</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-67</vendorCode>
+        <vendor>Adidas</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p67_mw4t3jv5_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p67_mw4t3jv5_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p67_mw4t3jv5_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p67_mw4t3jv5_4.jpg</picture>
+        <description>Оригинальные футбольные бутсы Adidas Predator Elite FT FG
+• Размеры: 40.5/42.5
+• Покрытие: FG (натуральный газон)
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">40.5/42.5</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="66" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_66</url>
+        <name>Nike Phantom 6 Low Elite FG</name>
+        <price>15890</price>
+        <oldprice>18390</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <vendorCode>FFS-66</vendorCode>
+        <vendor>Nike</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p66_mw4swo48_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p66_mw4swo48_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p66_mw4swo48_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p66_mw4swo48_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p66_mw4swo48_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Nike Phantom 6 Low Elite FG
+• Размеры: 41/42.5/44
+• Покрытие: FG (натуральный газон)
+• Состояние: Новые
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">41/42.5/44</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="65" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_65</url>
+        <name>Nike Phantom 6 Low Elite FG</name>
+        <price>20190</price>
+        <oldprice>22690</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-65</vendorCode>
+        <vendor>Nike</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p65_mw4sufbx_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p65_mw4sufbx_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p65_mw4sufbx_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p65_mw4sufbx_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p65_mw4sufbx_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Nike Phantom 6 Low Elite FG
+• Размеры: 41/42.5/44
+• Покрытие: FG (натуральный газон)
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">41/42.5/44</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="64" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_64</url>
+        <name>Nike Air Zoom Mercurial Vapor 17 Elite FG</name>
+        <price>14490</price>
+        <oldprice>16990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <vendorCode>FFS-64</vendorCode>
+        <vendor>Nike</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p64_mw4sla31_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p64_mw4sla31_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p64_mw4sla31_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p64_mw4sla31_4.jpg</picture>
+        <description>Оригинальные футбольные бутсы Nike Air Zoom Mercurial Vapor 17 Elite FG
+• Размеры: 42 (26.5 см)
+• Покрытие: FG (натуральный газон)
+• Состояние: Новые
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">42 (26.5 см)</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="63" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_63</url>
+        <name>Nike Air Zoom Mercurial Vapor 17 Elite FG</name>
+        <price>17890</price>
+        <oldprice>20390</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-63</vendorCode>
+        <vendor>Nike</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p63_mw4rujwb_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p63_mw4rujwb_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p63_mw4rujwb_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p63_mw4rujwb_4.jpg</picture>
+        <description>Оригинальные футбольные бутсы Nike Air Zoom Mercurial Vapor 17 Elite FG
+• Размеры: 42 (26.5 см)
+• Покрытие: FG (натуральный газон)
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">42 (26.5 см)</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="62" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_62</url>
+        <name>Adidas F50 Hyperfast Elite AG</name>
+        <price>14990</price>
+        <oldprice>17490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <vendorCode>FFS-62</vendorCode>
+        <vendor>Adidas</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p62_mw4rqwpw_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p62_mw4rqwpw_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p62_mw4rqwpw_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p62_mw4rqwpw_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p62_mw4rqwpw_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Adidas F50 Hyperfast Elite AG
+• Размеры: 42.5 (27 см)
+• Покрытие: AG (искусственный газон)
+• Состояние: Новые
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">42.5 (27 см)</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="61" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_61</url>
+        <name>Adidas F50 Hyperfast Elite AG</name>
+        <price>17890</price>
+        <oldprice>20390</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-61</vendorCode>
+        <vendor>Adidas</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p61_mw4ro6ma_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p61_mw4ro6ma_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p61_mw4ro6ma_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p61_mw4ro6ma_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p61_mw4ro6ma_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Adidas F50 Hyperfast Elite AG
+• Размеры: 42.5 (27 см)
+• Покрытие: AG (искусственный газон)
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">42.5 (27 см)</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="60" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_60</url>
+        <name>Nike Phantom 6 Low Elite</name>
+        <price>12990</price>
+        <oldprice>15490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <vendorCode>FFS-60</vendorCode>
+        <vendor>Nike</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p60_mw4rithp_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p60_mw4rithp_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p60_mw4rithp_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p60_mw4rithp_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p60_mw4rithp_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Nike Phantom 6 Low Elite
+• Размеры: 42.5 (27 см)
+• Состояние: Новые
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">42.5 (27 см)</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="59" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_59</url>
+        <name>Nike Phantom 6 Low Elite</name>
+        <price>15890</price>
+        <oldprice>18390</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-59</vendorCode>
+        <vendor>Nike</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p59_mw4p24m1_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p59_mw4p24m1_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p59_mw4p24m1_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p59_mw4p24m1_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p59_mw4p24m1_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Nike Phantom 6 Low Elite
+• Размеры: 42.5 (27 см)
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">42.5 (27 см)</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="58" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_58</url>
+        <name>Nike Phantom 6 Low Elite AG</name>
+        <price>15300</price>
+        <oldprice>17800</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <vendorCode>FFS-58</vendorCode>
+        <vendor>Nike</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p58_mw4okd2b_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p58_mw4okd2b_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p58_mw4okd2b_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p58_mw4okd2b_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p58_mw4okd2b_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Nike Phantom 6 Low Elite AG
+• Размеры: 40.5 (26 см)
+• Покрытие: AG (искусственный газон)
+• Состояние: Новые
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">40.5 (26 см)</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="57" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_57</url>
+        <name>Nike Phantom 6 Low Elite AG</name>
+        <price>17300</price>
+        <oldprice>19800</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-57</vendorCode>
+        <vendor>Nike</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p57_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p57_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p57_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p57_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p57_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Nike Phantom 6 Low Elite AG
+• Размеры: 40.5 (26 см)
+• Покрытие: AG (искусственный газон)
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">40.5 (26 см)</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="56" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_56</url>
+        <name>Nike Phantom 6 Low Elite AG</name>
+        <price>14190</price>
+        <oldprice>16690</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <vendorCode>FFS-56</vendorCode>
+        <vendor>Nike</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p56_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p56_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p56_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p56_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p56_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Nike Phantom 6 Low Elite AG
+• Размеры: 44 (28 см)
+• Покрытие: AG (искусственный газон)
+• Состояние: Новые
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">44 (28 см)</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="55" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_55</url>
+        <name>Nike Phantom 6 Low Elite AG</name>
+        <price>17290</price>
+        <oldprice>19790</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-55</vendorCode>
+        <vendor>Nike</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p55_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p55_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p55_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p55_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p55_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Nike Phantom 6 Low Elite AG
+• Размеры: 44 (28 см)
+• Покрытие: AG (искусственный газон)
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">44 (28 см)</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="54" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_54</url>
+        <name>Джерси Барселона 06/08 Гостевая Месси</name>
+        <price>2890</price>
+        <oldprice>3890</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-54</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p54_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p54_2.jpg</picture>
+        <description>Футбольная джерси Барселона 06/08 Гостевая Месси
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="53" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_53</url>
+        <name>Джерси Барселона 10/11 Гостевая Месси</name>
+        <price>2890</price>
+        <oldprice>3890</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-53</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p53_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p53_2.jpg</picture>
+        <description>Футбольная джерси Барселона 10/11 Гостевая Месси
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="52" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_52</url>
+        <name>Джерси Барселона 12/13 Месси домашняя</name>
+        <price>2890</price>
+        <oldprice>3890</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-52</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p52_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p52_2.jpg</picture>
+        <description>Футбольная джерси Барселона 12/13 Месси домашняя
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="50" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_50</url>
+        <name>Джерси Барселона 17/18 Домашняя</name>
+        <price>2890</price>
+        <oldprice>3890</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-50</vendorCode>
+        <vendor>Барселона</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p50_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p50_2.jpg</picture>
+        <description>Футбольная джерси Барселона 17/18 Домашняя
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="49" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_49</url>
+        <name>Джерси Интер Милан 16/17 домашняя</name>
+        <price>2190</price>
+        <oldprice>3190</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-49</vendorCode>
+        <vendor>Интер</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p49_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/p49_2.jpg</picture>
+        <description>Футбольная джерси Интер Милан 16/17 домашняя
+• Размеры: S
+• Версия: Игровая
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="47" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_47</url>
+        <name>Джерси Манчестер Юнайтед 18/19 домашняя Лингард 14 · Лига Чемпионов</name>
+        <price>2890</price>
+        <oldprice>3890</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-47</vendorCode>
+        <vendor>Манчестер Юнайтед</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/mun1819_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/mun1819_2_w.jpg</picture>
+        <description>Футбольная джерси Манчестер Юнайтед 18/19 домашняя Лингард 14 · Лига Чемпионов
+• Размеры: M
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">M</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="46" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_46</url>
+        <name>Джерси Интер 19/20 гостевая</name>
+        <price>2190</price>
+        <oldprice>3190</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-46</vendorCode>
+        <vendor>Интер</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/int1920_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/int1920_2_w.jpg</picture>
+        <description>Футбольная джерси Интер 19/20 гостевая
+• Размеры: M
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">M</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="45" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_45</url>
+        <name>Джерси Атлетико Мадрид 13/14 гостевая Диего Коста 19</name>
+        <price>2790</price>
+        <oldprice>3790</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-45</vendorCode>
+        <vendor>Атлетико Мадрид</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/atm1314_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/atm1314_2_w.jpg</picture>
+        <description>Футбольная джерси Атлетико Мадрид 13/14 гостевая Диего Коста 19
+• Размеры: M
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">M</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="44" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_44</url>
+        <name>Nike Phantom GT2 Elite FG · Qatar (золото/чёрные)</name>
+        <price>11490</price>
+        <oldprice>13990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-44</vendorCode>
+        <vendor>Nike</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/gt2b_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/gt2b_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/gt2b_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/gt2b_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/gt2b_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Nike Phantom GT2 Elite FG · Qatar (золото/чёрные)
+• Размеры: 42.5 (27 см)
+• Покрытие: FG (натуральный газон)
+• Состояние: Б/у
+• Комментарий: Б/у, следы носки на подошве. В комплекте фирменный мешок Nike
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">42.5 (27 см)</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="43" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_43</url>
+        <name>Джерси Ювентус 19/20 третья Рабьо 25 · Лига Чемпионов</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-43</vendorCode>
+        <vendor>Ювентус</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/juv1920r_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/juv1920r_2_w.jpg</picture>
+        <description>Футбольная джерси Ювентус 19/20 третья Рабьо 25 · Лига Чемпионов
+• Размеры: S
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="42" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_42</url>
+        <name>Джерси Ювентус 14/15 домашняя Тевес 10</name>
+        <price>2690</price>
+        <oldprice>3690</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-42</vendorCode>
+        <vendor>Ювентус</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/juv1415_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/juv1415_2_w.jpg</picture>
+        <description>Футбольная джерси Ювентус 14/15 домашняя Тевес 10
+• Размеры: L
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">L</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="41" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_41</url>
+        <name>Джерси Арсенал 26/27 домашняя · игровая</name>
+        <price>1890</price>
+        <oldprice>2890</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-41</vendorCode>
+        <vendor>Арсенал</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/ars2627_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/ars2627_2_w.jpg</picture>
+        <description>Футбольная джерси Арсенал 26/27 домашняя · игровая
+• Размеры: M
+• Версия: Игровая
+• Рукав: Короткий
+• Эпоха: Современные
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">M</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="40" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_40</url>
+        <name>Джерси Челси 19/20 третья Ковачич 17</name>
+        <price>2690</price>
+        <oldprice>3690</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-40</vendorCode>
+        <vendor>Челси</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/che1920k_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/che1920k_2_w.jpg</picture>
+        <description>Футбольная джерси Челси 19/20 третья Ковачич 17
+• Размеры: S
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="39" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_39</url>
+        <name>Nike Phantom 6 Low Elite AG-Pro · розовые</name>
+        <price>19990</price>
+        <oldprice>22490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-39</vendorCode>
+        <vendor>Nike</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/ph6p_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/ph6p_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/ph6p_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/ph6p_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/ph6p_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Nike Phantom 6 Low Elite AG-Pro · розовые
+• Размеры: 42.5 (27 см)
+• Покрытие: AG (искусственный газон)
+• Состояние: Б/у
+• Комментарий: Б/у: лёгкие следы носки, шипы немного стёрты. Полный комплект с коробкой
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">42.5 (27 см)</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="38" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_38</url>
+        <name>Nike Phantom 6 Elite AG · белые</name>
+        <price>20990</price>
+        <oldprice>23490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-38</vendorCode>
+        <vendor>Nike</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/ph6w_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/ph6w_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/ph6w_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/ph6w_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/ph6w_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Nike Phantom 6 Elite AG · белые
+• Размеры: 44 (28 см)
+• Покрытие: AG (искусственный газон)
+• Состояние: Б/у
+• Комментарий: Б/у, почти новые: выходили на поле 1–2 раза. Полный комплект с коробкой
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">44 (28 см)</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="37" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_37</url>
+        <name>Джерси Наполи 19/20 третья Кулибали 26 · Лига Чемпионов</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-37</vendorCode>
+        <vendor>Наполи</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/nap1920_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/nap1920_2_w.jpg</picture>
+        <description>Футбольная джерси Наполи 19/20 третья Кулибали 26 · Лига Чемпионов
+• Размеры: S
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="36" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_36</url>
+        <name>Джерси Ювентус 19/20 домашняя Дибала 10 · игровая</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-36</vendorCode>
+        <vendor>Ювентус</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/juv1920d_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/juv1920d_2_w.jpg</picture>
+        <description>Футбольная джерси Ювентус 19/20 домашняя Дибала 10 · игровая
+• Размеры: 2XL
+• Версия: Игровая
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">2XL</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="35" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_35</url>
+        <name>Джерси Арсенал 14/15 третья</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-35</vendorCode>
+        <vendor>Арсенал</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/ars1415_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/ars1415_2_w.jpg</picture>
+        <description>Футбольная джерси Арсенал 14/15 третья
+• Размеры: L
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">L</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="33" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_33</url>
+        <name>Джерси Наполи 25/26 бежевая</name>
+        <price>1990</price>
+        <oldprice>2990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-33</vendorCode>
+        <vendor>Наполи</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/nap2526_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/nap2526_2_w.jpg</picture>
+        <description>Футбольная джерси Наполи 25/26 бежевая
+• Размеры: S
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Современные
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="32" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_32</url>
+        <name>Джерси Манчестер Юнайтед 16/17 гостевая · игровая</name>
+        <price>1990</price>
+        <oldprice>2990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-32</vendorCode>
+        <vendor>Манчестер Юнайтед</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/mun1617_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/mun1617_2_w.jpg</picture>
+        <description>Футбольная джерси Манчестер Юнайтед 16/17 гостевая · игровая
+• Размеры: S
+• Версия: Игровая
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="31" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_31</url>
+        <name>Джерси Манчестер Сити 11/12 домашняя Сильва 21</name>
+        <price>2790</price>
+        <oldprice>3790</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-31</vendorCode>
+        <vendor>Манчестер Сити</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/mci1112_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/mci1112_2_w.jpg</picture>
+        <description>Футбольная джерси Манчестер Сити 11/12 домашняя Сильва 21
+• Размеры: M
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">M</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="30" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_30</url>
+        <name>Джерси Боруссия Дортмунд 11/12 домашняя</name>
+        <price>2690</price>
+        <oldprice>3690</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-30</vendorCode>
+        <vendor>Боруссия Дортмунд</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/bvb1112_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/bvb1112_2_w.jpg</picture>
+        <description>Футбольная джерси Боруссия Дортмунд 11/12 домашняя
+• Размеры: S
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="29" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_29</url>
+        <name>Джерси Наполи 23/24 Halloween · специальная</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-29</vendorCode>
+        <vendor>Наполи</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/nap2324_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/nap2324_2_w.jpg</picture>
+        <description>Футбольная джерси Наполи 23/24 Halloween · специальная
+• Размеры: M
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Современные
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">M</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="28" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_28</url>
+        <name>Джерси Челси 23/24 гостевая · игровая</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-28</vendorCode>
+        <vendor>Челси</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/che2324_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/che2324_2_w.jpg</picture>
+        <description>Футбольная джерси Челси 23/24 гостевая · игровая
+• Размеры: M
+• Версия: Игровая
+• Рукав: Короткий
+• Эпоха: Современные
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">M</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="27" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_27</url>
+        <name>Джерси Манчестер Юнайтед 11/12 гостевая Пак 13</name>
+        <price>2990</price>
+        <oldprice>3990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <vendorCode>FFS-27</vendorCode>
+        <vendor>Манчестер Юнайтед</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/mun1112_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/mun1112_2.jpg</picture>
+        <description>Футбольная джерси Манчестер Юнайтед 11/12 гостевая Пак 13
+• Размеры: S / M / L / XL / 2XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: Под заказ
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S / M / L / XL / 2XL</param>
+        <param name="Наличие">Под заказ</param>
+      </offer>
+      <offer id="26" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_26</url>
+        <name>Джерси Бавария 16/17 домашняя · игровая</name>
+        <price>2190</price>
+        <oldprice>3190</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-26</vendorCode>
+        <vendor>Бавария</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/bay1617_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/bay1617_4_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/bay1617_2_e.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/bay1617_3_e.jpg</picture>
+        <description>Футбольная джерси Бавария 16/17 домашняя · игровая
+• Размеры: XL
+• Версия: Игровая
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">XL</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="25" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_25</url>
+        <name>Джерси Ювентус 22/23 гостевая · игровая</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-25</vendorCode>
+        <vendor>Ювентус</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/juv2223_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/juv2223_2_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/juv2223_3_e.jpg</picture>
+        <description>Футбольная джерси Ювентус 22/23 гостевая · игровая
+• Размеры: M
+• Версия: Игровая
+• Рукав: Короткий
+• Эпоха: Современные
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">M</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="24" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_24</url>
+        <name>Джерси Ливерпуль 06/07 третья</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-24</vendorCode>
+        <vendor>Ливерпуль</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/liv0607_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/liv0607_2_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/liv0607_3_e.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/liv0607_4_e.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/liv0607_5_e.jpg</picture>
+        <description>Футбольная джерси Ливерпуль 06/07 третья
+• Размеры: S
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="23" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_23</url>
+        <name>Джерси Манчестер Сити 13/14 домашняя · игровая</name>
+        <price>2190</price>
+        <oldprice>3190</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-23</vendorCode>
+        <vendor>Манчестер Сити</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/mci1314_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/mci1314_2_e.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/mci1314_3_e.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/mci1314_4_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/mci1314_5_e.jpg</picture>
+        <description>Футбольная джерси Манчестер Сити 13/14 домашняя · игровая
+• Размеры: S
+• Версия: Игровая
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="21" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_21</url>
+        <name>Джерси Ювентус 19/20 Де Лигт 4</name>
+        <price>2490</price>
+        <oldprice>3490</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-21</vendorCode>
+        <vendor>Ювентус</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/juv1920_2_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/juv1920_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/juv1920_3_e.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/juv1920_4_e.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/juv1920_5_e.jpg</picture>
+        <description>Футбольная джерси Ювентус 19/20 Де Лигт 4
+• Размеры: S
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">S</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="20" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_20</url>
+        <name>Джерси Бавария 19/20 третья · Лига Чемпионов</name>
+        <price>2590</price>
+        <oldprice>3590</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <vendorCode>FFS-20</vendorCode>
+        <vendor>Бавария</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/bay1920_1_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/bay1920_2_e.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/bay1920_3_w.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/bay1920_4_e.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/bay1920_5_e.jpg</picture>
+        <description>Футбольная джерси Бавария 19/20 третья · Лига Чемпионов
+• Размеры: XL
+• Версия: Фанатская
+• Рукав: Короткий
+• Эпоха: Ретро
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">XL</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="16" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_16</url>
+        <name>Nike Phantom GT2 Elite FG</name>
+        <price>12900</price>
+        <oldprice>15400</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-16</vendorCode>
+        <vendor>Nike</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/b_bb5fe63a.jpg</picture>
+        <description>Оригинальные футбольные бутсы Nike Phantom GT2 Elite FG
+• Размеры: 39 (24.5 см)
+• Покрытие: FG
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">39 (24.5 см)</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="15" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_15</url>
+        <name>Adidas F50 Elite FG</name>
+        <price>13000</price>
+        <oldprice>15500</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-15</vendorCode>
+        <vendor>Adidas</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/b_3555eb18.jpg</picture>
+        <description>Оригинальные футбольные бутсы Adidas F50 Elite FG
+• Размеры: 41 (26 см)
+• Покрытие: FG
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">41 (26 см)</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="14" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_14</url>
+        <name>Adidas Predator Elite FG</name>
+        <price>14490</price>
+        <oldprice>16990</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-14</vendorCode>
+        <vendor>Adidas</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/b_1e761445.jpg</picture>
+        <description>Оригинальные футбольные бутсы Adidas Predator Elite FG
+• Размеры: 42 (26.5 см)
+• Покрытие: FG
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">42 (26.5 см)</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="13" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_13</url>
+        <name>Nike Tiempo Maestro Elite FG · Jordan</name>
+        <price>20000</price>
+        <oldprice>22500</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-13</vendorCode>
+        <vendor>Nike</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/b_b6ae40de.jpg</picture>
+        <description>Оригинальные футбольные бутсы Nike Tiempo Maestro Elite FG · Jordan
+• Размеры: 41 (26.5 см) / 44 (28 см)
+• Покрытие: FG
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">41 (26.5 см) / 44 (28 см)</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="12" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_12</url>
+        <name>Puma Ultra Nitro 7 Ultimate FG</name>
+        <price>17300</price>
+        <oldprice>19800</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-12</vendorCode>
+        <vendor>Puma</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/b_114a22e8.jpg</picture>
+        <description>Оригинальные футбольные бутсы Puma Ultra Nitro 7 Ultimate FG
+• Размеры: 40 / 40.5 / 42 / 42.5 / 44 / 44.5
+• Покрытие: FG
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">40 / 40.5 / 42 / 42.5 / 44 / 44.5</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="11" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_11</url>
+        <name>Adidas F50 Elite FG · Messi</name>
+        <price>17300</price>
+        <oldprice>19800</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-11</vendorCode>
+        <vendor>Adidas</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/b_66b7f59d.jpg</picture>
+        <description>Оригинальные футбольные бутсы Adidas F50 Elite FG · Messi
+• Размеры: 42.5 / 44 / 44.5
+• Покрытие: FG
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">42.5 / 44 / 44.5</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+      <offer id="10" available="true">
+        <url>https://t.me/FootballFitStore_Bot?start=p_10</url>
+        <name>Adidas F50 HyperFast Elite FG</name>
+        <price>18790</price>
+        <oldprice>21290</oldprice>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <vendorCode>FFS-10</vendorCode>
+        <vendor>Adidas</vendor>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/f50hf_1.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/f50hf_2.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/f50hf_3.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/f50hf_4.jpg</picture>
+        <picture>https://ffs-bot.vovapronin87.workers.dev/img/f50hf_5.jpg</picture>
+        <description>Оригинальные футбольные бутсы Adidas F50 HyperFast Elite FG
+• Размеры: 41 (26 см)
+• Покрытие: FG
+• Состояние: Новые
+• Наличие: В наличии
+• Доставка: по всей РФ и РБ через СДЭК (с трек-номером)
+Весь актуальный каталог и быстрый заказ — в Telegram-боте @FootballFitStore_Bot
+По замерам и дополнительным фото пишите в сообщения группы!</description>
+        <param name="Размер">41 (26 см)</param>
+        <param name="Наличие">В наличии</param>
+      </offer>
+    </offers>
+  </shop>
+</yml_catalog>
