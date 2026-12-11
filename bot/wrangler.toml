@@ -5,7 +5,7 @@ compatibility_flags = ["global_fetch_strictly_public"]
 keep_vars = true  # не стирать переменные, заданные в панели Cloudflare
 
 [triggers]
-crons = ["0 * * * *"]
+crons = ["* * * * *"]
 
 [[d1_databases]]
 binding = "DB"

@@ -678,16 +678,25 @@ async function startDropPreview(env, chatId, coverIds = []) {
   }
 }
 
-const DROP_STEP_SIZE = 25; // ≤ 50 subrequests на один вызов Cloudflare Worker
+const WORKER_ORIGIN = 'https://ffs-bot.vovapronin87.workers.dev';
+const DROP_STEP_SIZE = 40; // 40 sendPhoto + 2 служебных ≤ 50 subrequests на вызов Worker
+const DROP_MAX_HOPS = 10;  // 10 шагов = 400 юзеров за серию (ниже лимита рекурсии Cloudflare ~16), дальше подхватывает cron
 
-async function triggerDropStep(env, origin, jobId) {
+async function triggerDropStep(env, origin, jobId, hop = 0) {
   const secret = await hookSecret(env);
-  const r = await fetch(origin + '/internal/drop-step', {
+  const r = await fetch((origin || WORKER_ORIGIN) + '/internal/drop-step', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'X-Telegram-Bot-Api-Secret-Token': secret },
-    body: JSON.stringify({ jobId }),
+    body: JSON.stringify({ jobId, hop }),
   });
   if (!r.ok) throw new Error('drop-step HTTP ' + r.status);
+}
+
+async function resumeRunningDrop(env) {
+  if (!env.DB) return;
+  const d = await db(env);
+  const job = await d.prepare("SELECT id FROM drop_job WHERE status='running' ORDER BY id DESC LIMIT 1").first();
+  if (job) await runDropStep(env, job.id, WORKER_ORIGIN, 0);
 }
 
 async function finishDropJob(env, d, job) {
@@ -711,7 +720,7 @@ async function finishDropJob(env, d, job) {
   );
 }
 
-async function runDropStep(env, jobId, origin) {
+async function runDropStep(env, jobId, origin, hop = 0) {
   const d = await db(env);
   const job = await d.prepare("SELECT * FROM drop_job WHERE id=? AND status='running'").bind(jobId).first();
   if (!job) return;
@@ -747,11 +756,9 @@ async function runDropStep(env, jobId, origin) {
     };
 
     const uids = batchRows.map(r => r.uid);
-    const half = Math.ceil(uids.length / 2);
-    await Promise.all(uids.slice(0, half).map(sendOne));
-    if (uids.length > half) {
-      await sleep(500);
-      await Promise.all(uids.slice(half).map(sendOne));
+    for (let i = 0; i < uids.length; i += 20) {
+      if (i > 0) await sleep(600);
+      await Promise.all(uids.slice(i, i + 20).map(sendOne));
     }
 
     const stmts = [];
@@ -767,17 +774,20 @@ async function runDropStep(env, jobId, origin) {
       return;
     }
     const done = updated.total - left;
+    const pausingForCron = hop + 1 >= DROP_MAX_HOPS;
     if (updated.msg_id) {
       await tg(env, 'editMessageText', {
         chat_id: updated.admin_id, message_id: updated.msg_id, parse_mode: 'HTML',
         text: '⏳ <b>Рассылка идёт: ' + done + ' / ' + updated.total + '</b>\n' +
-          'Доставлено: ' + updated.sent + ' · Заблокировали: ' + updated.blocked,
+          'Доставлено: ' + updated.sent + ' · Заблокировали: ' + updated.blocked +
+          (pausingForCron ? '\n<i>Следующая порция продолжится автоматически через минуту…</i>' : ''),
       }).catch(() => {});
     }
+    if (pausingForCron) return; // следующую серию подхватит cron через ≤60 сек с нулевой глубиной рекурсии
     await sleep(retryAfter ? retryAfter * 1000 : 400);
-    await triggerDropStep(env, origin, jobId);
+    await triggerDropStep(env, origin, jobId, hop + 1).catch(e => console.error('triggerDropStep deferred to cron', e));
   } catch (e) {
-    await say(env, job.admin_id, '❌ Ошибка шага рассылки: ' + esc(e.message));
+    console.error('runDropStep error (cron will retry)', e);
   }
 }
 
@@ -1081,7 +1091,12 @@ async function sniperAdd(env, request) {
 }
 
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(cron(env)); },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil((async () => {
+      await resumeRunningDrop(env);
+      if (new Date(event.scheduledTime || Date.now()).getUTCMinutes() === 0) await cron(env);
+    })());
+  },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (!env.BOT_TOKEN) return new Response('Не задан секрет BOT_TOKEN', { status: 500 });
@@ -1129,8 +1144,8 @@ export default {
     if (url.pathname === '/internal/drop-step' && request.method === 'POST') {
       if (request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== (await hookSecret(env)))
         return new Response('forbidden', { status: 403 });
-      const { jobId } = await request.json().catch(() => ({}));
-      if (jobId) ctx.waitUntil(runDropStep(env, jobId, url.origin));
+      const { jobId, hop } = await request.json().catch(() => ({}));
+      if (jobId) ctx.waitUntil(runDropStep(env, jobId, url.origin, Number(hop) || 0));
       return new Response('ok');
     }
 
