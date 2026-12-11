@@ -1,5 +1,25 @@
 [
  {
+  "id": 139,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Джерси Бразилия 2002 Гостевая Роналдиньо 11",
+  "club": "Джерси Бразилия",
+  "league": "",
+  "era": "Современные",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "M",
+  "byn": 70,
+  "rub": 2490,
+  "stock": "В наличии",
+  "photos": [
+   "img/p139_mximr4gk_1.jpg",
+   "img/p139_mximr4gk_2.jpg"
+  ]
+ },
+ {
   "id": 138,
   "cat": "jersey",
   "auth": "replica",
