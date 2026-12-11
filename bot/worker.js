@@ -391,7 +391,11 @@ async function adminCmd(env, msg) {
     }
     return true;
   }
-  if (/^\/drop\b/.test(text)) { await startDropPreview(env, chat); return true; }
+  if (/^\/drop\b/.test(text)) {
+    const coverIds = text.replace(/^\/drop(@\w+)?\s*/i, '').split(/[\s,;]+/).map(s => parseInt(s, 10)).filter(n => n > 0);
+    await startDropPreview(env, chat, coverIds);
+    return true;
+  }
   // если админ нажал «✏️ Изменить текст» в предпросмотре /drop и прислал новый текст
   if (text && !text.startsWith('/')) {
     const dd = await d.prepare('SELECT * FROM drop_draft WHERE uid=?').bind(chat).first();
@@ -471,6 +475,7 @@ async function adminCmd(env, msg) {
 
 // ---------- анонс нового поступления (/drop) + листалка 15 новинок ----------
 const DROP_LIMIT = 15;
+const DEFAULT_COVER_IDS = [129, 138, 143, 141, 132, 133, 134, 135, 131];
 const COLLAGE_CELL = 360;
 const COLLAGE_GAP = 6;
 const COLLAGE_SIZE = COLLAGE_CELL * 3 + COLLAGE_GAP * 4; // 1104x1104 px
@@ -638,13 +643,30 @@ async function sendDropPreview(env, chatId, draft, collageBytes = null) {
   return fileId;
 }
 
-async function startDropPreview(env, chatId) {
+async function startDropPreview(env, chatId, coverIds = []) {
   try {
     await say(env, chatId, '⏳ Собираю реальный коллаж 3×3 из последних ' + DROP_LIMIT + ' новинок…');
     const items = await getLatestProducts(env, DROP_LIMIT);
     if (!items.length) { await say(env, chatId, '❌ В каталоге нет доступных товаров.'); return; }
-    const collageBytes = await buildDropCollage(env, items);
-    const { botText, channelText } = buildDropTexts(items);
+    // Выбираем порядок фото на обложку 3×3: либо явно указанные ID (/drop 129 138 ...),
+    // либо приоритетные ID текущего завоза (если все они входят в последние 15), иначе первые 9 новинок
+    let coverItems = items;
+    if (coverIds.length) {
+      const allP = await getLatestProducts(env, 500);
+      const byId = new Map(allP.map(p => [p.id, p]));
+      const picked = coverIds.map(id => byId.get(id)).filter(Boolean);
+      const pickedSet = new Set(picked.map(p => p.id));
+      coverItems = [...picked, ...items.filter(p => !pickedSet.has(p.id))];
+    } else {
+      const byId = new Map(items.map(p => [p.id, p]));
+      if (DEFAULT_COVER_IDS.every(id => byId.has(id))) {
+        const picked = DEFAULT_COVER_IDS.map(id => byId.get(id));
+        const pickedSet = new Set(DEFAULT_COVER_IDS);
+        coverItems = [...picked, ...items.filter(p => !pickedSet.has(p.id))];
+      }
+    }
+    const collageBytes = await buildDropCollage(env, coverItems);
+    const { botText, channelText } = buildDropTexts(coverItems.slice(0, items.length));
     const draft = { uid: chatId, file_id: '', bot_text: botText, channel_text: channelText, count: items.length };
     const fileId = await sendDropPreview(env, chatId, draft, collageBytes);
     await (await db(env)).prepare(
