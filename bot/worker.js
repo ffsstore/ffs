@@ -559,22 +559,21 @@ async function buildDropCollage(env, items) {
   return new Uint8Array(await out.response().arrayBuffer());
 }
 
-function buildDropTexts(items) {
+function buildDropTexts(items, botUsername = '') {
   const count = items.length;
-  const top3 = items.slice(0, 3).map(p => esc(p.title));
-  const rest = Math.max(0, count - top3.length);
   const allJersey = items.every(p => p.cat === 'jersey');
-  const restWord = allJersey ? plur(rest, 'форма', 'формы', 'форм') : plur(rest, 'новинка', 'новинки', 'новинок');
-  const lineDrop = 'В этом дропе: ' + top3.join(', ') + (rest > 0 ? ' и ещё ' + rest + ' ' + restWord : '') + '.';
+  const countText = allJersey
+    ? count + ' ' + plur(count, 'новое джерси', 'новых джерси', 'новых джерси')
+    : count + ' ' + plur(count, 'новинка', 'новинки', 'новинок');
+  const botMention = botUsername ? '@' + botUsername : 'боте';
+  const shopLink = '<a href="https://t.me/' + MAIN_CHANNEL + '">FootballFitStore</a>';
   return {
     botText:
-      '🔥 <b>Новое поступление в FootballFitStore!</b>\n\n' +
-      lineDrop + '\n\n' +
-      'Смотри все ' + count + ' новинок прямо в боте 👇',
+      '🔥 <b>Новое поступление в ' + shopLink + '!</b>\n\n' +
+      'Уже доступно ' + countText + ' — смотри весь завоз прямо здесь в ' + botMention + ' 👇',
     channelText:
-      '🔥 <b>Новое поступление в FootballFitStore!</b>\n\n' +
-      lineDrop + '\n\n' +
-      'Жми кнопку ниже, чтобы посмотреть весь завоз и заказать в боте 👇',
+      '🔥 <b>Новое поступление в ' + shopLink + '!</b>\n\n' +
+      countText + ' уже в каталоге — жми кнопку ниже или переходи в ' + botMention + ', чтобы посмотреть весь завоз и оформить заказ 👇',
   };
 }
 
@@ -665,8 +664,8 @@ async function startDropPreview(env, chatId, coverIds = []) {
         coverItems = [...picked, ...items.filter(p => !pickedSet.has(p.id))];
       }
     }
-    const collageBytes = await buildDropCollage(env, coverItems);
-    const { botText, channelText } = buildDropTexts(coverItems.slice(0, items.length));
+    const [collageBytes, botUsername] = await Promise.all([buildDropCollage(env, coverItems), getBotUsername(env)]);
+    const { botText, channelText } = buildDropTexts(coverItems.slice(0, items.length), botUsername);
     const draft = { uid: chatId, file_id: '', bot_text: botText, channel_text: channelText, count: items.length };
     const fileId = await sendDropPreview(env, chatId, draft, collageBytes);
     await (await db(env)).prepare(
