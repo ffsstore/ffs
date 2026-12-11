@@ -1,5 +1,25 @@
 [
  {
+  "id": 140,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Джерси Барселона 14/15 Домашняя Неймар 11 · Лига Чемпионов",
+  "club": "Джерси Барселона",
+  "league": "",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "L",
+  "byn": 70,
+  "rub": 2490,
+  "stock": "В наличии",
+  "photos": [
+   "img/p140_mximt3al_1.jpg",
+   "img/p140_mximt3al_2.jpg"
+  ]
+ },
+ {
   "id": 139,
   "cat": "jersey",
   "auth": "replica",
