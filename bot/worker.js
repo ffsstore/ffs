@@ -73,6 +73,8 @@ async function db(env) {
       // все, кто писал боту, пользовался магазином или подавал заявку в канал (src: bot / shop / join / old)
       'CREATE TABLE IF NOT EXISTS users (uid INTEGER PRIMARY KEY, first_ts INTEGER, last_ts INTEGER, src TEXT, username TEXT, is_active INTEGER NOT NULL DEFAULT 1)',
       'CREATE TABLE IF NOT EXISTS drop_draft (uid INTEGER PRIMARY KEY, file_id TEXT, bot_text TEXT, channel_text TEXT, count INTEGER, waiting_edit INTEGER DEFAULT 0, sending INTEGER DEFAULT 0, updated_ts INTEGER)',
+      'CREATE TABLE IF NOT EXISTS drop_job (id INTEGER PRIMARY KEY, admin_id INTEGER, msg_id INTEGER, file_id TEXT, bot_text TEXT, count INTEGER, channel_report TEXT, total INTEGER, sent INTEGER DEFAULT 0, blocked INTEGER DEFAULT 0, failed INTEGER DEFAULT 0, mode TEXT, status TEXT)',
+      'CREATE TABLE IF NOT EXISTS drop_queue (job_id INTEGER, uid INTEGER, PRIMARY KEY (job_id, uid))',
       // старые пользователи — из того, что бот уже знал до появления таблицы users
       "INSERT OR IGNORE INTO users (uid, first_ts, last_ts, src) SELECT uid, MIN(ts), MAX(ts), 'old' FROM ev GROUP BY uid",
       "INSERT OR IGNORE INTO users (uid, first_ts, last_ts, src) SELECT uid, MIN(ts), MAX(ts), 'old' FROM sub GROUP BY uid",
@@ -676,7 +678,110 @@ async function startDropPreview(env, chatId, coverIds = []) {
   }
 }
 
-async function executeDrop(env, chatId, messageId, mode) {
+const DROP_STEP_SIZE = 25; // ≤ 50 subrequests на один вызов Cloudflare Worker
+
+async function triggerDropStep(env, origin, jobId) {
+  const secret = await hookSecret(env);
+  const r = await fetch(origin + '/internal/drop-step', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'X-Telegram-Bot-Api-Secret-Token': secret },
+    body: JSON.stringify({ jobId }),
+  });
+  if (!r.ok) throw new Error('drop-step HTTP ' + r.status);
+}
+
+async function finishDropJob(env, d, job) {
+  await d.prepare("UPDATE drop_job SET status='done' WHERE id=?").bind(job.id).run();
+  if (job.msg_id) {
+    await tg(env, 'editMessageText', {
+      chat_id: job.admin_id, message_id: job.msg_id, parse_mode: 'HTML',
+      text: '✅ <b>Рассылка завершена</b> (' + job.total + ' из ' + job.total + ')',
+    }).catch(() => {});
+  }
+  const botReport = (job.mode === 'all' || job.mode === 'bot')
+    ? '📩 <b>Рассылка в боте</b> (всего: ' + job.total + '):\n' +
+      '• Доставлено: <b>' + job.sent + '</b>\n' +
+      '• Заблокировали бота (is_active = 0): <b>' + job.blocked + '</b>' +
+      (job.failed ? '\n• Прочие ошибки: <b>' + job.failed + '</b>' : '')
+    : '📩 <b>Рассылка в боте:</b> ⏭ Не запускалась';
+  await say(env, job.admin_id,
+    '📊 <b>Отчёт по анонсу новинок</b>\n\n' +
+    '📢 <b>Пост в канал</b> (<code>' + esc(channelId(env)) + '</code>): ' + job.channel_report + '\n\n' +
+    botReport,
+  );
+}
+
+async function runDropStep(env, jobId, origin) {
+  const d = await db(env);
+  const job = await d.prepare("SELECT * FROM drop_job WHERE id=? AND status='running'").bind(jobId).first();
+  if (!job) return;
+  try {
+    const batchRows = (await d.prepare('SELECT uid FROM drop_queue WHERE job_id=? ORDER BY uid LIMIT ?').bind(jobId, DROP_STEP_SIZE).all()).results;
+    if (!batchRows.length) {
+      await finishDropJob(env, d, job);
+      return;
+    }
+    const kb = dropBotKb(job.count);
+    let sent = 0, blocked = 0, failed = 0, retryAfter = 0;
+    const processed = [], toDeactivate = [];
+
+    const sendOne = async uid => {
+      const r = await tg(env, 'sendPhoto', {
+        chat_id: uid, photo: job.file_id, caption: job.bot_text,
+        parse_mode: 'HTML', reply_markup: kb,
+      }).catch(() => null);
+      const j = r ? await r.json().catch(() => ({})) : {};
+      if (j && j.ok) {
+        sent++;
+        processed.push(uid);
+      } else if (r && r.status === 429) {
+        retryAfter = Math.max(retryAfter, (j.parameters && j.parameters.retry_after) || 2);
+      } else if (r && (r.status === 403 || /blocked|deactivated|initiate|forbidden|chat not found/i.test(j.description || ''))) {
+        blocked++;
+        processed.push(uid);
+        toDeactivate.push(uid);
+      } else {
+        failed++;
+        processed.push(uid);
+      }
+    };
+
+    const uids = batchRows.map(r => r.uid);
+    const half = Math.ceil(uids.length / 2);
+    await Promise.all(uids.slice(0, half).map(sendOne));
+    if (uids.length > half) {
+      await sleep(500);
+      await Promise.all(uids.slice(half).map(sendOne));
+    }
+
+    const stmts = [];
+    for (const uid of processed) stmts.push(d.prepare('DELETE FROM drop_queue WHERE job_id=? AND uid=?').bind(jobId, uid));
+    for (const uid of toDeactivate) stmts.push(d.prepare('UPDATE users SET is_active=0 WHERE uid=?').bind(uid));
+    stmts.push(d.prepare('UPDATE drop_job SET sent=sent+?, blocked=blocked+?, failed=failed+? WHERE id=?').bind(sent, blocked, failed, jobId));
+    await d.batch(stmts);
+
+    const updated = await d.prepare('SELECT * FROM drop_job WHERE id=?').bind(jobId).first();
+    const left = (await d.prepare('SELECT COUNT(*) AS n FROM drop_queue WHERE job_id=?').bind(jobId).first('n')) || 0;
+    if (left === 0) {
+      await finishDropJob(env, d, updated);
+      return;
+    }
+    const done = updated.total - left;
+    if (updated.msg_id) {
+      await tg(env, 'editMessageText', {
+        chat_id: updated.admin_id, message_id: updated.msg_id, parse_mode: 'HTML',
+        text: '⏳ <b>Рассылка идёт: ' + done + ' / ' + updated.total + '</b>\n' +
+          'Доставлено: ' + updated.sent + ' · Заблокировали: ' + updated.blocked,
+      }).catch(() => {});
+    }
+    await sleep(retryAfter ? retryAfter * 1000 : 400);
+    await triggerDropStep(env, origin, jobId);
+  } catch (e) {
+    await say(env, job.admin_id, '❌ Ошибка шага рассылки: ' + esc(e.message));
+  }
+}
+
+async function executeDrop(env, chatId, messageId, mode, origin) {
   const d = await db(env);
   const draft = await d.prepare('SELECT * FROM drop_draft WHERE uid=?').bind(chatId).first();
   if (!draft || !draft.file_id) {
@@ -688,69 +793,67 @@ async function executeDrop(env, chatId, messageId, mode) {
   if (messageId) {
     await tg(env, 'editMessageText', {
       chat_id: chatId, message_id: messageId, parse_mode: 'HTML',
-      text: '⏳ <b>Отправляю анонс…</b> По завершении пришлю подробный отчёт.',
+      text: '⏳ <b>Запускаю отправку анонса…</b>',
     }).catch(() => {});
   }
 
-  const botUsername = await getBotUsername(env);
-  let channelReport = '⏭ Не отправлялся';
-  if (mode === 'all' || mode === 'channel') {
-    const chRes = await tg(env, 'sendPhoto', {
-      chat_id: channelId(env), photo: draft.file_id, caption: draft.channel_text,
-      parse_mode: 'HTML', reply_markup: dropChannelKb(botUsername),
-    });
-    const chJson = await chRes.json().catch(() => ({}));
-    channelReport = chJson.ok
-      ? '✅ Опубликован'
-      : '❌ Ошибка: ' + esc(chJson.description || String(chRes.status));
-  }
-
-  let sent = 0, blocked = 0, failed = 0, totalTargets = 0;
-  if (mode === 'all' || mode === 'bot') {
-    const uids = await getActiveUserIds(env);
-    totalTargets = uids.length;
-    const kb = dropBotKb(draft.count);
-    for (const uid of uids) {
-      let r = await tg(env, 'sendPhoto', {
-        chat_id: uid, photo: draft.file_id, caption: draft.bot_text,
-        parse_mode: 'HTML', reply_markup: kb,
-      }).catch(() => null);
-      let j = r ? await r.json().catch(() => ({})) : {};
-      if (r && r.status === 429) {
-        await sleep(((j.parameters && j.parameters.retry_after) || 1) * 1000);
-        r = await tg(env, 'sendPhoto', {
-          chat_id: uid, photo: draft.file_id, caption: draft.bot_text,
-          parse_mode: 'HTML', reply_markup: kb,
-        }).catch(() => null);
-        j = r ? await r.json().catch(() => ({})) : {};
-      }
-      if (j && j.ok) {
-        sent++;
-      } else if (r && (r.status === 403 || /blocked|deactivated|initiate|forbidden|chat not found/i.test(j.description || ''))) {
-        blocked++;
-        await d.prepare('UPDATE users SET is_active=0 WHERE uid=?').bind(uid).run();
-      } else {
-        failed++;
-      }
-      await sleep(50);
+  try {
+    const botUsername = await getBotUsername(env);
+    let channelReport = '⏭ Не отправлялся';
+    if (mode === 'all' || mode === 'channel') {
+      const chRes = await tg(env, 'sendPhoto', {
+        chat_id: channelId(env), photo: draft.file_id, caption: draft.channel_text,
+        parse_mode: 'HTML', reply_markup: dropChannelKb(botUsername),
+      });
+      const chJson = await chRes.json().catch(() => ({}));
+      channelReport = chJson.ok
+        ? '✅ Опубликован'
+        : '❌ Ошибка: ' + esc(chJson.description || String(chRes.status));
     }
-  }
 
-  await d.prepare('DELETE FROM drop_draft WHERE uid=?').bind(chatId).run();
-  const botReport = (mode === 'all' || mode === 'bot')
-    ? '📩 <b>Рассылка в боте</b> (всего: ' + totalTargets + '):\n' +
-      '• Доставлено: <b>' + sent + '</b>\n' +
-      '• Заблокировали бота (is_active = 0): <b>' + blocked + '</b>' +
-      (failed ? '\n• Прочие ошибки: <b>' + failed + '</b>' : '')
-    : '📩 <b>Рассылка в боте:</b> ⏭ Не запускалась';
-  await say(env, chatId,
-    '📊 <b>Отчёт по анонсу новинок</b>\n\n' +
-    '📢 <b>Пост в канал</b> (<code>' + esc(channelId(env)) + '</code>): ' + channelReport + '\n\n' +
-    botReport,
-  );
+    await d.prepare('DELETE FROM drop_draft WHERE uid=?').bind(chatId).run();
+
+    if (mode === 'channel') {
+      await finishDropJob(env, d, {
+        id: 0, admin_id: chatId, msg_id: messageId, channel_report: channelReport,
+        mode, total: 0, sent: 0, blocked: 0, failed: 0,
+      });
+      return;
+    }
+
+    const uids = await getActiveUserIds(env);
+    const jobId = Date.now();
+    await d.prepare(
+      "INSERT INTO drop_job (id, admin_id, msg_id, file_id, bot_text, count, channel_report, total, sent, blocked, failed, mode, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, 0, 0, ?, 'running')"
+    ).bind(jobId, chatId, messageId || 0, draft.file_id, draft.bot_text, draft.count, channelReport, uids.length, mode).run();
+
+    for (let i = 0; i < uids.length; i += 80) {
+      const chunk = uids.slice(i, i + 80);
+      await d.batch(chunk.map(uid => d.prepare('INSERT OR IGNORE INTO drop_queue (job_id, uid) VALUES (?, ?)').bind(jobId, uid)));
+    }
+
+    if (!uids.length) {
+      await finishDropJob(env, d, {
+        id: jobId, admin_id: chatId, msg_id: messageId, channel_report: channelReport,
+        mode, total: 0, sent: 0, blocked: 0, failed: 0,
+      });
+      return;
+    }
+
+    if (messageId) {
+      await tg(env, 'editMessageText', {
+        chat_id: chatId, message_id: messageId, parse_mode: 'HTML',
+        text: '⏳ <b>Рассылка запущена: 0 / ' + uids.length + '</b>\nПрогресс будет обновляться здесь…',
+      }).catch(() => {});
+    }
+    await triggerDropStep(env, origin, jobId);
+  } catch (e) {
+    await d.prepare('DELETE FROM drop_draft WHERE uid=?').bind(chatId).run();
+    await say(env, chatId, '❌ Ошибка запуска рассылки: ' + esc(e.message));
+  }
 }
 
-async function handleDropCallback(env, cq) {
+async function handleDropCallback(env, cq, origin) {
   const uid = cq.from.id, chatId = cq.message ? cq.message.chat.id : uid;
   if (!admin(env, uid)) {
     await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, show_alert: true, text: 'Доступно только администратору.' });
@@ -782,7 +885,7 @@ async function handleDropCallback(env, cq) {
   }
   if (['all', 'bot', 'channel'].includes(action)) {
     await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: 'Запускаю…' });
-    await executeDrop(env, chatId, cq.message && cq.message.message_id, action);
+    await executeDrop(env, chatId, cq.message && cq.message.message_id, action, origin);
   }
 }
 
@@ -872,7 +975,7 @@ async function handle(env, update, origin = '') {
   }
   const cq = update.callback_query;
   if (cq && String(cq.data || '').startsWith('drop:')) {
-    await handleDropCallback(env, cq);
+    await handleDropCallback(env, cq, origin);
     return;
   }
   if (cq && String(cq.data || '').startsWith('new_arrivals:')) {
@@ -1021,6 +1124,14 @@ export default {
       const j = await r.json();
       return new Response(j.ok ? '✅ Бот @' + me.result.username + ' подключён! Напиши ему /start' : '❌ Ошибка: ' + j.description,
         { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    }
+
+    if (url.pathname === '/internal/drop-step' && request.method === 'POST') {
+      if (request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== (await hookSecret(env)))
+        return new Response('forbidden', { status: 403 });
+      const { jobId } = await request.json().catch(() => ({}));
+      if (jobId) ctx.waitUntil(runDropStep(env, jobId, url.origin));
+      return new Response('ok');
     }
 
     if (url.pathname === '/webhook' && request.method === 'POST') {
