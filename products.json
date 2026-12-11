@@ -1,5 +1,25 @@
 [
  {
+  "id": 136,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Джерси РБ Лейпциг 19/20 Домашняя · Лига Чемпионов",
+  "club": "Джерси РБ Лейпциг",
+  "league": "",
+  "era": "Ретро",
+  "named": "Без фамилии",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "L",
+  "byn": 80,
+  "rub": 2390,
+  "stock": "В наличии",
+  "photos": [
+   "img/p136_mximn7n5_1.jpg",
+   "img/p136_mximn7n5_2.jpg"
+  ]
+ },
+ {
   "id": 135,
   "cat": "jersey",
   "auth": "replica",
