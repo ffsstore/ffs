@@ -1,5 +1,25 @@
 [
  {
+  "id": 130,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Джерси Бразилия 2014 Домашняя Неймар 10",
+  "club": "Джерси Бразилия",
+  "league": "",
+  "era": "Современные",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "L",
+  "byn": 80,
+  "rub": 2690,
+  "stock": "В наличии",
+  "photos": [
+   "img/p130_mximbo2p_1.jpg",
+   "img/p130_mximbo2p_2.jpg"
+  ]
+ },
+ {
   "id": 129,
   "cat": "jersey",
   "auth": "replica",
