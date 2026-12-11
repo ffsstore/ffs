@@ -1,5 +1,25 @@
 [
  {
+  "id": 131,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Джерси Франция 2022 Домашняя Мбаппе 10 · ЧМ-2022",
+  "club": "Джерси Франция",
+  "league": "",
+  "era": "Современные",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "XL",
+  "byn": 80,
+  "rub": 2690,
+  "stock": "В наличии",
+  "photos": [
+   "img/p131_mximdqqk_1.jpg",
+   "img/p131_mximdqqk_2.jpg"
+  ]
+ },
+ {
   "id": 130,
   "cat": "jersey",
   "auth": "replica",
