@@ -1,5 +1,25 @@
 [
  {
+  "id": 133,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Джерси Милан 10/11 Третья Роналдиньо 80",
+  "club": "Джерси Милан",
+  "league": "",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "M",
+  "byn": 85,
+  "rub": 2990,
+  "stock": "В наличии",
+  "photos": [
+   "img/p133_mximjtbn_1.jpg",
+   "img/p133_mximjtbn_2.jpg"
+  ]
+ },
+ {
   "id": 132,
   "cat": "jersey",
   "auth": "replica",
