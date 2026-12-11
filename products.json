@@ -1,5 +1,25 @@
 [
  {
+  "id": 134,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Джерси ПСЖ 21/22 Домашняя Месси 30 (Jordan)",
+  "club": "Джерси ПСЖ",
+  "league": "",
+  "era": "Современные",
+  "named": "Без фамилии",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "XL",
+  "byn": 80,
+  "rub": 2690,
+  "stock": "В наличии",
+  "photos": [
+   "img/p134_mximktb1_1.jpg",
+   "img/p134_mximktb1_2.jpg"
+  ]
+ },
+ {
   "id": 133,
   "cat": "jersey",
   "auth": "replica",
