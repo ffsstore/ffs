@@ -1,5 +1,25 @@
 [
  {
+  "id": 132,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Джерси Бразилия 2010 Гостевая Кака 10 · ЧМ-2010",
+  "club": "Джерси Бразилия",
+  "league": "",
+  "era": "Современные",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "M",
+  "byn": 80,
+  "rub": 2690,
+  "stock": "В наличии",
+  "photos": [
+   "img/p132_mximezg6_1.jpg",
+   "img/p132_mximezg6_2.jpg"
+  ]
+ },
+ {
   "id": 131,
   "cat": "jersey",
   "auth": "replica",
