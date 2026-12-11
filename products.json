@@ -1,5 +1,25 @@
 [
  {
+  "id": 143,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Джерси Реал Мадрид 19/20 Гостевая (длинный рукав)",
+  "club": "Джерси Реал Мадрид",
+  "league": "",
+  "era": "Ретро",
+  "named": "Без фамилии",
+  "sleeve": "Длинный",
+  "version": "Фанатская",
+  "size": "S/M",
+  "byn": 70,
+  "rub": 2490,
+  "stock": "В наличии",
+  "photos": [
+   "img/p143_mximxqhe_1.jpg",
+   "img/p143_mximxqhe_2.jpg"
+  ]
+ },
+ {
   "id": 142,
   "cat": "jersey",
   "auth": "replica",
