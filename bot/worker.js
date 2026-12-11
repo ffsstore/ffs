@@ -526,18 +526,31 @@ async function buildDropCollage(env, items) {
   const keys = items.map(p => p.photos && p.photos[0]).filter(Boolean).slice(0, 9);
   const fetched = (await Promise.all(keys.map(k => fetchImgBytes(env, k)))).filter(b => b && b.length > 0);
   if (!fetched.length) throw new Error('Не удалось загрузить фото новинок для коллажа');
-  let img = env.IMAGES.input(toStream(unb64(DARK_BG_PNG_B64)))
+  const bg = unb64(DARK_BG_PNG_B64);
+  // Cloudflare Images ограничивает 10 transforms на один вызов, поэтому собираем 3 строки параллельно (≤7 transforms), затем склеиваем их в 1104×1104 (4 transforms)
+  const rowCount = Math.ceil(fetched.length / 3);
+  const rows = await Promise.all(Array.from({ length: rowCount }, async (_, r) => {
+    let rowImg = env.IMAGES.input(toStream(bg))
+      .transform({ width: COLLAGE_SIZE, height: COLLAGE_CELL, fit: 'cover' });
+    for (let c = 0; c < 3; c++) {
+      const idx = r * 3 + c;
+      if (idx >= fetched.length) break;
+      const left = COLLAGE_GAP + c * (COLLAGE_CELL + COLLAGE_GAP);
+      rowImg = rowImg.draw(
+        env.IMAGES.input(toStream(fetched[idx])).transform({ width: COLLAGE_CELL, height: COLLAGE_CELL, fit: 'cover' }),
+        { top: 0, left },
+      );
+    }
+    const rowOut = await rowImg.output({ format: 'image/png' });
+    return new Uint8Array(await rowOut.response().arrayBuffer());
+  }));
+  let canvas = env.IMAGES.input(toStream(bg))
     .transform({ width: COLLAGE_SIZE, height: COLLAGE_SIZE, fit: 'cover' });
-  for (let i = 0; i < fetched.length; i++) {
-    const row = Math.floor(i / 3), col = i % 3;
-    const top = COLLAGE_GAP + row * (COLLAGE_CELL + COLLAGE_GAP);
-    const left = COLLAGE_GAP + col * (COLLAGE_CELL + COLLAGE_GAP);
-    img = img.draw(
-      env.IMAGES.input(toStream(fetched[i])).transform({ width: COLLAGE_CELL, height: COLLAGE_CELL, fit: 'cover' }),
-      { top, left },
-    );
+  for (let r = 0; r < rows.length; r++) {
+    const top = COLLAGE_GAP + r * (COLLAGE_CELL + COLLAGE_GAP);
+    canvas = canvas.draw(env.IMAGES.input(toStream(rows[r])), { top, left: 0 });
   }
-  const out = await img.output({ format: 'image/jpeg', quality: 88 });
+  const out = await canvas.output({ format: 'image/jpeg', quality: 88 });
   return new Uint8Array(await out.response().arrayBuffer());
 }
 
