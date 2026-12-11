@@ -15,3 +15,10 @@ database_id = "5d831441-b302-4118-b6b8-c51424394b35"
 [[r2_buckets]]
 binding = "IMG"
 bucket_name = "ffs-img"
+
+# сборка коллажа 3×3 для анонсов /drop (Cloudflare Images binding)
+[images]
+binding = "IMAGES"
+
+# CHANNEL_ID можно задать в Cloudflare → Settings → Variables and Secrets
+# (например, @footballfitstore или -100xxxxxxxxxx). Если не задан — используется @footballfitstore.

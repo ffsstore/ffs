@@ -71,23 +71,32 @@ async function db(env) {
       'CREATE TABLE IF NOT EXISTS optout (uid INTEGER PRIMARY KEY)',
       'CREATE TABLE IF NOT EXISTS draft (uid INTEGER, mid INTEGER, file_id TEXT, PRIMARY KEY (uid, mid))',
       // все, кто писал боту, пользовался магазином или подавал заявку в канал (src: bot / shop / join / old)
-      'CREATE TABLE IF NOT EXISTS users (uid INTEGER PRIMARY KEY, first_ts INTEGER, last_ts INTEGER, src TEXT)',
+      'CREATE TABLE IF NOT EXISTS users (uid INTEGER PRIMARY KEY, first_ts INTEGER, last_ts INTEGER, src TEXT, username TEXT, is_active INTEGER NOT NULL DEFAULT 1)',
+      'CREATE TABLE IF NOT EXISTS drop_draft (uid INTEGER PRIMARY KEY, file_id TEXT, bot_text TEXT, channel_text TEXT, count INTEGER, waiting_edit INTEGER DEFAULT 0, sending INTEGER DEFAULT 0, updated_ts INTEGER)',
       // старые пользователи — из того, что бот уже знал до появления таблицы users
-      "INSERT OR IGNORE INTO users SELECT uid, MIN(ts), MAX(ts), 'old' FROM ev GROUP BY uid",
-      "INSERT OR IGNORE INTO users SELECT uid, MIN(ts), MAX(ts), 'old' FROM sub GROUP BY uid",
-      "INSERT OR IGNORE INTO users SELECT DISTINCT uid, 0, 0, 'old' FROM rem",
-      "INSERT OR IGNORE INTO users SELECT uid, 0, 0, 'old' FROM optout",
+      "INSERT OR IGNORE INTO users (uid, first_ts, last_ts, src) SELECT uid, MIN(ts), MAX(ts), 'old' FROM ev GROUP BY uid",
+      "INSERT OR IGNORE INTO users (uid, first_ts, last_ts, src) SELECT uid, MIN(ts), MAX(ts), 'old' FROM sub GROUP BY uid",
+      "INSERT OR IGNORE INTO users (uid, first_ts, last_ts, src) SELECT DISTINCT uid, 0, 0, 'old' FROM rem",
+      "INSERT OR IGNORE INTO users (uid, first_ts, last_ts, src) SELECT uid, 0, 0, 'old' FROM optout",
     ]) await env.DB.prepare(q).run();
+    // миграция существующей таблицы users (добавляем username и is_active, если их ещё нет)
+    for (const q of [
+      'ALTER TABLE users ADD COLUMN username TEXT',
+      'ALTER TABLE users ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1',
+    ]) { try { await env.DB.prepare(q).run(); } catch {} }
     ready = true;
   }
   return env.DB;
 }
-async function seenUser(env, uid, src) {
+async function seenUser(env, uid, src, username = null) {
   if (!env.DB || !uid) return;
   try {
     const now = Date.now();
-    await (await db(env)).prepare('INSERT INTO users (uid, first_ts, last_ts, src) VALUES (?, ?, ?, ?) ON CONFLICT(uid) DO UPDATE SET last_ts=excluded.last_ts')
-      .bind(uid, now, now, src).run();
+    const uname = username ? String(username) : null;
+    await (await db(env)).prepare(
+      'INSERT INTO users (uid, first_ts, last_ts, src, username, is_active) VALUES (?, ?, ?, ?, ?, 1) ' +
+      'ON CONFLICT(uid) DO UPDATE SET last_ts=excluded.last_ts, is_active=1, username=COALESCE(excluded.username, users.username)'
+    ).bind(uid, now, now, src, uname).run();
   } catch (e) { console.error('seenUser', e); }
 }
 async function usersStats(env) {
@@ -349,7 +358,7 @@ const HELP =
   '<code>/add Арсенал 26/27 домашняя | M | 50 | 1890 | 9500 | игровая</code>\n' +
   '<code>/add Nike Phantom GT2 Elite FG | 42.5 (27 см) | 360 | 11490 | оригинал б/у</code>\n\n' +
   'Метки (необязательно): игровая, оригинал, под заказ, доставка со склада, б/у, длинный рукав. ₽ и ₸ можно не писать — ₽ посчитается по курсу.\n\n' +
-  '<b>Другое:</b>\n/photos 12 — заменить фото у товара (сначала пришли фото)\n/list — последние товары с номерами\n/sold 45 — убрать проданный товар\n/price 45 70 2490 15000 — новая цена (BYN, ₽, ₸)\n/cancel — сбросить присланные фото\n/users — сколько пользователей у бота';
+  '<b>Другое:</b>\n/drop — анонс нового поступления (сначала тест только админу)\n/photos 12 — заменить фото у товара (сначала пришли фото)\n/list — последние товары с номерами\n/sold 45 — убрать проданный товар\n/price 45 70 2490 15000 — новая цена (BYN, ₽, ₸)\n/cancel — сбросить присланные фото / отменить правку\n/users — сколько пользователей у бота';
 
 async function download(env, ph, prefix) {
   const out = [];
@@ -371,7 +380,33 @@ async function adminCmd(env, msg) {
   }
   if (/^\/(help|admin)/.test(text)) { await say(env, chat, HELP); return true; }
   if (/^\/users/.test(text)) { await say(env, chat, await usersStats(env)); return true; }
-  if (/^\/cancel/.test(text)) { await d.prepare('DELETE FROM draft WHERE uid=?').bind(chat).run(); await say(env, chat, '🗑 Фото сброшены.'); return true; }
+  if (/^\/cancel/.test(text)) {
+    await d.prepare('DELETE FROM draft WHERE uid=?').bind(chat).run();
+    const dd = await d.prepare('SELECT waiting_edit FROM drop_draft WHERE uid=?').bind(chat).first();
+    if (dd && dd.waiting_edit) {
+      await d.prepare('UPDATE drop_draft SET waiting_edit=0 WHERE uid=?').bind(chat).run();
+      await say(env, chat, '↩️ Редактирование текста анонса отменено.');
+    } else {
+      await say(env, chat, '🗑 Фото сброшены.');
+    }
+    return true;
+  }
+  if (/^\/drop\b/.test(text)) { await startDropPreview(env, chat); return true; }
+  // если админ нажал «✏️ Изменить текст» в предпросмотре /drop и прислал новый текст
+  if (text && !text.startsWith('/')) {
+    const dd = await d.prepare('SELECT * FROM drop_draft WHERE uid=?').bind(chat).first();
+    if (dd && dd.waiting_edit) {
+      if (text.length > 1000) {
+        await say(env, chat, '❌ Текст слишком длинный (' + text.length + ' симв.). Максимум для подписи к фото — 1000 символов. Пришли короче или /cancel.');
+        return true;
+      }
+      const updated = { ...dd, bot_text: text, channel_text: text, waiting_edit: 0, updated_ts: Date.now() };
+      await d.prepare('UPDATE drop_draft SET bot_text=?, channel_text=?, waiting_edit=0, updated_ts=? WHERE uid=?')
+        .bind(updated.bot_text, updated.channel_text, updated.updated_ts, chat).run();
+      await sendDropPreview(env, chat, updated);
+      return true;
+    }
+  }
   if (!/^\/(add|list|sold|del|price|photos)/.test(text)) return false;
   if (!env.GH_TOKEN) { await say(env, chat, '❌ Не задан секрет GH_TOKEN в Cloudflare.'); return true; }
   try {
@@ -434,10 +469,346 @@ async function adminCmd(env, msg) {
   return true;
 }
 
-async function handle(env, update) {
+// ---------- анонс нового поступления (/drop) + листалка 15 новинок ----------
+const DROP_LIMIT = 15;
+const COLLAGE_CELL = 360;
+const COLLAGE_GAP = 6;
+const COLLAGE_SIZE = COLLAGE_CELL * 3 + COLLAGE_GAP * 4; // 1104x1104 px
+const DARK_BG_PNG_B64 = 'iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFElEQVR4nGMQIhEwjGoY1TB8NQAAt942AcfyGf8AAAAASUVORK5CYII=';
+
+const channelId = env => String(env.CHANNEL_ID || '@' + MAIN_CHANNEL).trim();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const toStream = bytes => new ReadableStream({ start(c) { c.enqueue(bytes); c.close(); } });
+
+let cachedBotUsername = null;
+async function getBotUsername(env) {
+  if (cachedBotUsername) return cachedBotUsername;
+  const me = await (await tg(env, 'getMe', {})).json().catch(() => ({}));
+  if (me.ok && me.result && me.result.username) cachedBotUsername = me.result.username;
+  return cachedBotUsername || '';
+}
+
+async function getLatestProducts(env, limit = DROP_LIMIT) {
+  let P = null;
+  if (env.GH_TOKEN) {
+    try { P = (await loadP(env)).P; } catch (e) { console.error('loadP fallback', e); }
+  }
+  if (!P) {
+    const r = await fetch(SHOP + 'products.json?t=' + Date.now());
+    if (!r.ok) throw new Error('Не удалось загрузить каталог (HTTP ' + r.status + ')');
+    P = await r.json();
+  }
+  return [...P]
+    .filter(p => p && p.stock !== 'Продано')
+    .sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0))
+    .slice(0, limit);
+}
+
+async function fetchImgBytes(env, key) {
+  if (!key) return null;
+  if (/^https?:\/\//i.test(key)) {
+    const r = await fetch(key);
+    return r.ok ? new Uint8Array(await r.arrayBuffer()) : null;
+  }
+  if (env.IMG) {
+    const o = await env.IMG.get(key);
+    if (o) return new Uint8Array(await o.arrayBuffer());
+  }
+  for (const ref of ['main', '993d0b242c7380b1b8b8447c55fb0445911edbf2']) {
+    const r = await fetch('https://raw.githubusercontent.com/' + REPO + '/' + ref + '/' + key);
+    if (r.ok) return new Uint8Array(await r.arrayBuffer());
+  }
+  return null;
+}
+
+async function buildDropCollage(env, items) {
+  if (!env.IMAGES) throw new Error('Не подключена привязка IMAGES в wrangler.toml');
+  const keys = items.map(p => p.photos && p.photos[0]).filter(Boolean).slice(0, 9);
+  const fetched = (await Promise.all(keys.map(k => fetchImgBytes(env, k)))).filter(b => b && b.length > 0);
+  if (!fetched.length) throw new Error('Не удалось загрузить фото новинок для коллажа');
+  let img = env.IMAGES.input(toStream(unb64(DARK_BG_PNG_B64)))
+    .transform({ width: COLLAGE_SIZE, height: COLLAGE_SIZE, fit: 'cover' });
+  for (let i = 0; i < fetched.length; i++) {
+    const row = Math.floor(i / 3), col = i % 3;
+    const top = COLLAGE_GAP + row * (COLLAGE_CELL + COLLAGE_GAP);
+    const left = COLLAGE_GAP + col * (COLLAGE_CELL + COLLAGE_GAP);
+    img = img.draw(
+      env.IMAGES.input(toStream(fetched[i])).transform({ width: COLLAGE_CELL, height: COLLAGE_CELL, fit: 'cover' }),
+      { top, left },
+    );
+  }
+  const out = await img.output({ format: 'image/jpeg', quality: 88 });
+  return new Uint8Array(await out.response().arrayBuffer());
+}
+
+function buildDropTexts(items) {
+  const count = items.length;
+  const top3 = items.slice(0, 3).map(p => esc(p.title));
+  const rest = Math.max(0, count - top3.length);
+  const allJersey = items.every(p => p.cat === 'jersey');
+  const restWord = allJersey ? plur(rest, 'форма', 'формы', 'форм') : plur(rest, 'новинка', 'новинки', 'новинок');
+  const lineDrop = 'В этом дропе: ' + top3.join(', ') + (rest > 0 ? ' и ещё ' + rest + ' ' + restWord : '') + '.';
+  return {
+    botText:
+      '🔥 <b>Новое поступление в FootballFitStore!</b>\n\n' +
+      lineDrop + '\n\n' +
+      'Смотри все ' + count + ' новинок прямо в боте 👇',
+    channelText:
+      '🔥 <b>Новое поступление в FootballFitStore!</b>\n\n' +
+      lineDrop + '\n\n' +
+      'Жми кнопку ниже, чтобы посмотреть весь завоз и заказать в боте 👇',
+  };
+}
+
+async function tgPhotoBytes(env, chatId, bytes, filename, caption, replyMarkup) {
+  const fd = new FormData();
+  fd.append('chat_id', String(chatId));
+  fd.append('photo', new Blob([bytes], { type: 'image/jpeg' }), filename);
+  if (caption) {
+    fd.append('caption', caption);
+    fd.append('parse_mode', 'HTML');
+  }
+  if (replyMarkup) fd.append('reply_markup', JSON.stringify(replyMarkup));
+  return fetch('https://api.telegram.org/bot' + token(env) + '/sendPhoto', { method: 'POST', body: fd });
+}
+
+async function getActiveUserIds(env) {
+  const d = await db(env);
+  const { results } = await d.prepare(
+    'SELECT uid FROM users WHERE COALESCE(is_active, 1) = 1 AND uid NOT IN (SELECT uid FROM optout)'
+  ).all();
+  return results.map(r => r.uid);
+}
+
+const dropBotKb = count => ({
+  inline_keyboard: [[{ text: '🔥 Смотреть весь завоз (' + count + ')', callback_data: 'new_arrivals:0' }]],
+});
+const dropChannelKb = botUsername => ({
+  inline_keyboard: [[{ text: '🔥 Смотреть завоз и заказать в боте', url: 'https://t.me/' + botUsername + '?start=new_arrivals' }]],
+});
+const dropDecisionKb = n => ({
+  inline_keyboard: [
+    [{ text: '🚀 Отправить в бот (' + n + ' чел.) и в канал', callback_data: 'drop:all' }],
+    [{ text: '📩 Только рассылка в боте (' + n + ' чел.)', callback_data: 'drop:bot' }],
+    [{ text: '📢 Только пост в канал', callback_data: 'drop:channel' }],
+    [{ text: '✏️ Изменить текст', callback_data: 'drop:edit' }],
+    [{ text: '❌ Отмена', callback_data: 'drop:cancel' }],
+  ],
+});
+
+async function sendDropPreview(env, chatId, draft, collageBytes = null) {
+  const [botUsername, activeUsers] = await Promise.all([getBotUsername(env), getActiveUserIds(env)]);
+  const r1 = collageBytes
+    ? await tgPhotoBytes(env, chatId, collageBytes, 'drop_collage.jpg', draft.bot_text, dropBotKb(draft.count))
+    : await tg(env, 'sendPhoto', {
+        chat_id: chatId, photo: draft.file_id, caption: draft.bot_text,
+        parse_mode: 'HTML', reply_markup: dropBotKb(draft.count),
+      });
+  const j1 = await r1.json().catch(() => ({}));
+  if (!j1.ok) throw new Error('Telegram sendPhoto (тест 1): ' + (j1.description || r1.status));
+  const fileId = draft.file_id || (j1.result.photo && j1.result.photo[j1.result.photo.length - 1].file_id);
+
+  const r2 = await tg(env, 'sendPhoto', {
+    chat_id: chatId, photo: fileId, caption: draft.channel_text,
+    parse_mode: 'HTML', reply_markup: dropChannelKb(botUsername),
+  });
+  const j2 = await r2.json().catch(() => ({}));
+  if (!j2.ok) throw new Error('Telegram sendPhoto (тест 2): ' + (j2.description || r2.status));
+
+  await say(env, chatId,
+    '🧪 <b>Тестовый предпросмотр анонса</b>\n\n' +
+    '1️⃣ Выше — уведомление в боте\n' +
+    '2️⃣ Выше — пост в канал <code>' + esc(channelId(env)) + '</code>\n\n' +
+    '<i>Пока ничего не разослано и не опубликовано. Выбери действие:</i>',
+    { reply_markup: dropDecisionKb(activeUsers.length) },
+  );
+  return fileId;
+}
+
+async function startDropPreview(env, chatId) {
+  try {
+    await say(env, chatId, '⏳ Собираю реальный коллаж 3×3 из последних ' + DROP_LIMIT + ' новинок…');
+    const items = await getLatestProducts(env, DROP_LIMIT);
+    if (!items.length) { await say(env, chatId, '❌ В каталоге нет доступных товаров.'); return; }
+    const collageBytes = await buildDropCollage(env, items);
+    const { botText, channelText } = buildDropTexts(items);
+    const draft = { uid: chatId, file_id: '', bot_text: botText, channel_text: channelText, count: items.length };
+    const fileId = await sendDropPreview(env, chatId, draft, collageBytes);
+    await (await db(env)).prepare(
+      'INSERT OR REPLACE INTO drop_draft (uid, file_id, bot_text, channel_text, count, waiting_edit, sending, updated_ts) VALUES (?, ?, ?, ?, ?, 0, 0, ?)'
+    ).bind(chatId, fileId, botText, channelText, items.length, Date.now()).run();
+  } catch (e) {
+    await say(env, chatId, '❌ Не удалось собрать предпросмотр /drop: ' + esc(e.message));
+  }
+}
+
+async function executeDrop(env, chatId, messageId, mode) {
+  const d = await db(env);
+  const draft = await d.prepare('SELECT * FROM drop_draft WHERE uid=?').bind(chatId).first();
+  if (!draft || !draft.file_id) {
+    await say(env, chatId, '❌ Черновик анонса не найден или уже отправлен. Запусти /drop заново.');
+    return;
+  }
+  if (draft.sending) return;
+  await d.prepare('UPDATE drop_draft SET sending=1, waiting_edit=0 WHERE uid=?').bind(chatId).run();
+  if (messageId) {
+    await tg(env, 'editMessageText', {
+      chat_id: chatId, message_id: messageId, parse_mode: 'HTML',
+      text: '⏳ <b>Отправляю анонс…</b> По завершении пришлю подробный отчёт.',
+    }).catch(() => {});
+  }
+
+  const botUsername = await getBotUsername(env);
+  let channelReport = '⏭ Не отправлялся';
+  if (mode === 'all' || mode === 'channel') {
+    const chRes = await tg(env, 'sendPhoto', {
+      chat_id: channelId(env), photo: draft.file_id, caption: draft.channel_text,
+      parse_mode: 'HTML', reply_markup: dropChannelKb(botUsername),
+    });
+    const chJson = await chRes.json().catch(() => ({}));
+    channelReport = chJson.ok
+      ? '✅ Опубликован'
+      : '❌ Ошибка: ' + esc(chJson.description || String(chRes.status));
+  }
+
+  let sent = 0, blocked = 0, failed = 0, totalTargets = 0;
+  if (mode === 'all' || mode === 'bot') {
+    const uids = await getActiveUserIds(env);
+    totalTargets = uids.length;
+    const kb = dropBotKb(draft.count);
+    for (const uid of uids) {
+      let r = await tg(env, 'sendPhoto', {
+        chat_id: uid, photo: draft.file_id, caption: draft.bot_text,
+        parse_mode: 'HTML', reply_markup: kb,
+      }).catch(() => null);
+      let j = r ? await r.json().catch(() => ({})) : {};
+      if (r && r.status === 429) {
+        await sleep(((j.parameters && j.parameters.retry_after) || 1) * 1000);
+        r = await tg(env, 'sendPhoto', {
+          chat_id: uid, photo: draft.file_id, caption: draft.bot_text,
+          parse_mode: 'HTML', reply_markup: kb,
+        }).catch(() => null);
+        j = r ? await r.json().catch(() => ({})) : {};
+      }
+      if (j && j.ok) {
+        sent++;
+      } else if (r && (r.status === 403 || /blocked|deactivated|initiate|forbidden|chat not found/i.test(j.description || ''))) {
+        blocked++;
+        await d.prepare('UPDATE users SET is_active=0 WHERE uid=?').bind(uid).run();
+      } else {
+        failed++;
+      }
+      await sleep(50);
+    }
+  }
+
+  await d.prepare('DELETE FROM drop_draft WHERE uid=?').bind(chatId).run();
+  const botReport = (mode === 'all' || mode === 'bot')
+    ? '📩 <b>Рассылка в боте</b> (всего: ' + totalTargets + '):\n' +
+      '• Доставлено: <b>' + sent + '</b>\n' +
+      '• Заблокировали бота (is_active = 0): <b>' + blocked + '</b>' +
+      (failed ? '\n• Прочие ошибки: <b>' + failed + '</b>' : '')
+    : '📩 <b>Рассылка в боте:</b> ⏭ Не запускалась';
+  await say(env, chatId,
+    '📊 <b>Отчёт по анонсу новинок</b>\n\n' +
+    '📢 <b>Пост в канал</b> (<code>' + esc(channelId(env)) + '</code>): ' + channelReport + '\n\n' +
+    botReport,
+  );
+}
+
+async function handleDropCallback(env, cq) {
+  const uid = cq.from.id, chatId = cq.message ? cq.message.chat.id : uid;
+  if (!admin(env, uid)) {
+    await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, show_alert: true, text: 'Доступно только администратору.' });
+    return;
+  }
+  const action = String(cq.data || '').slice(5);
+  const d = await db(env);
+  if (action === 'cancel') {
+    await d.prepare('DELETE FROM drop_draft WHERE uid=?').bind(chatId).run();
+    await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: 'Отменено' });
+    if (cq.message) {
+      await tg(env, 'editMessageText', {
+        chat_id: chatId, message_id: cq.message.message_id, parse_mode: 'HTML',
+        text: '❌ Анонс отменён. Ничего не отправлено.',
+      }).catch(() => {});
+    }
+    return;
+  }
+  if (action === 'edit') {
+    const draft = await d.prepare('SELECT uid FROM drop_draft WHERE uid=?').bind(chatId).first();
+    if (!draft) {
+      await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, show_alert: true, text: 'Черновик не найден. Запусти /drop заново.' });
+      return;
+    }
+    await d.prepare('UPDATE drop_draft SET waiting_edit=1 WHERE uid=?').bind(chatId).run();
+    await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id });
+    await say(env, chatId, '✏️ Пришли новый текст для анонса (до 1000 символов, можно HTML: &lt;b&gt;жирный&lt;/b&gt;, &lt;i&gt;курсив&lt;/i&gt;).\n\nОтменить редактирование — /cancel');
+    return;
+  }
+  if (['all', 'bot', 'channel'].includes(action)) {
+    await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: 'Запускаю…' });
+    await executeDrop(env, chatId, cq.message && cq.message.message_id, action);
+  }
+}
+
+async function sendNewArrivalCard(env, chatId, idx, origin, editMsgId = null) {
+  const items = await getLatestProducts(env, DROP_LIMIT);
+  if (!items.length) {
+    await say(env, chatId, 'Пока нет доступных новинок. Загляни в каталог 👇', { reply_markup: KEYBOARD });
+    return;
+  }
+  const total = items.length;
+  const i = ((Number(idx) || 0) % total + total) % total;
+  const p = items[i];
+  const prev = (i - 1 + total) % total;
+  const next = (i + 1) % total;
+  const price = [p.byn ? p.byn + ' BYN' : '', p.rub ? p.rub + ' ₽' : '', p.kzt ? p.kzt + ' ₸' : ''].filter(Boolean).join(' / ');
+  const caption =
+    '🔥 <b>Новинка ' + (i + 1) + ' из ' + total + '</b>\n\n' +
+    '<b>' + esc(p.title) + '</b>\n' +
+    (price ? '💰 Цена: <b>' + price + '</b>\n' : '') +
+    (p.size ? '📏 Размер: ' + esc(p.size) + '\n' : '') +
+    (p.stock ? '📦 ' + esc(p.stock) : '');
+  const reply_markup = {
+    inline_keyboard: [
+      [
+        { text: '⬅️', callback_data: 'new_arrivals:' + prev },
+        { text: (i + 1) + '/' + total, callback_data: 'new_arrivals:noop' },
+        { text: '➡️', callback_data: 'new_arrivals:' + next },
+      ],
+      [
+        { text: '🛒 Заказать', web_app: { url: SHOP + '?p=' + p.id } },
+        { text: '💬 Менеджер', url: 'https://t.me/' + MANAGER },
+      ],
+    ],
+  };
+  const rawPhoto = p.photos && p.photos[0];
+  const photoUrl = rawPhoto ? (/^https?:\/\//i.test(rawPhoto) ? rawPhoto : origin + '/' + rawPhoto) : null;
+  if (editMsgId && photoUrl) {
+    const r = await tg(env, 'editMessageMedia', {
+      chat_id: chatId, message_id: editMsgId,
+      media: { type: 'photo', media: photoUrl, caption, parse_mode: 'HTML' },
+      reply_markup,
+    });
+    const j = await r.json().catch(() => ({}));
+    if (j.ok || /message is not modified/i.test(j.description || '')) return;
+  }
+  if (photoUrl) {
+    const r = await tg(env, 'sendPhoto', { chat_id: chatId, photo: photoUrl, caption, parse_mode: 'HTML', reply_markup });
+    const j = await r.json().catch(() => ({}));
+    if (j.ok) return;
+  }
+  await say(env, chatId, caption, { reply_markup });
+}
+
+async function handle(env, update, origin = '') {
   const pm = update.message && update.message.chat && update.message.chat.type === 'private' ? update.message.from : null;
-  if (update.chat_join_request) await seenUser(env, update.chat_join_request.from.id, 'join');
-  else if (pm || update.callback_query) await seenUser(env, (pm || update.callback_query.from).id, 'bot');
+  if (update.chat_join_request) await seenUser(env, update.chat_join_request.from.id, 'join', update.chat_join_request.from.username);
+  else if (pm || update.callback_query) {
+    const u = pm || update.callback_query.from;
+    await seenUser(env, u.id, 'bot', u.username);
+  }
   // заявка на вступление в канал → приветствие с каталогом, затем одобряем заявку
   const jr = update.chat_join_request;
   // заявка в другой канал (например, «Футбольные вещи из WB & OZON») → сначала подписка на FFS
@@ -466,6 +837,18 @@ async function handle(env, update) {
     return;
   }
   const cq = update.callback_query;
+  if (cq && String(cq.data || '').startsWith('drop:')) {
+    await handleDropCallback(env, cq);
+    return;
+  }
+  if (cq && String(cq.data || '').startsWith('new_arrivals:')) {
+    const val = String(cq.data).slice('new_arrivals:'.length);
+    await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id }).catch(() => {});
+    if (val === 'noop') return;
+    const chatId = cq.message ? cq.message.chat.id : cq.from.id;
+    await sendNewArrivalCard(env, chatId, parseInt(val, 10) || 0, origin, cq.message && cq.message.message_id);
+    return;
+  }
   if (cq && String(cq.data || '').startsWith('chk:')) {
     const chatId = Number(cq.data.slice(4)), uid = cq.from.id;
     const m = await (await tg(env, 'getChatMember', { chat_id: '@' + MAIN_CHANNEL, user_id: uid })).json().catch(() => ({}));
@@ -498,6 +881,10 @@ async function handle(env, update) {
     await tg(env, 'sendMessage', { chat_id: msg.chat.id,
       text: stop ? '🔕 Готово, больше не буду присылать напоминания и уведомления.\nВключить снова — /notify' : '🔔 Уведомления снова включены.',
       reply_markup: KEYBOARD });
+    return;
+  }
+  if (/^\/start(@\w+)?\s+new_arrivals\b/i.test(text.trim())) {
+    await sendNewArrivalCard(env, msg.chat.id, 0, origin);
     return;
   }
   const isStart = text.startsWith('/start');
@@ -606,7 +993,7 @@ export default {
       if (request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== (await hookSecret(env)))
         return new Response('forbidden', { status: 403 });
       const update = await request.json();
-      ctx.waitUntil(handle(env, update));
+      ctx.waitUntil(handle(env, update, url.origin));
       return new Response('ok');
     }
 
