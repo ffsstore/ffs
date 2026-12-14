@@ -1,5 +1,26 @@
 [
  {
+  "id": 149,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Реал Мадрид 07/08 Домашняя Ван Нистелрой 17",
+  "club": "Реал Мадрид",
+  "league": "Ла Лига",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 105,
+  "rub": 2900,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p149_mxnbg9g6_1.jpg",
+   "img/p149_mxnbg9g6_2.jpg"
+  ]
+ },
+ {
   "id": 148,
   "cat": "jersey",
   "auth": "replica",
