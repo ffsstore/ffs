@@ -1,5 +1,26 @@
 [
  {
+  "id": 146,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Барселона 01/02 Домашняя Хави 6",
+  "club": "Барселона",
+  "league": "Ла Лига",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 105,
+  "rub": 2900,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p146_mxnb9qn1_1.jpg",
+   "img/p146_mxnb9qn1_2.jpg"
+  ]
+ },
+ {
   "id": 145,
   "cat": "jersey",
   "auth": "replica",
