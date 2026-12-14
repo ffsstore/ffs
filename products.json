@@ -1,5 +1,26 @@
 [
  {
+  "id": 145,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Реал Мадрид 15/16 Домашняя Бэйл 11",
+  "club": "Реал Мадрид",
+  "league": "Ла Лига",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 110,
+  "rub": 3100,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p145_mxnayktq_1.jpg",
+   "img/p145_mxnayktq_2.jpg"
+  ]
+ },
+ {
   "id": 144,
   "cat": "jersey",
   "auth": "replica",
