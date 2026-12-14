@@ -1,5 +1,26 @@
 [
  {
+  "id": 148,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Реал Мадрид 20/21 Домашняя Бензема 9",
+  "club": "Реал Мадрид",
+  "league": "Ла Лига",
+  "era": "Современные",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 105,
+  "rub": 2900,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p148_mxnbg751_1.jpg",
+   "img/p148_mxnbg751_2.jpg"
+  ]
+ },
+ {
   "id": 147,
   "cat": "jersey",
   "auth": "replica",
