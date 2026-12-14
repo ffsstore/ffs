@@ -1,5 +1,27 @@
 [
  {
+  "id": 144,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Барселона 12/13 Выездная Месси 10 (2)",
+  "club": "Барселона",
+  "league": "Ла Лига",
+  "era": "Ретро",
+  "named": "Без фамилии",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 105,
+  "rub": 2900,
+  "kzt": 11000,
+  "stock": "В наличии",
+  "ship": "warehouse",
+  "photos": [
+   "img/p144_mxmqt8zv_1.jpg",
+   "img/p144_mxmqt8zv_2.jpg"
+  ]
+ },
+ {
   "id": 143,
   "cat": "jersey",
   "auth": "replica",
