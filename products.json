@@ -1,5 +1,26 @@
 [
  {
+  "id": 151,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Реал Мадрид 02/03 Выездная Зидан 5",
+  "club": "Реал Мадрид",
+  "league": "Ла Лига",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 105,
+  "rub": 2900,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p151_mxne4dnz_1.jpg",
+   "img/p151_mxne4dnz_2.jpg"
+  ]
+ },
+ {
   "id": 150,
   "cat": "jersey",
   "auth": "replica",
