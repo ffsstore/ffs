@@ -1,5 +1,26 @@
 [
  {
+  "id": 147,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Реал Мадрид 17/18 Выездная Бензема 9",
+  "club": "Реал Мадрид",
+  "league": "Ла Лига",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 105,
+  "rub": 2900,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p147_mxnbg3hs_1.jpg",
+   "img/p147_mxnbg3hs_2.jpg"
+  ]
+ },
+ {
   "id": 146,
   "cat": "jersey",
   "auth": "replica",
