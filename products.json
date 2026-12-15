@@ -1,5 +1,25 @@
 [
  {
+  "id": 153,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Джерси сборной Англии 09/10 Бекхэм 7",
+  "club": "Джерси сборной Англии",
+  "league": "",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "XL",
+  "byn": 90,
+  "rub": 2990,
+  "stock": "В наличии",
+  "photos": [
+   "img/p153_mxojjmve_1.jpg",
+   "img/p153_mxojjmve_2.jpg"
+  ]
+ },
+ {
   "id": 152,
   "cat": "jersey",
   "auth": "replica",
