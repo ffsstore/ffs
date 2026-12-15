@@ -1,5 +1,25 @@
 [
  {
+  "id": 152,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Джерси Манчестер Юнайтед 21/22 Роналду  7",
+  "club": "Джерси Манчестер Юнайтед",
+  "league": "",
+  "era": "Современные",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Игровая",
+  "size": "L/XL",
+  "byn": 90,
+  "rub": 2990,
+  "stock": "В наличии",
+  "photos": [
+   "img/p152_mxojhz3q_1.jpg",
+   "img/p152_mxojhz3q_2.jpg"
+  ]
+ },
+ {
   "id": 151,
   "cat": "jersey",
   "auth": "replica",
