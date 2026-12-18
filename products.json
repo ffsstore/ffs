@@ -1,5 +1,28 @@
 [
  {
+  "id": 162,
+  "cat": "boots",
+  "auth": "original",
+  "title": "Nike Mercurial Superfly 10 Elite FG",
+  "brand": "Nike",
+  "model": "Mercurial Superfly 10 Elite FG",
+  "surface": "FG (натуральный газон)",
+  "state": "Новые",
+  "size": "EU 43",
+  "byn": 900,
+  "rub": 25000,
+  "stock": "Под заказ",
+  "sup": true,
+  "express_price_byn": 1045,
+  "express_price_rub": 29100,
+  "photos": [
+   "img/p162_mxsupyeb_1.jpg",
+   "img/p162_mxsupyeb_2.jpg",
+   "img/p162_mxsupyeb_3.jpg",
+   "img/p162_mxsupyeb_4.jpg"
+  ]
+ },
+ {
   "id": 161,
   "cat": "boots",
   "auth": "original",
