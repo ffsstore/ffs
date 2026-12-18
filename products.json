@@ -1,5 +1,26 @@
 [
  {
+  "id": 160,
+  "cat": "boots",
+  "auth": "original",
+  "title": "Adidas Predator 26 Elite FG",
+  "brand": "Adidas",
+  "model": "Predator 26 Elite FG",
+  "surface": "FG (натуральный газон)",
+  "state": "Новые",
+  "size": "EU 40.5, 41, 42, 42.5, 43",
+  "byn": 865,
+  "rub": 24000,
+  "stock": "Под заказ",
+  "sup": true,
+  "express_price_byn": 1010,
+  "express_price_rub": 28100,
+  "photos": [
+   "img/p160_mxsupqbw_1.jpg",
+   "img/p160_mxsupqbw_2.jpg"
+  ]
+ },
+ {
   "id": 159,
   "cat": "boots",
   "auth": "original",
