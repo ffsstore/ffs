@@ -306,21 +306,56 @@ async function loadP(env) { const f = await gh(env, 'products.json'); return { s
 async function saveP(env, P, sha, message) {
   await gh(env, 'products.json', { method: 'PUT', body: JSON.stringify({ message, sha, content: b64(new TextEncoder().encode(JSON.stringify(P, null, 1))) }) });
 }
+const CAT_NAMES = { jersey: 'Джерси', boots: 'Бутсы', tf: 'Сороконожки', futsal: 'Футзалки', ball: 'Мячи' };
+function detectFootwearCat(title, flags) {
+  if (/\btf\b|сороконож/i.test(title)) return 'tf';
+  if (/\b(?:ic|in)\b|футзал/i.test(title)) return 'futsal';
+  if (/\b(?:fg|ag|sg)\b|бутс/i.test(title)) return 'boots';
+  if (/\btf\b|сороконож/i.test(flags)) return 'tf';
+  if (/\b(?:ic|in)\b|футзал/i.test(flags)) return 'futsal';
+  if (/\b(?:fg|ag|sg)\b|бутс/i.test(flags)) return 'boots';
+  return 'boots';
+}
+function detectSurface(title, cat) {
+  if (cat === 'tf') return 'TF (искусственный газон)';
+  if (cat === 'futsal') return 'IC / IN (зал)';
+  if (/\bfg\b.*\bag\b|\bag\b.*\bfg\b/i.test(title)) return 'FG/AG (газон и искусственное поле)';
+  if (/\bsg\b/i.test(title)) return 'SG (мягкий натуральный газон)';
+  if (/\bag\b/i.test(title)) return 'AG (искусственный газон)';
+  if (/\bfg\b/i.test(title)) return 'FG (натуральный газон)';
+  return '';
+}
 function parseItem(text, P) {
   const parts = text.replace(/^\/add(@\w+)?\s*/i, '').split('|').map(s => s.trim());
   if (parts.length < 3) return null;
   let [title, size, bynS, rubS, kztS] = parts;
   const flags = parts.join(' ').toLowerCase().replace(/ё/g, 'е');   // метки можно писать где угодно, даже без «|»
-  const byn = parseInt(bynS, 10);
-  const rub = parseInt((String(rubS || '').match(/\d[\d\s]*/) || ['0'])[0].replace(/\s/g, ''), 10) || 0;
+  const bynM = String(bynS || '').match(/^\s*(\d[\d\s]*)(?:\s*\/\s*(\d[\d\s]*))?/);
+  const byn = bynM ? parseInt(bynM[1].replace(/\s/g, ''), 10) : 0;
+  let express_price_byn = bynM && bynM[2] ? parseInt(bynM[2].replace(/\s/g, ''), 10) : 0;
+  const rubM = String(rubS || '').match(/^\s*(\d[\d\s]*)(?:\s*\/\s*(\d[\d\s]*))?/);
+  const rub = rubM ? parseInt(rubM[1].replace(/\s/g, ''), 10) : 0;
+  let express_price_rub = rubM && rubM[2] ? parseInt(rubM[2].replace(/\s/g, ''), 10) : 0;
   const kzt = parseInt((String(kztS || '').match(/^\s*(\d[\d\s]*)/) || ['', '0'])[1].replace(/\s/g, ''), 10) || 0;
+  const expBynKv = flags.match(/express(?:_price)?_byn\s*[:=\s]\s*(\d[\d\s]*)/i);
+  const expRubKv = flags.match(/express(?:_price)?_rub\s*[:=\s]\s*(\d[\d\s]*)/i);
+  if (expBynKv) express_price_byn = parseInt(expBynKv[1].replace(/\s/g, ''), 10) || express_price_byn;
+  if (expRubKv) express_price_rub = parseInt(expRubKv[1].replace(/\s/g, ''), 10) || express_price_rub;
+  if (!express_price_byn) {
+    const expM = flags.match(/(?:экспресс|express)\s*[:=\-]?\s*(\d[\d\s]*)(?:\s*(?:byn|р|₽|rub)?\s*[/,\s]\s*(\d[\d\s]*))?/i);
+    if (expM) {
+      express_price_byn = parseInt(expM[1].replace(/\s/g, ''), 10) || 0;
+      if (expM[2] && !express_price_rub) express_price_rub = parseInt(expM[2].replace(/\s/g, ''), 10) || 0;
+    }
+  }
   const SZ = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'];
   const rg = String(size).toUpperCase().replace(/XXL/g, '2XL').match(/^(\d?X{0,1}[SML]|\dXL|XL)\s*[-–—]\s*(\d?X{0,1}[SML]|\dXL|XL)$/);
   if (rg && SZ.includes(rg[1]) && SZ.includes(rg[2])) size = SZ.slice(SZ.indexOf(rg[1]), SZ.indexOf(rg[2]) + 1).join(' / ');
   if (!title || !size || !byn) return null;
-  const boots = /бутс|boots|nike|adidas|puma|mizuno|predator|mercurial|phantom|tiempo|f50|copa|future/i.test(flags) && !/джерси/i.test(flags);
-  const o = { id: Math.max(0, ...P.map(p => p.id)) + 1, cat: boots ? 'boots' : 'jersey', auth: /оригинал/.test(flags) ? 'original' : 'replica', title };
-  if (!boots) {
+  const isFootwear = !/джерси/i.test(flags) && /бутс|сороконож|футзал|boots|\b(?:tf|ic|in|fg|ag|sg)\b|nike|adidas|puma|mizuno|joma|asics|kelme|umbro|new\s*balance|predator|mercurial|phantom|tiempo|f50|copa|future|ultra|morelia|top\s*flex|gato|sala/i.test(flags);
+  const cat = isFootwear ? detectFootwearCat(title, flags) : 'jersey';
+  const o = { id: Math.max(0, ...P.map(p => p.id)) + 1, cat, auth: /оригинал/.test(flags) ? 'original' : 'replica', title };
+  if (!isFootwear) {
     const club = Object.keys(CLUBS).sort((a, b) => b.length - a.length).find(c => title.toLowerCase().startsWith(c.toLowerCase()));
     const same = club && P.find(p => p.club === club);
     const y = (title.match(/\b(\d{2})\/\d{2}\b/) || [])[1];
@@ -330,14 +365,19 @@ function parseItem(text, P) {
       named: /\s\d{1,2}$/.test(title.replace(/·.*$/, '').trim()) ? 'С фамилией' : 'Без фамилии',
       sleeve: /длинн/.test(flags) ? 'Длинный' : 'Короткий', version: /игров/.test(flags) ? 'Игровая' : 'Фанатская' });
   } else {
-    const brand = (title.match(/^(Nike|Adidas|Puma|Mizuno|New Balance)/i) || [])[1] || '';
-    Object.assign(o, { brand, model: title.replace(new RegExp('^' + brand + '\\s*', 'i'), '').split('·')[0].trim(),
-      surface: /\bag\b/i.test(title) ? 'AG (искусственный газон)' : /\bfg\b/i.test(title) ? 'FG (натуральный газон)' : '' });
+    const brand = (title.match(/\b(Nike|Adidas|Puma|Mizuno|New Balance|Joma|Asics|Kelme|Umbro)\b/i) || [])[1] || '';
+    const model = title
+      .replace(/^(?:Бутсы|Сороконожки|Футзалки)\s+/i, '')
+      .replace(brand ? new RegExp('^' + brand + '\\s*', 'i') : /^$/, '')
+      .split('·')[0].trim();
+    Object.assign(o, { brand, model, surface: detectSurface(title, cat) });
     if (/б\/у|бу\b/.test(flags)) o.state = 'Б/у';
   }
   Object.assign(o, { size, byn });
   if (rub) o.rub = rub;
   if (kzt) o.kzt = kzt;
+  if (express_price_byn) o.express_price_byn = express_price_byn;
+  if (express_price_rub) o.express_price_rub = express_price_rub;
   const warehouse = /(?:доставка\s+)?со\s+склада/.test(flags);
   if (warehouse) {
     o.stock = 'В наличии';
@@ -347,7 +387,7 @@ function parseItem(text, P) {
     o.sup = true;
   } else {
     o.stock = 'В наличии';
-    if (o.cat === 'boots') o.ship = 'warehouse'; // бутсы в наличии: доставка 4–10 дней
+    if (isFootwear && !express_price_byn) o.ship = 'warehouse'; // обувь в наличии без двух тарифов: доставка 4–10 дней
   }
   return o;
 }
@@ -358,8 +398,10 @@ const HELP =
   '2. Отправь строку:\n<code>/add Название | Размер | BYN | ₽ | ₸ | метки</code>\n\n' +
   'Примеры:\n<code>/add Челси 19/20 третья Ковачич 17 | S | 75 | 2690</code>\n' +
   '<code>/add Арсенал 26/27 домашняя | M | 50 | 1890 | 9500 | игровая</code>\n' +
-  '<code>/add Nike Phantom GT2 Elite FG | 42.5 (27 см) | 360 | 11490 | оригинал б/у</code>\n\n' +
-  'Метки (необязательно): игровая, оригинал, под заказ, доставка со склада, б/у, длинный рукав. ₽ и ₸ можно не писать — ₽ посчитается по курсу.\n\n' +
+  '<code>/add Nike Phantom GT2 Elite FG | 42.5 (27 см) | 360 | 11490 | оригинал б/у</code>\n' +
+  '<code>/add Nike Mercurial Vapor 15 TF | 42 | 190 | 5900 | экспресс 250 / 7500</code>\n\n' +
+  'Метки (необязательно): игровая, оригинал, под заказ, доставка со склада, б/у, длинный рукав, экспресс BYN / ₽ (или BYN/экспресс_BYN). ₽ и ₸ можно не писать — ₽ посчитается по курсу.\n' +
+  'Обувь распределяется автоматически: TF / Сороконожки → Сороконожки, IC / IN / Футзалки → Футзалки, FG / AG / SG / Бутсы → Бутсы.\n\n' +
   '<b>Другое:</b>\n/drop — анонс нового поступления (сначала тест только админу)\n/photos 12 — заменить фото у товара (сначала пришли фото)\n/list — последние товары с номерами\n/sold 45 — убрать проданный товар\n/price 45 70 2490 15000 — новая цена (BYN, ₽, ₸)\n/cancel — сбросить присланные фото / отменить правку\n/users — сколько пользователей у бота';
 
 async function download(env, ph, prefix) {
@@ -465,8 +507,10 @@ async function adminCmd(env, msg) {
     o.photos = imgs.map(f => f.path);
     await saveWithImgs(env, imgs, [o, ...fresh.P].sort((a, b) => b.id - a.id), 'Добавлен: ' + o.title);
     await d.prepare('DELETE FROM draft WHERE uid=?').bind(chat).run();
-    const rows = [['Категория', o.cat === 'boots' ? 'Бутсы' : 'Джерси'], ['Клуб', o.club], ['Лига', o.league], ['Тип', o.era], ['Версия', o.version],
+    const rows = [['Категория', CAT_NAMES[o.cat] || o.cat], ['Клуб', o.club], ['Лига', o.league], ['Тип', o.era], ['Версия', o.version],
+      ['Бренд', o.brand], ['Покрытие', o.surface],
       ['Размер', o.size], ['Цена', o.byn + ' BYN' + (o.rub ? ' / ' + o.rub + ' ₽' : ' (₽ по курсу)') + (o.kzt ? ' / ' + o.kzt + ' ₸' : '')],
+      ['Экспресс (4–10 дн.)', o.express_price_byn ? o.express_price_byn + ' BYN' + (o.express_price_rub ? ' / ' + o.express_price_rub + ' ₽' : '') : ''],
       ['Наличие', o.ship === 'warehouse' ? o.stock + ' (доставка со склада)' : o.stock], ['Оригинал/реплика', o.auth === 'original' ? 'Оригинал' : 'Реплика']]
       .filter(r => r[1]).map(r => r[0] + ': ' + esc(r[1])).join('\n');
     await say(env, chat, '✅ <b>Добавлено на сайт</b> (номер ' + o.id + ')\n' + esc(o.title) + '\n\n' + rows + '\n\nПоявится через 1–2 минуты. Ошибся — /sold ' + o.id + ' и добавь заново.',
@@ -910,7 +954,9 @@ async function sendNewArrivalCard(env, chatId, idx, origin, editMsgId = null) {
   const p = items[i];
   const prev = (i - 1 + total) % total;
   const next = (i + 1) % total;
-  const price = [p.byn ? p.byn + ' BYN' : '', p.rub ? p.rub + ' ₽' : '', p.kzt ? p.kzt + ' ₸' : ''].filter(Boolean).join(' / ');
+  const price = p.express_price_byn
+    ? 'от ' + p.byn + ' BYN' + (p.rub ? ' / от ' + p.rub + ' ₽' : '') + ' (⚡ от 4 дней)'
+    : [p.byn ? p.byn + ' BYN' : '', p.rub ? p.rub + ' ₽' : '', p.kzt ? p.kzt + ' ₸' : ''].filter(Boolean).join(' / ');
   const caption =
     '🔥 <b>Новинка ' + (i + 1) + ' из ' + total + '</b>\n\n' +
     '<b>' + esc(p.title) + '</b>\n' +
@@ -1075,6 +1121,13 @@ async function sniperAdd(env, request) {
     if (!o) return json({ ok: false, error: 'Could not parse text' }, 400);
     const bodyKzt = parseInt(body.priceKzt ?? body.kzt, 10) || 0;
     if (!o.kzt && bodyKzt) o.kzt = bodyKzt;
+    const bodyExpByn = parseInt(body.express_price_byn ?? body.expressPriceByn, 10) || 0;
+    const bodyExpRub = parseInt(body.express_price_rub ?? body.expressPriceRub, 10) || 0;
+    if (!o.express_price_byn && bodyExpByn) {
+      o.express_price_byn = bodyExpByn;
+      if (o.ship === 'warehouse' && !/(?:доставка\s+)?со\s+склада/i.test(body.text)) delete o.ship;
+    }
+    if (!o.express_price_rub && bodyExpRub) o.express_price_rub = bodyExpRub;
     const prefix = 'img/p' + o.id + '_' + Date.now().toString(36);
     let imgs;
     try {

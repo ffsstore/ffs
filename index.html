@@ -48,6 +48,7 @@ h2 small{font-size:13px;color:var(--mut);font-weight:600}
 .badge{position:absolute;top:8px;left:8px;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:8px;text-transform:uppercase;letter-spacing:.3px}
 .b-orig{background:var(--grn);color:#002b14}.b-rep{background:#3a3a44;color:#e2e2ea}
 .b-ord{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.6);font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:8px}
+.b-exp{position:absolute;bottom:8px;left:8px;z-index:2;background:rgba(11,11,13,.84);border:1px solid rgba(42,171,238,.5);color:#7dd3fc;backdrop-filter:blur(6px);font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:8px;letter-spacing:.1px}
 .info{padding:10px 11px 12px}
 .info b{display:block;font-size:13.5px;font-weight:700;line-height:1.25;min-height:34px}
 .info .sz{font-size:12px;color:var(--mut);margin-top:4px}
@@ -99,6 +100,13 @@ h2 small{font-size:13px;color:var(--mut);font-weight:600}
 .heart{position:absolute;top:6px;right:6px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;font-size:16px;line-height:1}
 .fixed>.btn{width:100%}.fixed .row3{display:flex;gap:8px}.fixed .row3 .sq{flex:none;width:52px;font-size:20px;padding:12px 0}
 .szpick{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.szpick p{width:100%;font-size:13px;color:var(--mut);font-weight:600}
+.dlvpick{display:flex;flex-direction:column;gap:8px;margin:12px 0}.dlvpick p{font-size:13px;color:var(--mut);font-weight:600}
+.dlvopt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:14px;background:var(--card2);border:1.5px solid var(--line);font-size:14px;font-weight:700;text-align:left;transition:border-color .15s,background .15s}
+.dlvopt.on{border-color:var(--acc);background:rgba(42,171,238,.12);color:#fff}
+.dlvopt small{display:block;font-size:12px;font-weight:500;color:var(--mut);margin-top:2px}.dlvopt.on small{color:#b8e1f8}
+.dlvopt .rd{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #555;display:grid;place-items:center}
+.dlvopt.on .rd{border-color:var(--acc)}.dlvopt.on .rd::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.cdlv{display:flex;gap:6px;margin-top:6px}.cdlv button{padding:4px 8px;border-radius:8px;background:var(--card2);border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--mut)}.cdlv button.on{border-color:var(--acc);color:var(--acc);background:rgba(42,171,238,.12)}
 .cl{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid #1d1d22;border-radius:16px;padding:10px;margin-bottom:10px}
 .cl .im{position:relative;flex:none;width:76px;height:76px;border-radius:12px;overflow:hidden;background:#121215}.cl .im img{width:100%;height:100%;object-fit:cover}.cl .im svg{width:100%;height:100%}
 .cl .tx{flex:1;min-width:0;text-align:left}.cl .tx b{display:block;font-size:14px;line-height:1.25}.cl .tx span{display:block;font-size:12px;color:var(--mut);margin-top:3px}.cl .tx i{display:block;font-style:normal;font-weight:900;margin-top:5px}
@@ -159,8 +167,8 @@ const CATS=[
 const FILTERS={
  jersey:[['club','Клуб / сборная'],['league','Лига'],['era','Тип'],['named','Фамилия'],['sleeve','Рукав'],['version','Версия'],['size','Размер'],['stock','Наличие']],
  boots:[['brand','Бренд'],['model','Модель'],['size','Размер'],['surface','Покрытие'],['state','Состояние'],['stock','Наличие']],
- futsal:[['brand','Бренд'],['model','Модель'],['size','Размер'],['state','Состояние'],['stock','Наличие']],
- tf:[['brand','Бренд'],['model','Модель'],['size','Размер'],['state','Состояние'],['stock','Наличие']],
+ futsal:[['brand','Бренд'],['model','Модель'],['size','Размер'],['surface','Покрытие'],['state','Состояние'],['stock','Наличие']],
+ tf:[['brand','Бренд'],['model','Модель'],['size','Размер'],['surface','Покрытие'],['state','Состояние'],['stock','Наличие']],
  ball:[['brand','Бренд'],['model','Модель'],['bsize','Размер мяча'],['type','Тип'],['stock','Наличие']]
 };
 const SIZE_ORDER=['XS','S','M','L','XL','2XL','3XL'];
@@ -175,16 +183,23 @@ const tg=window.Telegram&&Telegram.WebApp; if(tg){tg.ready();tg.expand();try{tg.
 const $=s=>document.querySelector(s), view=$('#view');
 let st={page:'home',cat:null,auth:'all',f:{},pmin:'',pmax:'',sort:'new',q:'',prod:null};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const rub=p=>p.rub||Math.ceil((p.byn+(p.stock==='Под заказ'||p.ship==='warehouse'?0:20))*RUB/10)*10; // под заказ и со склада: доставка уже в цене; иначе +20 BYN для РФ. Округление вверх до 10 ₽
+const hasExpress=p=>!!(p&&+p.express_price_byn>0);
+const rub=p=>p.rub||Math.ceil((p.byn+(p.stock==='Под заказ'||p.ship==='warehouse'||hasExpress(p)?0:20))*RUB/10)*10; // под заказ, со склада и с экспресс-тарифом: доставка уже в цене; иначе +20 BYN для РФ. Округление вверх до 10 ₽
+const expByn=p=>+p.express_price_byn||0;
+const expRub=p=>+p.express_price_rub||(expByn(p)?Math.ceil(expByn(p)*RUB/10)*10:0);
+const itemByn=(p,dlv)=>dlv==='express'&&hasExpress(p)?expByn(p):(+p.byn||0);
+const itemRub=(p,dlv)=>dlv==='express'&&hasExpress(p)?expRub(p):(p.byn?rub(p):0);
+const dlvShort=dlv=>dlv==='express'?'Экспресс':'Стандарт';
+const dlvLabel=dlv=>dlv==='express'?'Экспресс (4–10 дн.)':'Стандарт (18–35 дн.)';
 const kzt=p=>+(p.priceKzt||p.kzt)||0;
-const priceTxt=p=>p.byn?`<span>${rub(p).toLocaleString('ru')} ₽</span><i>/ ${p.byn} BYN</i>${kzt(p)?`<i>/ ${kzt(p).toLocaleString('ru')} ₸</i>`:''}`:`Цена по запросу`;
+const priceTxt=p=>!p.byn?`Цена по запросу`:hasExpress(p)?`<span>от ${p.byn} BYN</span><i>/ от ${rub(p).toLocaleString('ru')} ₽</i>${kzt(p)?`<i>/ ${kzt(p).toLocaleString('ru')} ₸</i>`:''}`:`<span>${rub(p).toLocaleString('ru')} ₽</span><i>/ ${p.byn} BYN</i>${kzt(p)?`<i>/ ${kzt(p).toLocaleString('ru')} ₸</i>`:''}`;
 function shirt(p){const [a,b,c]=p.shirt;return `<svg viewBox="0 0 200 200"><path d="M62 28 L84 20 Q100 34 116 20 L138 28 L176 54 L160 86 L142 76 L142 178 L58 178 L58 76 L40 86 L24 54 Z" fill="${a}" stroke="rgba(0,0,0,.25)" stroke-width="2"/><path d="M84 20 Q100 34 116 20 L112 18 Q100 28 88 18Z" fill="${c}"/><path d="M58 150 H142 V160 H58Z" fill="${b}" opacity=".9"/><path d="M24 54 L40 86 L50 81 L34 49Z" fill="${b}"/><path d="M176 54 L160 86 L150 81 L166 49Z" fill="${b}"/></svg>`}
 // фото товаров хранятся в Cloudflare R2, отдаёт их воркер (в репозитории только оформление: logo, hero, cat_*, size_chart)
 const isrc=u=>/^img\//.test(u)?`src="https://ffs-bot.vovapronin87.workers.dev/${u}"`:`src="${u}"`;
 const pic=p=>p.photos&&p.photos.length?`<img ${isrc(p.photos[0])} alt="${esc(p.title)}" loading="lazy">`:shirt(p);
 const gallery=p=>p.photos&&p.photos.length?`<div class="slides" id="sl">${p.photos.map(u=>`<img ${isrc(u)} alt="">`).join('')}</div>${p.photos.length>1?`<div class="dots">${p.photos.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}`:shirt(p);
 const badge=p=>`<span class="badge ${p.auth==='original'?'b-orig':'b-rep'}">${p.auth==='original'?'Оригинал':'Реплика'}</span>`+(p.ship==='warehouse'?`<span class="b-ord">В наличии</span>`:p.stock&&p.stock!=='В наличии'?`<span class="b-ord">${esc(p.stock)}</span>`:'');
-const card=p=>`<button class="item" data-id="${p.id}"><div class="ph" style="--glow:${p.glow||'#333'}">${pic(p)}<span class="heart" data-fav="${p.id}">${isFav(p.id)?'❤️':'🤍'}</span></div><div class="info"><b>${esc(p.title)}</b><div class="sz">${(STATS[p.id]?.view||0)>=FOMO.view?`<span class="vw">👁 ${STATS[p.id].view}</span>`:''}Размер: ${esc(p.size)}${p.auth==='original'?' · <span style="color:var(--grn);font-weight:700">Оригинал</span>':''}${p.ship==='warehouse'?' · <span style="color:var(--grn);font-weight:700">В наличии</span>':p.stock&&p.stock!=='В наличии'?' · '+esc(p.stock):' · <span style="color:var(--grn);font-weight:700">В наличии</span>'}</div>${fitDiff(p)===0?'<span class="mine">✅ твой размер</span>':''}${(STATS[p.id]?.cart||0)>=FOMO.cart?`<span class="hot">🔥 В корзине у ${uppl(STATS[p.id].cart)}</span>`:''}<div class="pr">${priceTxt(p)}</div></div></button>`;
+const card=p=>`<button class="item" data-id="${p.id}"><div class="ph" style="--glow:${p.glow||'#333'}">${pic(p)}<span class="heart" data-fav="${p.id}">${isFav(p.id)?'❤️':'🤍'}</span>${hasExpress(p)?'<span class="b-exp">⚡ от 4 дней</span>':''}</div><div class="info"><b>${esc(p.title)}</b><div class="sz">${(STATS[p.id]?.view||0)>=FOMO.view?`<span class="vw">👁 ${STATS[p.id].view}</span>`:''}Размер: ${esc(p.size)}${p.auth==='original'?' · <span style="color:var(--grn);font-weight:700">Оригинал</span>':''}${hasExpress(p)?'':p.ship==='warehouse'?' · <span style="color:var(--grn);font-weight:700">В наличии</span>':p.stock&&p.stock!=='В наличии'?' · '+esc(p.stock):' · <span style="color:var(--grn);font-weight:700">В наличии</span>'}</div>${fitDiff(p)===0?'<span class="mine">✅ твой размер</span>':''}${(STATS[p.id]?.cart||0)>=FOMO.cart?`<span class="hot">🔥 В корзине у ${uppl(STATS[p.id].cart)}</span>`:''}<div class="pr">${priceTxt(p)}</div></div></button>`;
 const CHART={fan:[['S','160–170','50–60',50],['M','170–176','60–68',52],['L','176–182','68–78',54],['XL','182–188','78–88',56],['2XL','188–195','88–100',59]],
  pl:[['S','160–170','50–57',46],['M','170–176','57–65',48],['L','176–182','65–74',50],['XL','182–188','74–84',52],['2XL','188–195','84–94',54]]};
 function fit(p){if(!p.w)return'';const t=CHART[p.version==='Игровая'?'pl':'fan'];let best=t[0];for(const r of t)if(Math.abs(r[3]-p.w)<Math.abs(best[3]-p.w))best=r;
@@ -204,10 +219,11 @@ function home(){
  const q=st.q.trim();
  if(q){const r=P.filter(match);view.innerHTML=`<h2>Поиск <small>${r.length} шт.</small></h2>`+(r.length?`<div class="grid">${r.map(card).join('')}</div>`:`<div class="empty"><b>Ничего не нашли</b>Напиши нам — привезём под заказ</div>`);return}
  const cnt=id=>P.filter(p=>p.cat===id).length;const soon=P.filter(p=>/скоро/i.test(p.stock||''));
+ const catBadge=c=>{const n=cnt(c.id);if(n)return`<em>${n}</em>`;return c.id==='tf'||c.id==='futsal'?'':`<em>Скоро</em>`};
  view.innerHTML=`
  
  <div class="hero"><img src="img/hero.jpg" alt=""><div><h1>Редкие джерси<br>и бутсы</h1><p>Оригиналы и реплики · доставка РБ и РФ</p></div></div>
- <h2>Категории</h2><div class="cats">${CATS.map(c=>`<button class="cat ${c.wide?'wide':''}" data-cat="${c.id}"><img src="${c.img}" alt=""><span>${c.name}</span><em>${cnt(c.id)||'Скоро'}</em></button>`).join('')}</div>
+ <h2>Категории</h2><div class="cats">${CATS.map(c=>`<button class="cat ${c.wide?'wide':''}" data-cat="${c.id}"><img src="${c.img}" alt=""><span>${c.name}</span>${catBadge(c)}</button>`).join('')}</div>
  <button class="faqbtn" data-go="faq"><i>❓</i><div><b>Вопросы и ответы</b><span>Доставка, оплата, размеры, оригинал или реплика</span></div></button>
  `}
 function vals(list,key){const s=[...new Set(list.map(p=>p[key]).filter(Boolean))];return key==='size'?s.sort((a,b)=>(SIZE_ORDER.indexOf(a)+1||+a+100)-(SIZE_ORDER.indexOf(b)+1||+b+100)):s.sort()}
@@ -220,27 +236,41 @@ function filtered(){let r=P.filter(p=>p.cat===st.cat&&(st.auth==='all'||p.auth==
 function catView(){const r=filtered();const nf=Object.values(st.f).reduce((a,v)=>a+v.length,0)+(st.pmin||st.pmax?1:0);
  view.innerHTML=`<div class="seg">${[['all','Все'],['original','Оригинал'],['replica','Реплика']].map(([k,t])=>`<button data-auth="${k}" class="${st.auth===k?'on':''}">${t}</button>`).join('')}</div>
  <div class="bar"><button class="chip ${nf?'on':''}" id="fopen">⚙️ Фильтры${nf?' · '+nf:''}</button>${st.cat==='jersey'&&hasFit()?`<button class="chip ${st.mine?'on':''}" id="mine">✅ Мой размер</button>`:''}${[['asc','Дешевле'],['desc','Дороже']].map(([k,t])=>`<button class="chip ${st.sort===k?'on':''}" data-sort="${k}">${t}</button>`).join('')}<button class="chip ${st.instock?'on':''}" id="instock">В наличии</button></div>
- <div class="count">Найдено: ${r.length}</div>`+(r.length?`<div class="grid">${r.map(card).join('')}</div>${subBtn('cat',st.cat,catLabel(st.cat))}`:`<div class="empty"><b>${P.some(p=>p.cat===st.cat)?'Ничего не подошло':'Скоро в продаже'}</b>Напиши менеджеру — подберём или привезём под заказ<br><br><a class="btn btn-y" href="https://t.me/${MANAGER}">Написать @${MANAGER}</a>${subBtn('cat',st.cat,catLabel(st.cat))}</div>`)}
+ <div class="count">Найдено: ${r.length}</div>`+(r.length?`<div class="grid">${r.map(card).join('')}</div>${subBtn('cat',st.cat,catLabel(st.cat))}`:`<div class="empty"><b>${P.some(p=>p.cat===st.cat)?'Ничего не подошло':(st.cat==='tf'||st.cat==='futsal'?'Пока нет товаров':'Скоро в продаже')}</b>Напиши менеджеру — подберём или привезём под заказ<br><br><a class="btn btn-y" href="https://t.me/${MANAGER}">Написать @${MANAGER}</a>${subBtn('cat',st.cat,catLabel(st.cat))}</div>`)}
 function prodView(){const p=P.find(x=>x.id===st.prod);if(!p){go('home');return}
+ const exp=hasExpress(p);
+ if(exp&&!st.dlv){const ci=CART.find(c=>c.id===p.id);st.dlv=ci&&ci.dlv==='express'?'express':'standard'}
+ const dlv=exp?(st.dlv||'standard'):'standard';
+ const curByn=itemByn(p,dlv),curRub=itemRub(p,dlv);
+ const ppHtml=()=>exp?`<b>${curByn} BYN</b><span>/ ${curRub.toLocaleString('ru')} ₽</span>${dlv!=='express'&&kzt(p)?`<span>/ ${kzt(p).toLocaleString('ru')} ₸</span>`:''}`:(p.byn?`<b>${rub(p).toLocaleString('ru')} ₽</b><span>/ ${p.byn} BYN${p.ship==='warehouse'?'':' для РБ'}</span>${kzt(p)?`<span>/ ${kzt(p).toLocaleString('ru')} ₸</span>`:''}`:'<b style="font-size:22px">Цена по запросу</b>');
+ const noteTxt=()=>exp?(dlv==='express'?'⚡ Экспресс-доставка: 4–10 дней · предоплата':'📦 Стандартная доставка: 18–35 дней · предоплата'):(p.ship==='warehouse'?'В наличии · бесплатная доставка':p.stock==='Скоро в наличии'?'Скоро в наличии — можно забронировать заранее':p.stock==='Под заказ'?'Под заказ: предоплата, доставка со склада 18–35 дней':'В наличии · 1 шт');
  const rows=FILTERS[p.cat].filter(([k])=>p[k]&&k!=='stock').map(([k,t])=>`<div class="row"><span>${t}</span><b>${esc(p[k])}</b></div>`).join('');
- const msg=`Здравствуйте! Хочу заказать: ${p.title}, размер ${st.size||p.size}${p.byn?`, ${p.byn} BYN`:''}`;
  view.innerHTML=`<div class="gal" style="--glow:${p.glow||'#333'}">${gallery(p)}</div>
  <div class="pt">${esc(p.title)}</div>${fomoLines(p).length?`<div class="fomo">${fomoLines(p).map(x=>`<span>${x}</span>`).join('')}</div>`:''}
  <div class="tags"><span class="tag">${p.auth==='original'?'✅ Оригинал':'Реплика'}</span><span class="tag">${esc(p.stock)}</span>${p.sleeve==='Длинный'?'<span class="tag">Длинный рукав</span>':''}${p.version==='Игровая'?'<span class="tag">Игровая версия</span>':''}${p.state==='Б/у'?'<span class="tag">Б/у</span>':''}</div>
- <div class="pp">${p.byn?`<b>${rub(p).toLocaleString('ru')} ₽</b><span>/ ${p.byn} BYN${p.ship==='warehouse'?'':' для РБ'}</span>${kzt(p)?`<span>/ ${kzt(p).toLocaleString('ru')} ₸</span>`:''}`:'<b style="font-size:22px">Цена по запросу</b>'}</div>
- ${p.note?`<div class="note">📝 ${esc(p.note)}</div>`:''}<div class="note">${p.ship==='warehouse'?'В наличии · бесплатная доставка':p.stock==='Скоро в наличии'?'Скоро в наличии — можно забронировать заранее':p.stock==='Под заказ'?'Под заказ: предоплата, доставка со склада 18–35 дней':'В наличии · 1 шт'}</div>
+ <div class="pp" id="pp">${ppHtml()}</div>
+ ${p.note?`<div class="note">📝 ${esc(p.note)}</div>`:''}<div class="note" id="pnote">${noteTxt()}</div>
+ ${exp?`<div class="dlvpick" id="dlvpick"><p>Вариант доставки:</p><button class="dlvopt ${dlv!=='express'?'on':''}" data-dlv="standard"><span>Стандарт (18–35 дн.) — ${p.byn} BYN<small>${rub(p).toLocaleString('ru')} ₽</small></span><span class="rd"></span></button><button class="dlvopt ${dlv==='express'?'on':''}" data-dlv="express"><span>⚡ Экспресс (4–10 дн.) — ${expByn(p)} BYN<small>${expRub(p).toLocaleString('ru')} ₽</small></span><span class="rd"></span></button></div>`:''}
  ${sizesOf(p).length>1?`<div class="szpick" id="szpick"><p>Выбери размер:</p>${sizesOf(p).map(z=>`<button class="chip ${st.size===z?'on':''}" data-pick="${esc(z)}">${esc(z)}</button>`).join('')}</div>`:''}
  <div class="box">${rows}</div>
  ${p.cat==='jersey'&&p.club?subBtn('club',p.club,'новых джерси '+p.club):subBtn('cat',p.cat,catLabel(p.cat))}
  ${p.cat==='jersey'?`<div class="box"><h4>Как подобрать размер</h4>${fitBox(p)}${fit(p)}${p.version==='Игровая'?'Игровая версия сидит плотно — если сомневаешься, бери на размер больше.<br>':''}${p.w?'Сравни с шириной своей футболки от подмышки до подмышки.':'Общая таблица — ориентир, у разных клубов сетка отличается. Точные замеры этой джерси спроси у менеджера.'}<br><button class="btn btn-g" id="chartBtn" style="margin-top:12px">Таблица размеров</button></div>`:''}
- <div class="box"><h4>Доставка и оплата</h4>${p.stock==='Под заказ'&&p.ship!=='warehouse'?'📦 Под заказ: доставка со склада — 18–35 дней<br>':''}${p.ship==='warehouse'?'📦 В наличии · бесплатная доставка в любую страну<br>🇧🇾🇷🇺 Беларусь и Россия — 4–10 дней<br>🇰🇿 Казахстан — 8–14 дней<br>🇧🇾 Оплата для Беларуси — переводом с карты любого банка<br><span style="font-size:12.5px;color:var(--mut)">'+BY_BANKS+' и др.</span><br>🇷🇺 Оплата для России — через Сбербанк<br>🇰🇿 Оплата для Казахстана — через Kaspi<br>🪙 Возможна оплата криптовалютой':'🚚 Бесплатная доставка по СНГ<br>'+(p.stock==='Под заказ'?'🇧🇾 Беларусь — 2–5 дней, Белпочта / Европочта<br>💳 Оплата для Беларуси — предоплата переводом с карты любого банка<br><span style="font-size:12.5px;color:var(--mut)">'+BY_BANKS+' и др.</span><br>':'🇧🇾 Беларусь — 2–5 дней, Белпочта / Европочта, оплата при получении<br>')+'🇷🇺 Россия — 2–5 дней, только СДЭК, оплата через Сбербанк<br>🇰🇿 Казахстан — 8–14 дней, оплата через Kaspi<br>🪙 Возможна оплата криптовалютой<br>Для дальних регионов цена может немного отличаться'}<br><br><a href="https://t.me/sksbvwsis" style="color:var(--acc)">Последние отправки и отзывы →</a><button class="btn btn-g" data-go="faq" style="margin-top:12px">❓ Вопросы и ответы</button></div>
+ <div class="box"><h4>Доставка и оплата</h4>${exp?`📦 Стандарт (18–35 дн.) — ${p.byn} BYN / ${rub(p).toLocaleString('ru')} ₽<br>⚡ Экспресс (4–10 дн.) — ${expByn(p)} BYN / ${expRub(p).toLocaleString('ru')} ₽<br>🚚 Бесплатная доставка в любую страну<br>🇧🇾 Оплата для Беларуси — переводом с карты любого банка<br><span style="font-size:12.5px;color:var(--mut)">${BY_BANKS} и др.</span><br>🇷🇺 Оплата для России — через Сбербанк<br>🇰🇿 Оплата для Казахстана — через Kaspi<br>🪙 Возможна оплата криптовалютой`:(p.stock==='Под заказ'&&p.ship!=='warehouse'?'📦 Под заказ: доставка со склада — 18–35 дней<br>':'')+(p.ship==='warehouse'?'📦 В наличии · бесплатная доставка в любую страну<br>🇧🇾🇷🇺 Беларусь и Россия — 4–10 дней<br>🇰🇿 Казахстан — 8–14 дней<br>🇧🇾 Оплата для Беларуси — переводом с карты любого банка<br><span style="font-size:12.5px;color:var(--mut)">'+BY_BANKS+' и др.</span><br>🇷🇺 Оплата для России — через Сбербанк<br>🇰🇿 Оплата для Казахстана — через Kaspi<br>🪙 Возможна оплата криптовалютой':'🚚 Бесплатная доставка по СНГ<br>'+(p.stock==='Под заказ'?'🇧🇾 Беларусь — 2–5 дней, Белпочта / Европочта<br>💳 Оплата для Беларуси — предоплата переводом с карты любого банка<br><span style="font-size:12.5px;color:var(--mut)">'+BY_BANKS+' и др.</span><br>':'🇧🇾 Беларусь — 2–5 дней, Белпочта / Европочта, оплата при получении<br>')+'🇷🇺 Россия — 2–5 дней, только СДЭК, оплата через Сбербанк<br>🇰🇿 Казахстан — 8–14 дней, оплата через Kaspi<br>🪙 Возможна оплата криптовалютой<br>Для дальних регионов цена может немного отличаться')}<br><br><a href="https://t.me/sksbvwsis" style="color:var(--acc)">Последние отправки и отзывы →</a><button class="btn btn-g" data-go="faq" style="margin-top:12px">❓ Вопросы и ответы</button></div>
  <div style="height:80px"></div>
  <div class="fixed"><div class="row3"><button class="btn btn-g sq" id="pfav">${isFav(p.id)?'❤️':'🤍'}</button><button class="btn btn-g" id="pcart">${inCart(p.id)?'В корзине ✓':'В корзину'}</button><button class="btn btn-y" id="order">Заказать</button></div></div>`;
  $('#pfav').onclick=()=>{toggleFav(p);$('#pfav').textContent=isFav(p.id)?'❤️':'🤍'};
  $('#pcart').onclick=()=>{if(inCart(p.id)){go('cart');return}const z=sizesOf(p);if(z.length>1&&!st.size){toast('Сначала выбери размер');$('#szpick').scrollIntoView({behavior:'smooth',block:'center'});return}
-  addCart(p,z.length>1?st.size:p.size);$('#pcart').textContent='В корзине ✓'};
+  addCart(p,z.length>1?st.size:p.size,exp?(st.dlv||'standard'):undefined);$('#pcart').textContent='В корзине ✓'};
+ document.querySelectorAll('[data-dlv]').forEach(b=>b.onclick=()=>{
+  st.dlv=b.dataset.dlv;
+  const nb=itemByn(p,st.dlv),nr=itemRub(p,st.dlv);
+  $('#pp').innerHTML=`<b>${nb} BYN</b><span>/ ${nr.toLocaleString('ru')} ₽</span>${st.dlv!=='express'&&kzt(p)?`<span>/ ${kzt(p).toLocaleString('ru')} ₸</span>`:''}`;
+  $('#pnote').textContent=st.dlv==='express'?'⚡ Экспресс-доставка: 4–10 дней · предоплата':'📦 Стандартная доставка: 18–35 дней · предоплата';
+  document.querySelectorAll('[data-dlv]').forEach(x=>x.classList.toggle('on',x===b));
+  const ci=CART.find(c=>c.id===p.id);if(ci){ci.dlv=st.dlv;save()}
+ });
  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{st.size=b.dataset.pick;document.querySelectorAll('[data-pick]').forEach(x=>x.classList.toggle('on',x===b))});
- $('#order').onclick=()=>{const z=sizesOf(p);if(z.length>1&&!st.size){toast('Сначала выбери размер');$('#szpick').scrollIntoView({behavior:'smooth',block:'center'});return}go('checkout',{buy:{id:p.id,size:z.length>1?st.size:p.size}})};
+ $('#order').onclick=()=>{const z=sizesOf(p);if(z.length>1&&!st.size){toast('Сначала выбери размер');$('#szpick').scrollIntoView({behavior:'smooth',block:'center'});return}go('checkout',{buy:{id:p.id,size:z.length>1?st.size:p.size,dlv:exp?(st.dlv||'standard'):undefined}})};
  const fg=$('#fitgo');if(fg)fg.onclick=()=>{const h=+$('#hh').value,w=+$('#ww').value;if(!h&&!w){toast('Введи рост и вес');return}PROF.h=h||'';PROF.w=w||'';save();prodView()};
  const fe=$('#fitedit');if(fe)fe.onclick=e=>{e.preventDefault();PROF.h=PROF.w='';save();prodView()};
  const cb=$('#chartBtn');if(cb)cb.onclick=()=>{$('#chart').classList.add('open')};
@@ -274,29 +304,30 @@ const BY_BANKS='Беларусбанк, Белагропромбанк, Прио
 const PAYS={by:['При получении','Криптовалюта'],ru:['Перевод на Сбербанк','Криптовалюта'],kz:['Перевод на Kaspi','Криптовалюта'],other:['Уточнить у менеджера','Криптовалюта']};
 const FIELDS=[['name','ФИО получателя','Иванов Иван Иванович','text',0],['phone','Телефон','+375 29 000-00-00','tel',0],['city','Город','','text',0],['addr','Адрес или номер отделения','','text',0],['tgnick','Твой ник в Telegram','@username','text',0],['comment','Комментарий','Например: нужна до 20 числа','area',0]];
 function coItems(){const l=st.buy?[st.buy]:CART;return l.map(c=>({c,p:P.find(p=>p.id===c.id)})).filter(x=>x.p)}
-function priceFor(p,ct){if(!p.byn)return 'цена по запросу';if(ct==='ru')return rub(p).toLocaleString('ru')+' ₽';if(ct==='kz'&&kzt(p))return kzt(p).toLocaleString('ru')+' ₸';if(ct==='by')return p.byn+' BYN';return `${p.byn} BYN / ${rub(p).toLocaleString('ru')} ₽${kzt(p)?` / ${kzt(p).toLocaleString('ru')} ₸`:''}`}
-function totalFor(r,ct){const q=r.filter(x=>x.p.byn);if(!q.length)return '';const sum=f=>q.reduce((a,x)=>a+f(x.p),0).toLocaleString('ru');
- if(ct==='ru')return sum(rub)+' ₽';if(ct==='kz'&&q.every(x=>kzt(x.p)))return sum(kzt)+' ₸';if(ct==='by')return sum(p=>p.byn)+' BYN';return `${sum(p=>p.byn)} BYN / ${sum(rub)} ₽`}
+function priceFor(p,ct,dlv){const b=itemByn(p,dlv),r=itemRub(p,dlv),kz=dlv!=='express'?kzt(p):0;if(!b)return 'цена по запросу';if(ct==='ru')return r.toLocaleString('ru')+' ₽';if(ct==='kz'&&kz)return kz.toLocaleString('ru')+' ₸';if(ct==='by')return b+' BYN';return `${b} BYN / ${r.toLocaleString('ru')} ₽${kz?` / ${kz.toLocaleString('ru')} ₸`:''}`}
+function totalFor(r,ct){const q=r.filter(x=>itemByn(x.p,x.c.dlv));if(!q.length)return '';const sum=f=>q.reduce((a,x)=>a+f(x),0).toLocaleString('ru');
+ if(ct==='ru')return sum(x=>itemRub(x.p,x.c.dlv))+' ₽';if(ct==='kz'&&q.every(x=>x.c.dlv!=='express'&&kzt(x.p)))return sum(x=>kzt(x.p))+' ₸';if(ct==='by')return sum(x=>itemByn(x.p,x.c.dlv))+' BYN';return `${sum(x=>itemByn(x.p,x.c.dlv))} BYN / ${sum(x=>itemRub(x.p,x.c.dlv))} ₽`}
 function readForm(){FIELDS.forEach(([k])=>{const e=$('#f_'+k);if(e)PROF[k]=e.value.trim()})}
 function checkoutView(){const r=coItems();if(!r.length){view.innerHTML=`<div class="empty"><b>Нечего оформлять</b>Добавь товары в корзину</div>`;return}
- const ct=PROF.country||'';if(ct&&!SHIPS[ct].includes(PROF.ship))PROF.ship=SHIPS[ct][0];const payList=c=>c==='by'&&r.some(x=>x.p.ship==='warehouse'||x.p.stock==='Под заказ')?['Перевод с карты любого банка','Криптовалюта']:PAYS[c];
+ const ct=PROF.country||'';if(ct&&!SHIPS[ct].includes(PROF.ship))PROF.ship=SHIPS[ct][0];const payList=c=>c==='by'&&r.some(x=>x.p.ship==='warehouse'||x.p.stock==='Под заказ'||hasExpress(x.p))?['Перевод с карты любого банка','Криптовалюта']:PAYS[c];
  if(ct&&!payList(ct).includes(PROF.pay))PROF.pay=payList(ct)[0];
  const chips=(list,key)=>list.map(v=>`<button class="chip ${PROF[key]===v?'on':''}" data-set="${key}" data-val="${esc(v)}">${esc(v)}</button>`).join('');
  const tot=totalFor(r,ct);
- view.innerHTML=r.map(({c,p})=>`<div class="cl"><div class="im">${p.photos&&p.photos.length?`<img ${isrc(p.photos[0])} alt="">`:shirt(p)}</div><div class="tx"><b>${esc(p.title)}</b><span>Размер: ${esc(c.size)}</span><i>${priceFor(p,ct)}</i></div></div>`).join('')+
+ const itemLine=(x,i,country)=>`${i+1}. ${x.p.title}, размер ${x.c.size}${hasExpress(x.p)?`, тариф: ${dlvShort(x.c.dlv)} (${x.c.dlv==='express'?'4–10 дн.':'18–35 дн.'})`:''} — ${priceFor(x.p,country,x.c.dlv)}`;
+ view.innerHTML=r.map(({c,p})=>`<div class="cl"><div class="im">${p.photos&&p.photos.length?`<img ${isrc(p.photos[0])} alt="">`:shirt(p)}</div><div class="tx"><b>${esc(p.title)}</b><span>Размер: ${esc(c.size)}${hasExpress(p)?` · ${dlvLabel(c.dlv)}`:''}</span><i>${priceFor(p,ct,c.dlv)}</i></div></div>`).join('')+
  `<div class="box form"><p class="lb">Страна доставки</p><div class="opts">${COUNTRIES.map(([k,t])=>`<button class="chip ${ct===k?'on':''}" data-set="country" data-val="${k}">${t}</button>`).join('')}</div>
  ${ct?`<p class="lb">Доставка</p><div class="opts">${chips(SHIPS[ct],'ship')}</div><p class="lb">Оплата</p><div class="opts">${chips(payList(ct),'pay')+(ct==='by'&&PROF.pay==='Перевод с карты любого банка'?`<div style="font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.45">Подойдёт карта любого банка Беларуси: ${BY_BANKS} и др.</div>`:'')}</div>`:''}
  <p class="lb" style="margin-top:18px;color:var(--txt);font-size:14px">Данные для доставки <span style="color:var(--mut);font-weight:500">(необязательно)</span></p>${FIELDS.map(([k,t,ph,ty])=>`<p class="lb">${t}</p>${ty==='area'?`<textarea id="f_${k}" placeholder="${ph}">${esc(PROF[k]||'')}</textarea>`:`<input id="f_${k}" type="${ty==='tel'?'tel':'text'}" placeholder="${ph}" value="${esc(PROF[k]||'')}">`}`).join('')}</div>
  ${tot?`<div class="box"><div class="total"><span>Итого, ${r.length} шт.</span><b>${tot}</b></div><div style="font-size:13px;color:var(--mut);margin-top:6px">${ct==='by'||ct==='ru'||ct==='kz'?'Доставка бесплатная. ':''}Менеджер проверит наличие и подтвердит заказ.</div></div>`:''}
  <div style="font-size:12.5px;color:var(--mut);line-height:1.5;margin:12px 2px 0">Все поля, кроме страны, можно не заполнять — менеджер уточнит в чате.<br>🔒 Данные не сохраняются на сайте: они просто попадут в сообщение менеджеру, и ты сам решишь, отправлять его или нет.</div>
  <div style="height:150px"></div><div class="fixed"><button class="btn btn-y" id="send">Отправить заказ менеджеру</button><button class="btn btn-g" id="justwrite" style="width:100%;margin-top:8px">Написать менеджеру</button></div>`;
- $('#justwrite').onclick=()=>{const ct=PROF.country||'';const msg='Здравствуйте! Интересует:\n'+r.map((x,i)=>`${i+1}. ${x.p.title}, размер ${x.c.size} — ${priceFor(x.p,ct)}`).join('\n');openTg(`https://t.me/${MANAGER}?text=${encodeURIComponent(msg)}`)};
+ $('#justwrite').onclick=()=>{const ct=PROF.country||'';const msg='Здравствуйте! Интересует:\n'+r.map((x,i)=>itemLine(x,i,ct)).join('\n');openTg(`https://t.me/${MANAGER}?text=${encodeURIComponent(msg)}`)};
  view.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{readForm();PROF[b.dataset.set]=b.dataset.val;save();const y=window.scrollY;checkoutView();window.scrollTo(0,y)});
  view.querySelectorAll('.form input,.form textarea').forEach(i=>i.onchange=()=>{readForm();save()});
  $('#send').onclick=()=>{readForm();save();if(!PROF.country){toast('Выбери страну');return}
   const miss=FIELDS.filter(f=>f[4]&&!PROF[f[0]]);if(miss.length){miss.forEach(f=>$('#f_'+f[0]).classList.add('err'));toast('Заполни: '+miss.map(f=>f[1].toLowerCase()).join(', '));$('#f_'+miss[0][0]).scrollIntoView({behavior:'smooth',block:'center'});return}
   const cn=COUNTRIES.find(c=>c[0]===PROF.country)[1].replace(/^\S+\s/,'');
-  const msg='Здравствуйте! Хочу заказать:\n'+r.map((x,i)=>`${i+1}. ${x.p.title}, размер ${x.c.size} — ${priceFor(x.p,PROF.country)}`).join('\n')+(tot?`\nИтого: ${tot}`:'')+
+  const msg='Здравствуйте! Хочу заказать:\n'+r.map((x,i)=>itemLine(x,i,PROF.country)).join('\n')+(tot?`\nИтого: ${tot}`:'')+
    `\n\nСтрана: ${cn}`+(PROF.city?`\nГород: ${PROF.city}`:'')+`\nДоставка: ${PROF.ship}${PROF.addr?`, ${PROF.addr}`:''}`+(PROF.name?`\nПолучатель: ${PROF.name}`:'')+(PROF.phone?`\nТелефон: ${PROF.phone}`:'')+`\nОплата: ${PROF.pay}`+(PROF.tgnick?`\nTelegram: ${PROF.tgnick}`:'')+(PROF.comment?`\nКомментарий: ${PROF.comment}`:'');
   r.forEach(x=>track('order',x.p));const url=`https://t.me/${MANAGER}?text=${encodeURIComponent(msg)}`;
   openTg(url)}}
@@ -321,15 +352,14 @@ function openTg(url){try{if(tg&&tg.openTelegramLink){tg.openTelegramLink(url);re
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://t.me/"]');if(!a)return;e.preventDefault();openTg(a.href)});
 let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1600);try{tg&&tg.HapticFeedback.impactOccurred('light')}catch(e){}}
 function toggleFav(p){if(isFav(p.id)){FAV=FAV.filter(x=>x!==p.id);srv('unfav',p.id);toast('Убрано из избранного')}else{FAV.unshift(p.id);track('fav',p);toast('❤️ Добавлено в избранное')}save()}
-function addCart(p,size){if(inCart(p.id))return;CART.push({id:p.id,size});track('cart',p);save();toast('🛒 Добавлено в корзину')}
+function addCart(p,size,dlv){if(inCart(p.id))return;const item={id:p.id,size};if(hasExpress(p))item.dlv=dlv||'standard';CART.push(item);track('cart',p);save();toast('🛒 Добавлено в корзину')}
 function favView(){const r=FAV.map(id=>P.find(p=>p.id===id)).filter(Boolean);
  view.innerHTML=r.length?`<div class="count">${r.length} шт.</div><div class="grid">${r.map(card).join('')}</div>`:`<div class="empty"><b>Пока пусто</b>Нажми 🤍 на товаре, чтобы сохранить его сюда</div>`}
 function cartView(){const r=CART.map(c=>({c,p:P.find(p=>p.id===c.id)})).filter(x=>x.p);
  if(!r.length){view.innerHTML=`<div class="empty"><b>Корзина пуста</b>Добавь товары кнопкой «В корзину»</div>`;return}
- const byn=r.reduce((a,x)=>a+(x.p.byn||0),0),rb=r.reduce((a,x)=>a+(x.p.byn?rub(x.p):0),0),ask=r.some(x=>!x.p.byn);
- const msg='Здравствуйте! Хочу заказать:\n'+r.map((x,i)=>`${i+1}. ${x.p.title}, размер ${x.c.size}${x.p.byn?`, ${x.p.byn} BYN / ${rub(x.p)} ₽`:''}`).join('\n')+(byn?`\nИтого: ${byn} BYN / ${rb.toLocaleString('ru')} ₽`:'');
- view.innerHTML=r.map(({c,p})=>`<div class="cl"><button class="im" data-id="${p.id}">${p.photos&&p.photos.length?`<img ${isrc(p.photos[0])} alt="">`:shirt(p)}</button><div class="tx"><b>${esc(p.title)}</b><span>Размер: ${esc(c.size)}${p.auth==='original'?' · Оригинал':''}</span><i>${p.byn?`${rub(p).toLocaleString('ru')} ₽ / ${p.byn} BYN${kzt(p)?` / ${kzt(p).toLocaleString('ru')} ₸`:''}`:'Цена по запросу'}</i></div><button class="rm" data-rm="${p.id}">✕</button></div>`).join('')+
- `<div class="box"><div class="total"><span>Итого, ${r.length} шт.</span><b>${byn?`${rb.toLocaleString('ru')} ₽`:'—'}</b></div>${byn?`<div class="total" style="margin-top:0"><span></span><span>${byn} BYN${ask?' + товары с ценой по запросу':''}</span></div>`:''}<div style="font-size:13px;color:var(--mut);margin-top:6px">Дальше укажешь страну, город и контакты — менеджеру уйдёт готовый заказ одним сообщением.</div></div>
+ const byn=r.reduce((a,x)=>a+itemByn(x.p,x.c.dlv),0),rb=r.reduce((a,x)=>a+itemRub(x.p,x.c.dlv),0),ask=r.some(x=>!x.p.byn);
+ view.innerHTML=r.map(({c,p})=>{const exp=hasExpress(p),cb=itemByn(p,c.dlv),cr=itemRub(p,c.dlv),kz=c.dlv!=='express'?kzt(p):0;return`<div class="cl"><button class="im" data-id="${p.id}">${p.photos&&p.photos.length?`<img ${isrc(p.photos[0])} alt="">`:shirt(p)}</button><div class="tx"><b>${esc(p.title)}</b><span>Размер: ${esc(c.size)}${p.auth==='original'?' · Оригинал':''}${exp?` · ${dlvShort(c.dlv)}`:''}</span>${exp?`<div class="cdlv"><button class="${c.dlv!=='express'?'on':''}" data-cdlv="${p.id}" data-val="standard">Стандарт (18–35 дн.)</button><button class="${c.dlv==='express'?'on':''}" data-cdlv="${p.id}" data-val="express">⚡ Экспресс (4–10 дн.)</button></div>`:''}<i>${cb?`${cb} BYN / ${cr.toLocaleString('ru')} ₽${kz?` / ${kz.toLocaleString('ru')} ₸`:''}`:'Цена по запросу'}</i></div><button class="rm" data-rm="${p.id}">✕</button></div>`}).join('')+
+ `<div class="box"><div class="total"><span>Итого, ${r.length} шт.</span><b>${byn?`${byn} BYN`:'—'}</b></div>${byn?`<div class="total" style="margin-top:0"><span></span><span>${rb.toLocaleString('ru')} ₽${ask?' + товары с ценой по запросу':''}</span></div>`:''}<div style="font-size:13px;color:var(--mut);margin-top:6px">Дальше укажешь страну, город и контакты — менеджеру уйдёт готовый заказ одним сообщением.</div></div>
  <div style="height:90px"></div><div class="fixed"><button class="btn btn-y" id="checkout">Оформить заказ · ${r.length} шт.</button></div>`;
  $('#checkout').onclick=()=>go('checkout',{buy:null})}
 // статистика (Яндекс Метрика): просмотры товаров и нажатия «Заказать»
@@ -368,7 +398,7 @@ function deepLink(){if(DEEP_DONE||!P.length)return;DEEP_DONE=true;try{const q=ne
  if(q.get('open')==='cart'||sp==='cart')go('cart');else if(pid&&P.some(p=>p.id===pid))go('prod',{prod:pid,cat:P.find(p=>p.id===pid).cat})}catch(e){}}
 function track(kind,p){if(p&&['view','fav','cart','order'].includes(kind))srv(kind,p.id);try{if(!YM||!window.ym||!p)return;const lbl={view:'👁 Просмотр',cart:'🛒 В корзину',fav:'❤️ В избранное',order:'✅ Заказать'}[kind]+' — '+p.title+' ('+p.size+')';ym(YM,'hit',location.origin+location.pathname+'#'+kind+'-'+p.id,{title:lbl});if(kind==='order')ym(YM,'reachGoal','order',{product:p.title})}catch(e){}}
 const HIST=[];
-function go(page,extra={}){if(page===st.page&&page!=='prod'&&page!=='cat')return;HIST.push({page:st.page,cat:st.cat,prod:st.prod,buy:st.buy});st.size=null;if(page!=='checkout')st.buy=null;if(page==='prod')track('view',P.find(x=>x.id===extra.prod));if(page!=='prod')st.prod=null;Object.assign(st,{page},extra);history.pushState(null,'');render()}
+function go(page,extra={}){if(page===st.page&&page!=='prod'&&page!=='cat')return;HIST.push({page:st.page,cat:st.cat,prod:st.prod,buy:st.buy});st.size=null;st.dlv=null;if(page!=='checkout')st.buy=null;if(page==='prod')track('view',P.find(x=>x.id===extra.prod));if(page!=='prod')st.prod=null;Object.assign(st,{page},extra);history.pushState(null,'');render()}
 // фильтры
 function openF(){const base=P.filter(p=>p.cat===st.cat&&(st.auth==='all'||p.auth===st.auth));
  $('#fbody').innerHTML=FILTERS[st.cat].map(([k,t])=>{const v=vals(base,k);if(!v.length)return'';return`<div class="fgroup"><p>${t}</p><div class="opts">${v.map(x=>`<button class="chip ${(st.f[k]||[]).includes(x)?'on':''}" data-fk="${k}" data-fv="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`}).join('')+
@@ -382,6 +412,7 @@ $('#sbg').onclick=closeF;$('#chart').onclick=()=>$('#chart').classList.remove('o
 view.onclick=e=>{const hf=e.target.closest('[data-fav]');if(hf){e.stopPropagation();const p=P.find(x=>x.id===+hf.dataset.fav);if(p){toggleFav(p);if(st.page==='fav')render();else hf.textContent=isFav(p.id)?'❤️':'🤍'}return}
  const sb=e.target.closest('[data-sub]');if(sb){toggleSub(sb.dataset.sub,sb.dataset.key,sb.dataset.label);return}
  const rm=e.target.closest('[data-rm]');if(rm){CART=CART.filter(c=>c.id!==+rm.dataset.rm);srv('uncart',+rm.dataset.rm);save();render();return}
+ const cd=e.target.closest('[data-cdlv]');if(cd){const ci=CART.find(c=>c.id===+cd.dataset.cdlv);if(ci){ci.dlv=cd.dataset.val;save();const y=window.scrollY;cartView();window.scrollTo(0,y)}return}
  const t=e.target.closest('button');if(!t)return;
  if(t.dataset.cat){go('cat',{cat:t.dataset.cat,auth:'all',f:{},pmin:'',pmax:'',sort:'new',instock:false})}
  else if(t.dataset.id){go('prod',{prod:+t.dataset.id})}
@@ -391,17 +422,17 @@ view.onclick=e=>{const hf=e.target.closest('[data-fav]');if(hf){e.stopPropagatio
  else if(t.id==='mine'){st.mine=!st.mine;render()}
  else if(t.id==='instock'){st.instock=!st.instock;render()}
  else if(t.dataset.go){go(t.dataset.go)}};
-const back=()=>{closeF();st.size=null;const h=HIST.pop();if(h)Object.assign(st,h);else st.page='home';render()};
+const back=()=>{closeF();st.size=null;st.dlv=null;const h=HIST.pop();if(h)Object.assign(st,h);else st.page='home';render()};
 $('#back').onclick=back;$('#favBtn').onclick=()=>go('fav');$('#cartBtn').onclick=()=>go('cart'); if(tg)tg.BackButton.onClick(back);
 window.onpopstate=()=>{if(st.page!=='home')back()};
 let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=e.target.value;if(st.page==='prod')st.page=st.cat?'cat':'home';render()},150)};
 // ---- загрузка товаров из Google Таблицы ----
 function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
 const CATMAP={'джерси':'jersey','бутсы':'boots','футзалки':'futsal','сороконожки':'tf','мячи':'ball','мяч':'ball'};
-const COLS={'категория':'cat','название':'title','оригинал/реплика':'auth','размер':'size','цена byn':'byn','цена ₽':'rub','цена kzt':'kzt','наличие':'stock','доставка':'ship','фото':'photos','клуб':'club','лига':'league','тип':'era','фамилия':'named','рукав':'sleeve','версия':'version','бренд':'brand','модель':'model','покрытие':'surface','состояние':'state','ширина':'w','длина':'l','размер мяча':'bsize','тип мяча':'type','показывать':'show'};
+const COLS={'категория':'cat','название':'title','оригинал/реплика':'auth','размер':'size','цена byn':'byn','цена ₽':'rub','цена kzt':'kzt','экспресс byn':'express_price_byn','экспресс ₽':'express_price_rub','наличие':'stock','доставка':'ship','фото':'photos','клуб':'club','лига':'league','тип':'era','фамилия':'named','рукав':'sleeve','версия':'version','бренд':'brand','модель':'model','покрытие':'surface','состояние':'state','ширина':'w','длина':'l','размер мяча':'bsize','тип мяча':'type','показывать':'show'};
 const PHOTO_BASE='img/';
 async function loadSheet(){try{const t=await (await fetch(SHEET_CSV,{cache:'no-store'})).text();const rows=parseCSV(t);const head=rows.shift().map(h=>COLS[h.trim().toLowerCase()]||h);
- P=rows.map((r,i)=>{const o={};head.forEach((h,j)=>o[h]=(r[j]||'').trim());o.id=i+1;o.added=i+1;o.cat=CATMAP[o.cat.toLowerCase()]||o.cat;o.auth=/ориг/i.test(o.auth)?'original':'replica';o.byn=+o.byn||0;o.w=parseFloat(String(o.w).replace(',','.'))||0;o.l=parseFloat(String(o.l).replace(',','.'))||0;o.rub=+o.rub||0;o.kzt=+o.kzt||0;o.ship=/склад/i.test(o.ship)?'warehouse':'';o.photos=o.photos?o.photos.split(/[\s,;]+/).filter(Boolean).map(u=>/^https?:/.test(u)?u:PHOTO_BASE+u):[];if(!o.photos.length)o.shirt=['#3a3a44','#26262c','#fff'];return o}).filter(o=>o.title&&!/^нет$/i.test(o.show||''));
+ P=rows.map((r,i)=>{const o={};head.forEach((h,j)=>o[h]=(r[j]||'').trim());o.id=i+1;o.added=i+1;o.cat=CATMAP[o.cat.toLowerCase()]||o.cat;o.auth=/ориг/i.test(o.auth)?'original':'replica';o.byn=+o.byn||0;o.w=parseFloat(String(o.w).replace(',','.'))||0;o.l=parseFloat(String(o.l).replace(',','.'))||0;o.rub=+o.rub||0;o.kzt=+o.kzt||0;o.express_price_byn=+o.express_price_byn||0;o.express_price_rub=+o.express_price_rub||0;o.ship=/склад/i.test(o.ship)?'warehouse':'';o.photos=o.photos?o.photos.split(/[\s,;]+/).filter(Boolean).map(u=>/^https?:/.test(u)?u:PHOTO_BASE+u):[];if(!o.photos.length)o.shirt=['#3a3a44','#26262c','#fff'];return o}).filter(o=>o.title&&!/^нет$/i.test(o.show||''));
 }catch(e){console.error(e)}render()}
 async function loadProducts(){try{const r=await fetch('products.json?t='+Date.now(),{cache:'no-store'});P=await r.json();P.forEach((p,i)=>{if(p.added==null)p.added=P.length-i})}catch(e){console.error(e)}cleanSaved();render();deepLink()}
 loadSaved();loadStats();loadSubs();if(SHEET_CSV)loadSheet();else{render();loadProducts();}
