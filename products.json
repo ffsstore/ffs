@@ -1,5 +1,28 @@
 [
  {
+  "id": 166,
+  "cat": "boots",
+  "auth": "original",
+  "title": "Nike Mercurial Vapor 15 Elite FG",
+  "brand": "Nike",
+  "model": "Mercurial Vapor 15 Elite FG",
+  "surface": "FG (натуральный газон)",
+  "state": "Б/У 8.5/10",
+  "size": "EU 42.5",
+  "byn": 435,
+  "rub": 12100,
+  "stock": "Под заказ",
+  "sup": true,
+  "express_price_byn": 580,
+  "express_price_rub": 16100,
+  "photos": [
+   "img/p166_mxsurgj1_1.jpg",
+   "img/p166_mxsurgj1_2.jpg",
+   "img/p166_mxsurgj1_3.jpg",
+   "img/p166_mxsurgj1_4.jpg"
+  ]
+ },
+ {
   "id": 165,
   "cat": "boots",
   "auth": "original",
