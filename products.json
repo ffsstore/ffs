@@ -1,5 +1,26 @@
 [
  {
+  "id": 169,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Реал Мадрид 25/26 Третья Винисиус 7",
+  "club": "Реал Мадрид",
+  "league": "Ла Лига",
+  "era": "Современные",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 105,
+  "rub": 2900,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p169_mxxchjqu_1.jpg",
+   "img/p169_mxxchjqu_2.jpg"
+  ]
+ },
+ {
   "id": 168,
   "cat": "jersey",
   "auth": "replica",
