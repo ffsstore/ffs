@@ -1,5 +1,26 @@
 [
  {
+  "id": 170,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Реал Мадрид 25/26 Выездная Мбаппе 10",
+  "club": "Реал Мадрид",
+  "league": "Ла Лига",
+  "era": "Современные",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 95,
+  "rub": 2600,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p170_mxxchnlj_1.jpg",
+   "img/p170_mxxchnlj_2.jpg"
+  ]
+ },
+ {
   "id": 169,
   "cat": "jersey",
   "auth": "replica",
