@@ -1,5 +1,26 @@
 [
  {
+  "id": 168,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Барселона 22/23 Домашняя Левандовский 9",
+  "club": "Барселона",
+  "league": "Ла Лига",
+  "era": "Современные",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 110,
+  "rub": 3100,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p168_mxx9vale_1.jpg",
+   "img/p168_mxx9vale_2.jpg"
+  ]
+ },
+ {
   "id": 167,
   "cat": "jersey",
   "auth": "replica",
