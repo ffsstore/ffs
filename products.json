@@ -1,5 +1,26 @@
 [
  {
+  "id": 175,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Реал Мадрид 15/16 Выездная Бэйл 11",
+  "club": "Реал Мадрид",
+  "league": "Ла Лига",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 105,
+  "rub": 2900,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p175_mxxcifdd_1.jpg",
+   "img/p175_mxxcifdd_2.jpg"
+  ]
+ },
+ {
   "id": 174,
   "cat": "jersey",
   "auth": "replica",
