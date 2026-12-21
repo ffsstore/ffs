@@ -1,5 +1,26 @@
 [
  {
+  "id": 167,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Реал Мадрид 99/00 Домашняя Р.Карлос 3",
+  "club": "Реал Мадрид",
+  "league": "Ла Лига",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 100,
+  "rub": 2800,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p167_mxx9v7yd_1.jpg",
+   "img/p167_mxx9v7yd_2.jpg"
+  ]
+ },
+ {
   "id": 166,
   "cat": "boots",
   "auth": "original",
