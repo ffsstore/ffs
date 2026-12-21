@@ -1,5 +1,26 @@
 [
  {
+  "id": 172,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Реал Мадрид 08/09 Домашняя Рауль 7",
+  "club": "Реал Мадрид",
+  "league": "Ла Лига",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 100,
+  "rub": 2800,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p172_mxxchy2f_1.jpg",
+   "img/p172_mxxchy2f_2.jpg"
+  ]
+ },
+ {
   "id": 171,
   "cat": "jersey",
   "auth": "replica",
