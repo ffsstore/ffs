@@ -1,5 +1,26 @@
 [
  {
+  "id": 173,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Реал Мадрид 13/14 Домашняя Бэйл 11",
+  "club": "Реал Мадрид",
+  "league": "Ла Лига",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 115,
+  "rub": 3200,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p173_mxxci5xk_1.jpg",
+   "img/p173_mxxci5xk_2.jpg"
+  ]
+ },
+ {
   "id": 172,
   "cat": "jersey",
   "auth": "replica",
