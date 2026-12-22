@@ -1,5 +1,26 @@
 [
  {
+  "id": 186,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Тоттенхэм 26/27 Домашняя",
+  "club": "Тоттенхэм",
+  "league": "АПЛ",
+  "era": "Современные",
+  "named": "Без фамилии",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 85,
+  "rub": 2390,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p186_mxz577k4_1.jpg",
+   "img/p186_mxz577k4_2.jpg"
+  ]
+ },
+ {
   "id": 185,
   "cat": "jersey",
   "auth": "replica",
