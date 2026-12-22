@@ -1,5 +1,26 @@
 [
  {
+  "id": 187,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Германия 26/27 Третья",
+  "club": "Германия",
+  "league": "Сборные",
+  "era": "Современные",
+  "named": "Без фамилии",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 90,
+  "rub": 2490,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p187_mxz57a54_1.jpg",
+   "img/p187_mxz57a54_2.jpg"
+  ]
+ },
+ {
   "id": 186,
   "cat": "jersey",
   "auth": "replica",
