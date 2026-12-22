@@ -1,5 +1,26 @@
 [
  {
+  "id": 188,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Германия 1994 Выездная",
+  "club": "Германия",
+  "league": "Сборные",
+  "era": "Современные",
+  "named": "Без фамилии",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 95,
+  "rub": 2690,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p188_mxz57d18_1.jpg",
+   "img/p188_mxz57d18_2.jpg"
+  ]
+ },
+ {
   "id": 187,
   "cat": "jersey",
   "auth": "replica",
