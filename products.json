@@ -1,5 +1,26 @@
 [
  {
+  "id": 177,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Челси 26/27 Домашняя Роджерс 17",
+  "club": "Челси",
+  "league": "АПЛ",
+  "era": "Современные",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 100,
+  "rub": 2790,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p177_mxz46ewa_1.jpg",
+   "img/p177_mxz46ewa_2.jpg"
+  ]
+ },
+ {
   "id": 176,
   "cat": "jersey",
   "auth": "replica",
