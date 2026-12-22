@@ -1,5 +1,26 @@
 [
  {
+  "id": 180,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Манчестер Юнайтед 02/04 Домашняя Бекхэм 7",
+  "club": "Манчестер Юнайтед",
+  "league": "АПЛ",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 110,
+  "rub": 3090,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p180_mxz4b49s_1.jpg",
+   "img/p180_mxz4b49s_2.jpg"
+  ]
+ },
+ {
   "id": 179,
   "cat": "jersey",
   "auth": "replica",
