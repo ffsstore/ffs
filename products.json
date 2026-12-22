@@ -1,5 +1,26 @@
 [
  {
+  "id": 183,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Боруссия Дортмунд 25/26 Домашняя",
+  "club": "Боруссия Дортмунд",
+  "league": "Бундеслига",
+  "era": "Современные",
+  "named": "Без фамилии",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 85,
+  "rub": 2390,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p183_mxz4ls29_1.jpg",
+   "img/p183_mxz4ls29_2.jpg"
+  ]
+ },
+ {
   "id": 182,
   "cat": "jersey",
   "auth": "replica",
