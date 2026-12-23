@@ -1,5 +1,28 @@
 [
  {
+  "id": 204,
+  "cat": "boots",
+  "auth": "original",
+  "title": "Adidas F50 Elite AG",
+  "brand": "Adidas",
+  "model": "F50 Elite AG",
+  "surface": "AG (искусственный газон)",
+  "state": "Новые",
+  "size": "EU 44",
+  "byn": 780,
+  "rub": 21700,
+  "stock": "Под заказ",
+  "sup": true,
+  "express_price_byn": 925,
+  "express_price_rub": 25700,
+  "photos": [
+   "img/p204_my0h1omm_1.jpg",
+   "img/p204_my0h1omm_2.jpg",
+   "img/p204_my0h1omm_3.jpg",
+   "img/p204_my0h1omm_4.jpg"
+  ]
+ },
+ {
   "id": 203,
   "cat": "tf",
   "auth": "original",
