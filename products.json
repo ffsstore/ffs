@@ -1,5 +1,28 @@
 [
  {
+  "id": 217,
+  "cat": "boots",
+  "auth": "original",
+  "title": "Nike Magista Obra 2 Elite FG",
+  "brand": "Nike",
+  "model": "Magista Obra 2 Elite FG",
+  "surface": "FG (натуральный газон)",
+  "state": "Б/У 8.5/10",
+  "size": "EU 44",
+  "byn": 435,
+  "rub": 12100,
+  "stock": "Под заказ",
+  "sup": true,
+  "express_price_byn": 580,
+  "express_price_rub": 16100,
+  "photos": [
+   "img/p217_my0hdv09_1.jpg",
+   "img/p217_my0hdv09_2.jpg",
+   "img/p217_my0hdv09_3.jpg",
+   "img/p217_my0hdv09_4.jpg"
+  ]
+ },
+ {
   "id": 216,
   "cat": "boots",
   "auth": "original",
