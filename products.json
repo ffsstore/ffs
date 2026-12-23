@@ -1,5 +1,26 @@
 [
  {
+  "id": 194,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Олимпик Марсель 26/27 Домашняя",
+  "club": "Олимпик Марсель",
+  "league": "",
+  "era": "Современные",
+  "named": "Без фамилии",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 85,
+  "rub": 2390,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p194_mxzvux8p_1.jpg",
+   "img/p194_mxzvux8p_2.jpg"
+  ]
+ },
+ {
   "id": 193,
   "cat": "jersey",
   "auth": "replica",
