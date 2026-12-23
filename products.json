@@ -1,5 +1,26 @@
 [
  {
+  "id": 190,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "ПСЖ 26/27 Домашняя Кварацхелия 7",
+  "club": "ПСЖ",
+  "league": "Лига 1",
+  "era": "Современные",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 95,
+  "rub": 2690,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p190_mxzvl2z1_1.jpg",
+   "img/p190_mxzvl2z1_2.jpg"
+  ]
+ },
+ {
   "id": 189,
   "cat": "jersey",
   "auth": "replica",
