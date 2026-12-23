@@ -1,5 +1,26 @@
 [
  {
+  "id": 191,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Челси 26/27 Третья",
+  "club": "Челси",
+  "league": "АПЛ",
+  "era": "Современные",
+  "named": "Без фамилии",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 85,
+  "rub": 2390,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p191_mxzvl5il_1.jpg",
+   "img/p191_mxzvl5il_2.jpg"
+  ]
+ },
+ {
   "id": 190,
   "cat": "jersey",
   "auth": "replica",
