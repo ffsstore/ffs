@@ -1,5 +1,28 @@
 [
  {
+  "id": 213,
+  "cat": "boots",
+  "auth": "original",
+  "title": "Adidas Copa Pure.1 Elite FG",
+  "brand": "Adidas",
+  "model": "Copa Pure.1 Elite FG",
+  "surface": "FG (натуральный газон)",
+  "state": "Новые",
+  "size": "EU 43",
+  "byn": 375,
+  "rub": 10400,
+  "stock": "Под заказ",
+  "sup": true,
+  "express_price_byn": 520,
+  "express_price_rub": 14500,
+  "photos": [
+   "img/p213_my0hcf7d_1.jpg",
+   "img/p213_my0hcf7d_2.jpg",
+   "img/p213_my0hcf7d_3.jpg",
+   "img/p213_my0hcf7d_4.jpg"
+  ]
+ },
+ {
   "id": 212,
   "cat": "boots",
   "auth": "original",
