@@ -1,5 +1,28 @@
 [
  {
+  "id": 220,
+  "cat": "boots",
+  "auth": "original",
+  "title": "Adidas Predator 25 Elite FG",
+  "brand": "Adidas",
+  "model": "Predator 25 Elite FG",
+  "surface": "FG (натуральный газон)",
+  "state": "Новые",
+  "size": "EU 43",
+  "byn": 450,
+  "rub": 12500,
+  "stock": "Под заказ",
+  "sup": true,
+  "express_price_byn": 595,
+  "express_price_rub": 16500,
+  "photos": [
+   "img/p220_my0hnlad_1.jpg",
+   "img/p220_my0hnlad_2.jpg",
+   "img/p220_my0hnlad_3.jpg",
+   "img/p220_my0hnlad_4.jpg"
+  ]
+ },
+ {
   "id": 219,
   "cat": "boots",
   "auth": "original",
