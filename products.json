@@ -1,5 +1,26 @@
 [
  {
+  "id": 196,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Англия 90/92 Домашняя",
+  "club": "Англия",
+  "league": "Сборные",
+  "era": "Ретро",
+  "named": "Без фамилии",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 90,
+  "rub": 2490,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p196_mxzwl6f8_1.jpg",
+   "img/p196_mxzwl6f8_2.jpg"
+  ]
+ },
+ {
   "id": 195,
   "cat": "jersey",
   "auth": "replica",
