@@ -1,5 +1,28 @@
 [
  {
+  "id": 219,
+  "cat": "boots",
+  "auth": "original",
+  "title": "Adidas Predator 19.1 Elite AG",
+  "brand": "Adidas",
+  "model": "Predator 19.1 Elite AG",
+  "surface": "AG (искусственный газон)",
+  "state": "Б/У 8/10",
+  "size": "EU 43",
+  "byn": 245,
+  "rub": 6800,
+  "stock": "Под заказ",
+  "sup": true,
+  "express_price_byn": 390,
+  "express_price_rub": 10800,
+  "photos": [
+   "img/p219_my0hnh24_1.jpg",
+   "img/p219_my0hnh24_2.jpg",
+   "img/p219_my0hnh24_3.jpg",
+   "img/p219_my0hnh24_4.jpg"
+  ]
+ },
+ {
   "id": 218,
   "cat": "boots",
   "auth": "original",
