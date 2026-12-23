@@ -1,5 +1,26 @@
 [
  {
+  "id": 195,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Нидерланды 00/02 Домашняя Зеедорф 6",
+  "club": "Нидерланды",
+  "league": "",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 105,
+  "rub": 2890,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p195_mxzw5m7e_1.jpg",
+   "img/p195_mxzw5m7e_2.jpg"
+  ]
+ },
+ {
   "id": 194,
   "cat": "jersey",
   "auth": "replica",
