@@ -1,5 +1,26 @@
 [
  {
+  "id": 193,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Реал Мадрид 12/13 Выездная Бензема 9",
+  "club": "Реал Мадрид",
+  "league": "Ла Лига",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 100,
+  "rub": 2790,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p193_mxzvlgum_1.jpg",
+   "img/p193_mxzvlgum_2.jpg"
+  ]
+ },
+ {
   "id": 192,
   "cat": "jersey",
   "auth": "replica",
