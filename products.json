@@ -1,5 +1,26 @@
 [
  {
+  "id": 197,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Ювентус 24/25 Домашняя",
+  "club": "Ювентус",
+  "league": "Серия А",
+  "era": "Современные",
+  "named": "Без фамилии",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 85,
+  "rub": 2390,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p197_mxzwxls5_1.jpg",
+   "img/p197_mxzwxls5_2.jpg"
+  ]
+ },
+ {
   "id": 196,
   "cat": "jersey",
   "auth": "replica",
