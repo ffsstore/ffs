@@ -1,5 +1,26 @@
 [
  {
+  "id": 200,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Арсенал 26/27 Выездная",
+  "club": "Арсенал",
+  "league": "АПЛ",
+  "era": "Современные",
+  "named": "Без фамилии",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 90,
+  "rub": 2490,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p200_mxzx8wo7_1.jpg",
+   "img/p200_mxzx8wo7_2.jpg"
+  ]
+ },
+ {
   "id": 199,
   "cat": "jersey",
   "auth": "replica",
