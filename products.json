@@ -1,5 +1,26 @@
 [
  {
+  "id": 228,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Ювентус 19/20 Домашняя Роналду 7",
+  "club": "Ювентус",
+  "league": "Серия А",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 125,
+  "rub": 3490,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p228_my1l82xy_1.jpg",
+   "img/p228_my1l82xy_2.jpg"
+  ]
+ },
+ {
   "id": 227,
   "cat": "jersey",
   "auth": "replica",
