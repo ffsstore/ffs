@@ -1,5 +1,26 @@
 [
  {
+  "id": 224,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Атлетико Мадрид 16/17 Домашняя Ф. Торрес 9",
+  "club": "Атлетико Мадрид",
+  "league": "Ла Лига",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 125,
+  "rub": 3490,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p224_my1l7ns0_1.jpg",
+   "img/p224_my1l7ns0_2.jpg"
+  ]
+ },
+ {
   "id": 223,
   "cat": "boots",
   "auth": "original",
