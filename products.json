@@ -1,5 +1,26 @@
 [
  {
+  "id": 229,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Боруссия Дортмунд 96/97 Домашняя",
+  "club": "Боруссия Дортмунд",
+  "league": "Бундеслига",
+  "era": "Ретро",
+  "named": "Без фамилии",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 105,
+  "rub": 2890,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p229_my1l862m_1.jpg",
+   "img/p229_my1l862m_2.jpg"
+  ]
+ },
+ {
   "id": 228,
   "cat": "jersey",
   "auth": "replica",
