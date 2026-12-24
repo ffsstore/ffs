@@ -1,5 +1,26 @@
 [
  {
+  "id": 230,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Италия 26/27 Выездная",
+  "club": "Италия",
+  "league": "Сборные",
+  "era": "Современные",
+  "named": "Без фамилии",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 85,
+  "rub": 2390,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p230_my1l88c2_1.jpg",
+   "img/p230_my1l88c2_2.jpg"
+  ]
+ },
+ {
   "id": 229,
   "cat": "jersey",
   "auth": "replica",
