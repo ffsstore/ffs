@@ -1,5 +1,26 @@
 [
  {
+  "id": 234,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Манчестер Юнайтед 92/93 Выездная",
+  "club": "Манчестер Юнайтед",
+  "league": "АПЛ",
+  "era": "Ретро",
+  "named": "Без фамилии",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 95,
+  "rub": 2690,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p234_my1lwn0v_1.jpg",
+   "img/p234_my1lwn0v_2.jpg"
+  ]
+ },
+ {
   "id": 233,
   "cat": "jersey",
   "auth": "replica",
