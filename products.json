@@ -1,5 +1,26 @@
 [
  {
+  "id": 227,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Наполи 98/99 Выездная Беллуччи 10",
+  "club": "Наполи",
+  "league": "Серия А",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 105,
+  "rub": 2890,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p227_my1l7vvl_1.jpg",
+   "img/p227_my1l7vvl_2.jpg"
+  ]
+ },
+ {
   "id": 226,
   "cat": "jersey",
   "auth": "replica",
