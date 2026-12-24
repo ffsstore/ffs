@@ -1,5 +1,26 @@
 [
  {
+  "id": 232,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Челси 05/06 Домашняя Дафф 11",
+  "club": "Челси",
+  "league": "АПЛ",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 105,
+  "rub": 2890,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p232_my1lwh5z_1.jpg",
+   "img/p232_my1lwh5z_2.jpg"
+  ]
+ },
+ {
   "id": 231,
   "cat": "jersey",
   "auth": "replica",
