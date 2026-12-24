@@ -1,5 +1,26 @@
 [
  {
+  "id": 225,
+  "cat": "jersey",
+  "auth": "replica",
+  "title": "Атлетико Мадрид 97/98 Домашняя Вьери 9",
+  "club": "Атлетико Мадрид",
+  "league": "Ла Лига",
+  "era": "Ретро",
+  "named": "С фамилией",
+  "sleeve": "Короткий",
+  "version": "Фанатская",
+  "size": "S / M / L / XL / 2XL",
+  "byn": 105,
+  "rub": 2890,
+  "stock": "Под заказ",
+  "sup": true,
+  "photos": [
+   "img/p225_my1l7q8g_1.jpg",
+   "img/p225_my1l7q8g_2.jpg"
+  ]
+ },
+ {
   "id": 224,
   "cat": "jersey",
   "auth": "replica",
