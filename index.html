@@ -252,7 +252,22 @@ function header(){const home=st.page==='home';$('#back').classList.toggle('hidde
  else {$('#ttl').textContent='Товар';$('#sub').textContent='FootballFitStore'}
  updIcons();
  if(tg){st.page==='home'?tg.BackButton.hide():tg.BackButton.show()}}
-function match(p){const q=st.q.trim().toLowerCase();if(!q)return true;return [p.title,p.club,p.brand,p.model,p.league].join(' ').toLowerCase().includes(q)}
+const normSizeTok=s=>{let t=String(s||'').trim().toUpperCase().replace(/^EU\s*/i,'').replace(/\(.*?\)/g,'').replace(',','.').trim();t=t.replace(/^ХС$/,'XS').replace(/^ХЛ$/,'XL').replace(/^2ХЛ$/,'2XL').replace(/^3ХЛ$/,'3XL').replace(/^ХХЛ$/,'2XL');if(t==='XXL')t='2XL';if(t==='XXXL')t='3XL';return t};
+function parseSizes(p){const raw=String(p&&p.size||'').replace(/\(.*?\)/g,' '),tokens=[],ranges=[];
+ for(const part of raw.split(/[/,;]+/)){const clean=part.replace(/\bEU\b/gi,'').trim();if(!clean)continue;
+  const mNum=clean.match(/^(\d{2}(?:[.,]\d)?)\s*[-–—]\s*(\d{2}(?:[.,]\d)?)$/);
+  if(mNum){const a=parseFloat(mNum[1].replace(',','.')),b=parseFloat(mNum[2].replace(',','.'));if(a<=b&&b-a<=15){ranges.push([a,b]);for(let x=Math.ceil(a);x<=Math.floor(b);x++)tokens.push(String(x));continue}}
+  const mLet=clean.match(/^([A-Z0-9А-Я]+)\s*[-–—]\s*([A-Z0-9А-Я]+)$/i);
+  if(mLet){const ia=SIZE_ORDER.indexOf(normSizeTok(mLet[1])),ib=SIZE_ORDER.indexOf(normSizeTok(mLet[2]));if(ia>=0&&ib>=ia){for(let i=ia;i<=ib;i++)tokens.push(SIZE_ORDER[i]);continue}}
+  const tok=normSizeTok(clean);if(tok)tokens.push(tok)}
+ return{tokens:[...new Set(tokens)],ranges}}
+function hasSize(p,sel){const t=normSizeTok(sel);if(!t)return false;const{tokens,ranges}=parseSizes(p);if(tokens.includes(t))return true;const num=Number(t);return !Number.isNaN(num)&&ranges.some(([a,b])=>num>=a&&num<=b)}
+const isSizeQuery=s=>{const t=normSizeTok(s);return SIZE_ORDER.includes(t)||/^(?:3[5-9]|4[0-8])(?:\.5)?$/.test(t)};
+function match(p){const raw=st.q.trim();if(!raw)return true;if(isSizeQuery(raw))return hasSize(p,raw);
+ const hay=[p.title,p.club,p.brand,p.model,p.league].join(' ').toLowerCase(),q=raw.toLowerCase();
+ if(hay.includes(q))return true;
+ const words=raw.split(/\s+/).filter(Boolean);
+ return words.length>1&&words.every(w=>isSizeQuery(w)?hasSize(p,w):hay.includes(w.toLowerCase()))}
 function home(){
  const q=st.q.trim();
  if(q){const r=P.filter(match);view.innerHTML=`<h2>Поиск <small>${r.length} шт.</small></h2>`+(r.length?`<div class="grid">${r.map(card).join('')}</div>`:`<div class="empty"><b>Ничего не нашли</b>Напиши нам — привезём под заказ</div>`);return}
@@ -264,9 +279,9 @@ function home(){
  <h2>Категории</h2><div class="cats">${CATS.map(c=>`<button class="cat ${c.wide?'wide':''}" data-cat="${c.id}"><img src="${c.img}" alt=""><span>${c.name}</span>${catBadge(c)}</button>`).join('')}</div>
  <button class="faqbtn" data-go="faq"><i>❓</i><div><b>Вопросы и ответы</b><span>Доставка, оплата, размеры, оригинал или реплика</span></div></button>
  `}
-function vals(list,key){const s=[...new Set(list.map(p=>p[key]).filter(Boolean))];return key==='size'?s.sort((a,b)=>(SIZE_ORDER.indexOf(a)+1||+a+100)-(SIZE_ORDER.indexOf(b)+1||+b+100)):s.sort()}
+function vals(list,key){if(key==='size'){const s=[...new Set(list.flatMap(p=>parseSizes(p).tokens))];return s.sort((a,b)=>{const ia=SIZE_ORDER.indexOf(a),ib=SIZE_ORDER.indexOf(b);if(ia>=0&&ib>=0)return ia-ib;if(ia>=0)return -1;if(ib>=0)return 1;const na=parseFloat(a),nb=parseFloat(b);if(!Number.isNaN(na)&&!Number.isNaN(nb))return na-nb;return a.localeCompare(b,'ru')})}return [...new Set(list.map(p=>p[key]).filter(Boolean))].sort()}
 function filtered(){let r=P.filter(p=>p.cat===st.cat&&(st.auth==='all'||p.auth===st.auth)&&match(p));
- for(const[k,v]of Object.entries(st.f))if(v.length)r=r.filter(p=>v.includes(p[k]));
+ for(const[k,v]of Object.entries(st.f))if(v.length)r=r.filter(p=>k==='size'?v.some(s=>hasSize(p,s)):v.includes(p[k]));
  if(st.mine&&st.cat==='jersey')r=r.filter(p=>fitDiff(p)===0);if(st.instock)r=r.filter(p=>!p.stock||p.stock==='В наличии');const pv=p=>st.pcur==='rub'?(p.byn?rub(p):0):(+p.byn||0);if(st.pmin)r=r.filter(p=>pv(p)>=+st.pmin);if(st.pmax)r=r.filter(p=>pv(p)&&pv(p)<=+st.pmax);
  r.sort(st.sort==='asc'?(a,b)=>(a.byn||1e9)-(b.byn||1e9):st.sort==='desc'?(a,b)=>b.byn-a.byn:(a,b)=>b.added-a.added);
  if(st.cat==='jersey'){const ins=p=>!p.stock||p.stock==='В наличии';r=[...r.filter(ins),...r.filter(p=>!ins(p))]} // джерси: сначала в наличии, потом под заказ
