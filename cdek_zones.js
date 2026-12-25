@@ -426,6 +426,55 @@ const CDEK_POPULAR_NAMES = [
   'Владивосток',
 ];
 
+const CDEK_EN_MAP = {
+  moscow: 'москва',
+  msk: 'москва',
+  'saint petersburg': 'санкт петербург',
+  'st petersburg': 'санкт петербург',
+  petersburg: 'санкт петербург',
+  piter: 'санкт петербург',
+  spb: 'санкт петербург',
+  ekb: 'екатеринбург',
+  yekaterinburg: 'екатеринбург',
+  ekaterinburg: 'екатеринбург',
+  nsk: 'новосибирск',
+  nn: 'нижний новгород',
+  'nizhny novgorod': 'нижний новгород',
+  chelyabinsk: 'челябинск',
+  kazan: 'казань',
+  sochi: 'сочи',
+  krasnodar: 'краснодар',
+  rostov: 'ростов на дону',
+  samara: 'самара',
+  vladivostok: 'владивосток',
+  khabarovsk: 'хабаровск',
+  kaliningrad: 'калининград',
+  krasnoyarsk: 'красноярск',
+  tyumen: 'тюмень',
+  yakutsk: 'якутск',
+  crimea: 'республика крым',
+  kamchatka: 'камчатский край',
+  sakhalin: 'сахалинская область',
+};
+
+function cdekLatToCyr(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/shch/g, 'щ')
+    .replace(/zh/g, 'ж')
+    .replace(/ch/g, 'ч')
+    .replace(/sh/g, 'ш')
+    .replace(/yu|ju/g, 'ю')
+    .replace(/ya|ja/g, 'я')
+    .replace(/kh/g, 'х')
+    .replace(/ts/g, 'ц')
+    .replace(/yo|jo/g, 'е')
+    .replace(/[a-z]/g, c => ({
+      a:'а',b:'б',c:'к',d:'д',e:'е',f:'ф',g:'г',h:'х',i:'и',j:'й',k:'к',l:'л',m:'м',
+      n:'н',o:'о',p:'п',q:'к',r:'р',s:'с',t:'т',u:'у',v:'в',w:'в',x:'кс',y:'и',z:'з'
+    }[c] || c));
+}
+
 function cdekNorm(s) {
   return String(s || '')
     .toLowerCase()
@@ -433,6 +482,13 @@ function cdekNorm(s) {
     .replace(/[-–—]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function cdekQueryNorm(s) {
+  const q = cdekNorm(s);
+  if (!q || !/[a-z]/.test(q)) return q;
+  if (CDEK_EN_MAP[q]) return CDEK_EN_MAP[q];
+  return cdekNorm(cdekLatToCyr(q));
 }
 
 const CDEK_RF_LIST = CDEK_RF_RAW.map(([name, zone, kind, sub, aliases]) => ({
@@ -450,21 +506,27 @@ const CDEK_POPULAR_LIST = CDEK_POPULAR_NAMES
   .filter(Boolean);
 
 function cdekSearch(query, limit = 10) {
-  const q = cdekNorm(query);
+  const qRaw = cdekNorm(query);
+  const q = cdekQueryNorm(query);
   if (!q) return CDEK_POPULAR_LIST.slice(0, limit);
+  const qs = qRaw !== q ? [q, qRaw] : [q];
 
   const scored = [];
   for (const item of CDEK_RF_LIST) {
     let score = 0;
-    if (item.normAliases.includes(q)) score = 100;
-    else if (item.normName === q) score = 95;
-    else if (item.normAliases.some(a => a.startsWith(q))) score = 85;
-    else if (item.normName.startsWith(q)) score = 80;
-    else if (item.normName.split(' ').some(w => w.startsWith(q))) score = 65;
-    else if (item.normName.includes(q)) score = 50;
-    else if (item.normAliases.some(a => a.includes(q))) score = 45;
-    else if (item.normSub && item.normSub.startsWith(q)) score = 35;
-    else if (item.normSub && item.normSub.includes(q)) score = 20;
+    for (const t of qs) {
+      let sc = 0;
+      if (item.normAliases.includes(t)) sc = 100;
+      else if (item.normName === t) sc = 95;
+      else if (item.normAliases.some(a => a.startsWith(t))) sc = 85;
+      else if (item.normName.startsWith(t)) sc = 80;
+      else if (item.normName.split(' ').some(w => w.startsWith(t))) sc = 65;
+      else if (item.normName.includes(t)) sc = 50;
+      else if (item.normAliases.some(a => a.includes(t))) sc = 45;
+      else if (item.normSub && item.normSub.startsWith(t)) sc = 35;
+      else if (item.normSub && item.normSub.includes(t)) sc = 20;
+      if (sc > score) score = sc;
+    }
 
     if (score > 0) {
       // При равном счёте города чуть выше областей
@@ -478,11 +540,16 @@ function cdekSearch(query, limit = 10) {
 }
 
 function cdekFindExact(query) {
-  const q = cdekNorm(query);
+  const qRaw = cdekNorm(query);
+  const q = cdekQueryNorm(query);
   if (!q) return null;
   return (
-    CDEK_RF_LIST.find(item => item.normAliases.includes(q) || item.normName === q) ||
-    null
+    CDEK_RF_LIST.find(
+      item =>
+        item.normAliases.includes(qRaw) ||
+        item.normAliases.includes(q) ||
+        item.normName === q
+    ) || null
   );
 }
 

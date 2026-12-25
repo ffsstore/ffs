@@ -187,7 +187,7 @@ h2 small{font-size:13px;color:var(--mut);font-weight:600}
 <div class="sheet" id="sheet"><div class="grab"></div><h3>Фильтры</h3><div id="fbody"></div></div>
 <div class="sheet-foot" id="sfoot"><button class="btn btn-g" id="freset">Сбросить</button><button class="btn btn-y" id="fapply">Показать</button></div>
 
-<script src="cdek_zones.js?v=1"></script>
+<script src="cdek_zones.js?v=2"></script>
 <script>
 const MANAGER='ffs_mngr';
 const RUB=28.8184; // курс Сбербанка: 100 BYN = 2881,84 ₽ (1 нояб. 2026). Цена в ₽ считается, если не указана вручную
@@ -263,11 +263,17 @@ function parseSizes(p){const raw=String(p&&p.size||'').replace(/\(.*?\)/g,' '),t
  return{tokens:[...new Set(tokens)],ranges}}
 function hasSize(p,sel){const t=normSizeTok(sel);if(!t)return false;const{tokens,ranges}=parseSizes(p);if(tokens.includes(t))return true;const num=Number(t);return !Number.isNaN(num)&&ranges.some(([a,b])=>num>=a&&num<=b)}
 const isSizeQuery=s=>{const t=normSizeTok(s);return SIZE_ORDER.includes(t)||/^(?:3[5-9]|4[0-8])(?:\.5)?$/.test(t)};
-function match(p){const raw=st.q.trim();if(!raw)return true;if(isSizeQuery(raw))return hasSize(p,raw);
- const hay=[p.title,p.club,p.brand,p.model,p.league].join(' ').toLowerCase(),q=raw.toLowerCase();
+const isCompositeSize=s=>{if(!/[\/,]/.test(s))return false;const ps=s.split(/[\/,]+/).map(x=>x.trim()).filter(Boolean);return ps.length>1&&ps.every(isSizeQuery)};
+const EN_RU={real:'реал',madrid:'мадрид',barca:'барселон',barcelona:'барселон',psg:'псж',paris:'псж',chelsea:'челси',arsenal:'арсенал',milan:'милан',inter:'интер',bayern:'бавар',munich:'бавар',juve:'ювентус',juventus:'ювентус',liverpool:'ливерпул',manchester:'манчестер',united:'юнайтед',utd:'юнайтед',city:'сити',borussia:'борусс',dortmund:'дортмунд',bvb:'борусс',atletico:'атлетико',napoli:'наполи',tottenham:'тоттенхэм',spurs:'тоттенхэм',marseille:'марсел',olympique:'олимпик',monaco:'монако',valencia:'валенс',atalanta:'аталант',leipzig:'лейпциг',england:'англ',brazil:'бразил',france:'франц',portugal:'португал',spain:'испан',italy:'итал',germany:'герман',argentina:'аргентин',netherlands:'нидерланд',holland:'нидерланд',japan:'япон',turkey:'турц',messi:'месси',ronaldo:'роналд',ronaldinho:'роналдиньо',mbappe:'мбаппе',neymar:'неймар',bellingham:'беллингем',beckham:'бекхэм',zidane:'зидан',kroos:'кроос',benzema:'бензема',bale:'бэйл',kaka:'кака',xavi:'хави',iniesta:'иньеста',robben:'роббен',figo:'фигу',raul:'рауль',henry:'анри',torres:'торрес',suarez:'суарес',dybala:'дибала',lewandowski:'левандовск',vinicius:'винисиус',vini:'винисиус',dembele:'дембеле',kvaratskhelia:'кварацхел',kvara:'кварацхел',tevez:'тевес',puyol:'пуйоль',rivaldo:'ривалдо',seedorf:'зеедорф',villa:'вилья',falcao:'фалькао',makelele:'макелеле',insigne:'инсинье',carlos:'карлос',nistelrooy:'нистелрой',jong:'йонг',ligt:'лигт',maria:'мария',allister:'алистер',perisic:'перишич',kovacic:'ковачич',koulibaly:'кулибали',rabiot:'рабьо',ramsey:'рэмси',silva:'сильва',costa:'коста',vieri:'вьери',nakata:'наката',nani:'нани',duff:'дафф',rodgers:'роджерс',scamacca:'скамакка',park:'пак',enrique:'энрике',home:'домашн',away:'выездн',guest:'гостев',third:'треть',retro:'ретро',jersey:'джерси',boots:'бутс',sleeve:'рукав',long:'длинн',player:'игров',fan:'фанатск',champions:'чемпионов',ucl:'лига чемпионов'};
+function latToCyr(s){return String(s||'').toLowerCase().replace(/shch/g,'щ').replace(/zh/g,'ж').replace(/ch/g,'ч').replace(/sh/g,'ш').replace(/yu|ju/g,'ю').replace(/ya|ja/g,'я').replace(/kh/g,'х').replace(/ts/g,'ц').replace(/yo|jo/g,'е').replace(/ck/g,'к').replace(/ph/g,'ф').replace(/[a-z]/g,c=>({a:'а',b:'б',c:'к',d:'д',e:'е',f:'ф',g:'г',h:'х',i:'и',j:'дж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'к',r:'р',s:'с',t:'т',u:'у',v:'в',w:'в',x:'кс',y:'и',z:'з'}[c]||c))}
+function wordMatch(p,hay,w){if(isSizeQuery(w))return hasSize(p,w);if(isCompositeSize(w))return w.split(/[\/,]+/).map(x=>x.trim()).filter(Boolean).every(t=>hasSize(p,t));const lw=w.toLowerCase().replace(/ё/g,'е');if(hay.includes(lw))return true;if(/[a-z]/.test(lw)){if(EN_RU[lw]&&hay.includes(EN_RU[lw]))return true;for(const[k,v]of Object.entries(EN_RU))if(lw.length>=3&&k.startsWith(lw)&&hay.includes(v))return true;const tr=latToCyr(lw);if(tr.length>=2&&hay.includes(tr))return true}return false}
+function match(p){const raw=st.q.trim();if(!raw)return true;
+ if(isSizeQuery(raw))return hasSize(p,raw);
+ if(isCompositeSize(raw))return raw.split(/[\/,]+/).map(x=>x.trim()).filter(Boolean).every(t=>hasSize(p,t));
+ const hay=[p.title,p.club,p.brand,p.model,p.league,p.era,p.version,p.sleeve].join(' ').toLowerCase().replace(/ё/g,'е'),q=raw.toLowerCase().replace(/ё/g,'е');
  if(hay.includes(q))return true;
  const words=raw.split(/\s+/).filter(Boolean);
- return words.length>1&&words.every(w=>isSizeQuery(w)?hasSize(p,w):hay.includes(w.toLowerCase()))}
+ return words.length>0&&words.every(w=>wordMatch(p,hay,w))}
 function home(){
  const q=st.q.trim();
  if(q){const r=P.filter(match);view.innerHTML=`<h2>Поиск <small>${r.length} шт.</small></h2>`+(r.length?`<div class="grid">${r.map(card).join('')}</div>`:`<div class="empty"><b>Ничего не нашли</b>Напиши нам — привезём под заказ</div>`);return}
@@ -607,7 +613,7 @@ view.onclick=e=>{const hf=e.target.closest('[data-fav]');if(hf){e.stopPropagatio
 const back=()=>{closeF();st.size=null;st.dlv=null;const h=HIST.pop();if(h)Object.assign(st,h);else st.page='home';render()};
 $('#back').onclick=back;$('#favBtn').onclick=()=>go('fav');$('#cartBtn').onclick=()=>go('cart'); if(tg)tg.BackButton.onClick(back);
 window.onpopstate=()=>{if(st.page!=='home')back()};
-let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=e.target.value;if(st.page==='prod')st.page=st.cat?'cat':'home';render()},150)};
+let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=e.target.value;if(st.page!=='home'&&st.page!=='cat')st.page=st.cat?'cat':'home';render()},150)};
 // ---- загрузка товаров из Google Таблицы ----
 function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);rows.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
 const CATMAP={'джерси':'jersey','бутсы':'boots','футзалки':'futsal','сороконожки':'tf','мячи':'ball','мяч':'ball'};
