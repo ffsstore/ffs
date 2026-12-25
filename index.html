@@ -370,18 +370,18 @@ function jdlvSummaryHtml(c){const cfg=JD();
 function cdekDropdownHtml(query,qty){const cfg=JD();const list=window.cdekSearch?window.cdekSearch(query,10):[];
  const rows=list.map(item=>{const zc=cdekZoneCost(item.zone,qty);
   const pr=zc.free?'<em class="free">Бесплатно</em>':`<em>${zc.rub.toLocaleString('ru')} ₽${zc.disc?' (−50%)':''}</em>`;
-  const subTxt=item.kind==='r'?'Регион · Зона '+item.zone:`${item.sub} · Зона ${item.zone}`;
+  const subTxt=item.kind==='r'?'Регион':item.sub;
   return `<button type="button" class="cdek-opt" data-cdek-pick="${esc(item.name)}" data-cdek-zone="${item.zone}"><span><b>${esc(item.name)}</b><small>${esc(subTxt)}</small></span>${pr}</button>`}).join('');
  const other=`<button type="button" class="cdek-opt cdek-other" data-cdek-other="1"><span><b>Другой город РФ (менеджер уточнит тариф, от ${cfg.cdekFallbackMinRub} ₽)</b><small>Введи название своего города вручную</small></span></button>`;
  return rows+other}
 function cdekStatusHtml(c){const cfg=JD();
  if(c.needsCity)return 'Начни вводить город или область и выбери из списка';
- if(c.zone&&!c.custom){const zc=cdekZoneCost(c.zone,c.qty);return `Выбрано: <b>${esc(c.city)}</b> (Зона ${c.zone}${zc.free?' · бесплатно от 2 шт.':zc.disc?' · скидка 50% от 2 шт.':''})`}
+ if(c.zone&&!c.custom){const zc=cdekZoneCost(c.zone,c.qty);return `Выбрано: <b>${esc(c.city)}</b>${zc.free?' · бесплатно от 2 шт.':zc.disc?' · скидка 50% от 2 шт.':''}`}
  return `Введён город: <b>${esc(c.city)}</b> — тариф уточнит менеджер (от ${cfg.cdekFallbackMinRub} ₽)`}
 function jdlvWidgetHtml(r,opts={}){const c=calcJerseyDelivery(r),cfg=JD();
  const bySub=c.multi?'Бесплатно (от 2 вещей)':`${c.byBaseByn} BYN`;
  const ruSub=c.method==='ru'&&!c.needsCity?(c.free?'Бесплатно (от 2 вещей)':c.dlvText):'Расчёт по городу или области';
- const hint=c.qty===1?'<div class="jdlv-hint promo">Добавь ещё 1 вещь — доставка будет бесплатной 🎁</div>':`<div class="jdlv-hint">🎁 В корзине ${c.qty} шт.: Минск, Беларусь и РФ (зоны 1–2) — бесплатно, Сибирь и ДВ — скидка 50%</div>`;
+ const hint=c.qty===1?'<div class="jdlv-hint promo">Добавь ещё 1 вещь — доставка будет бесплатной 🎁</div>':`<div class="jdlv-hint">🎁 В корзине ${c.qty} шт.: доставка по Беларуси и европейской части РФ — бесплатно, Сибирь и Дальний Восток — скидка 50%</div>`;
  return `<div class="box" id="jdlv_box"><h4>Доставка</h4>${hint}
   <div class="dlvpick" style="margin:0">
    <button type="button" class="dlvopt ${c.method==='minsk'?'on':''}" data-jdlv="minsk"><span>📍 Минск (самовывоз)<small>0 BYN</small></span><span class="rd"></span></button>
@@ -450,7 +450,7 @@ function checkoutView(){const r=coItems();if(!r.length){view.innerHTML=`<div cla
   $('#send').onclick=()=>{readForm();if(!validateJdlv(r))return;syncJdlvToProf();save();
    const c2=calcJerseyDelivery(r),cfg=JD();
    const shipStr=c2.method==='by'?`${c2.methodTitle} — ${c2.byShip}`:c2.methodTitle;
-   const cityLine=c2.method==='ru'?`\nГород / область: ${c2.city}${c2.zone&&!c2.custom?` (Зона ${c2.zone})`:' (тариф уточнить)'}`:(c2.method==='by'&&PROF.city?`\nГород: ${PROF.city}`:'');
+   const cityLine=c2.method==='ru'?`\nГород / область: ${c2.city}${c2.zone&&!c2.custom?'':' (тариф уточнить)'}`:(c2.method==='by'&&PROF.city?`\nГород: ${PROF.city}`:'');
    const goodsLine=c2.goodsByn?`\nТовары (${c2.qty} шт.): ${jdlvFmt(c2,c2.goodsByn,c2.goodsRub)}`:'';
    const totalLine=c2.goodsByn?(c2.known?`\nИтого: ${jdlvFmt(c2,c2.totalByn,c2.totalRub)}`:`\nИтого: ${jdlvFmt(c2,c2.goodsByn,c2.goodsRub)} + доставка (уточнит менеджер, от ${cfg.cdekFallbackMinRub} ₽)`):'';
    const msg='Здравствуйте! Хочу заказать:\n'+r.map((x,i)=>itemLine(x,i)).join('\n')+
