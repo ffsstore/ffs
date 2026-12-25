@@ -139,6 +139,34 @@ h2 small{font-size:13px;color:var(--mut);font-weight:600}
 .hidden{display:none!important}
 .fit{background:#0f2a1c;border:1px solid #1f5a3a;border-radius:12px;padding:12px;margin-bottom:10px}.fit>b{display:block;margin-bottom:6px}.fitrow{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}.fitrow span{color:var(--mut)}.fitrec{margin-top:8px;font-size:13.5px;color:#cfe9d8}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.modal img{max-width:100%;max-height:85vh;border-radius:14px}.modal button{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:#222;font-size:20px}
+.jdlv-hint{background:rgba(43,217,124,.11);border:1px solid rgba(43,217,124,.35);color:#bdf5d4;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.4;margin-bottom:12px}
+.jdlv-hint.promo{background:rgba(42,171,238,.12);border-color:rgba(42,171,238,.38);color:#c7ebff}
+.cdek-wrap{position:relative;margin-top:10px}
+.cdek-in{width:100%;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:12px;color:var(--txt);font:inherit;font-size:14.5px;outline:none;transition:border-color .15s}
+.cdek-in:focus{border-color:var(--acc)}
+.cdek-in.err{border-color:#ff4d4d;background:rgba(255,77,77,.08)}
+.cdek-err{color:#ff6b6b;font-size:12.5px;font-weight:600;margin-top:6px}
+.cdek-sel{font-size:12.5px;color:var(--mut);margin-top:6px;line-height:1.4}
+.cdek-sel b{color:var(--txt)}
+.cdek-dd{margin-top:6px;background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden;max-height:250px;overflow-y:auto}
+.cdek-opt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:10px 12px;text-align:left;border-bottom:1px solid #24242b;font-size:13.5px}
+.cdek-opt:last-child{border-bottom:0}
+.cdek-opt:active{background:rgba(42,171,238,.14)}
+.cdek-opt b{display:block;font-weight:700;color:var(--txt)}
+.cdek-opt small{display:block;font-size:11.5px;color:var(--mut);margin-top:1px}
+.cdek-opt em{flex:none;font-style:normal;font-size:12.5px;font-weight:800;color:var(--acc);white-space:nowrap}
+.cdek-opt em.free{color:var(--grn)}
+.cdek-other{background:rgba(255,255,255,.03)}
+.cdek-other b{color:#ffe680;font-weight:700}
+.sumrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid #222228;font-size:14px}
+.sumrow:last-child{border-bottom:0}
+.sumrow>span{color:var(--mut)}
+.sumrow>b{text-align:right;font-weight:700;color:var(--txt)}
+.sumrow>b.free{color:var(--grn)}
+.sumrow.big{padding-top:10px;font-size:15.5px}
+.sumrow.big>span{color:var(--txt);font-weight:800}
+.sumrow.big>b{font-size:18px;font-weight:900}
+.sumrow small{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-top:2px}
 </style>
 </head>
 <body>
@@ -159,6 +187,7 @@ h2 small{font-size:13px;color:var(--mut);font-weight:600}
 <div class="sheet" id="sheet"><div class="grab"></div><h3>Фильтры</h3><div id="fbody"></div></div>
 <div class="sheet-foot" id="sfoot"><button class="btn btn-g" id="freset">Сбросить</button><button class="btn btn-y" id="fapply">Показать</button></div>
 
+<script src="cdek_zones.js?v=1"></script>
 <script>
 const MANAGER='ffs_mngr';
 const RUB=28.8184; // курс Сбербанка: 100 BYN = 2881,84 ₽ (1 нояб. 2026). Цена в ₽ считается, если не указана вручную
@@ -308,6 +337,86 @@ function fitBox(p){if(!FIT_ON)return'';if(!hasFit())return `<div style="font-siz
  const v=d===0?'<span class="ok">✅ Этот размер тебе подходит</span>':d===1?'<span class="warn">Будет посвободнее, чем обычно</span>':d>1?'<span class="warn">⚠️ Скорее всего будет велика</span>':d===-1?'<span class="warn">⚠️ Будет в обтяжку или мала</span>':d<-1?'<span class="warn">❌ Скорее всего будет мала</span>':'';
  return `<div class="myfit">Твой рост ${PROF.h||'—'} см, вес ${PROF.w||'—'} кг <a href="#" id="fitedit">изменить</a><br>Тебе подойдёт: <b>${r}</b>${p.version==='Игровая'?' (с учётом плотной посадки игровой версии)':''}<br>${v}</div>`}
 
+// ---- доставка в корзине ТОЛЬКО для «Джерси в наличии» ----
+const isInStockJersey=p=>!!(p&&p.cat==='jersey'&&p.stock==='В наличии');
+const hasInStockJersey=r=>r.some(x=>isInStockJersey(x.p));
+const itemQty=c=>Math.max(1,Number(c&&(c.quantity??c.qty))||1);
+const totalQtyOf=r=>r.reduce((a,x)=>a+itemQty(x.c),0);
+const JD=()=>window.JERSEY_DELIVERY_CONFIG||{minskByn:0,belarusByn:7,cdekFallbackMinRub:600,freeQtyThreshold:2,zones:{1:{name:'Москва и Московская область',rub:550,freeFrom2:true,discountFrom2:1},2:{name:'СПб, Центр, Северо-Запад, Юг, Поволжье, Урал',rub:600,freeFrom2:true,discountFrom2:1},3:{name:'Сибирь',rub:750,freeFrom2:false,discountFrom2:.5},4:{name:'Дальний Восток',rub:900,freeFrom2:false,discountFrom2:.5}}};
+function getJdlv(){if(!PROF.jdlv||typeof PROF.jdlv!=='object')PROF.jdlv={method:'minsk',byShip:'Европочта',city:'',matchedName:'',zone:null,custom:false};if(!['minsk','by','ru'].includes(PROF.jdlv.method))PROF.jdlv.method='minsk';if(!['Европочта','Белпочта'].includes(PROF.jdlv.byShip))PROF.jdlv.byShip='Европочта';return PROF.jdlv}
+function cdekZoneCost(zone,qty){const cfg=JD(),z=cfg.zones&&cfg.zones[zone];if(!z)return null;const multi=qty>=cfg.freeQtyThreshold;let rb=z.rub,free=false,disc=false;if(multi){if(z.freeFrom2){rb=0;free=true}else if(z.discountFrom2&&z.discountFrom2<1){rb=Math.round(z.rub*z.discountFrom2);disc=true}}return{rub:rb,byn:rb?Math.round(rb/RUB):0,free,disc,baseRub:z.rub,zoneName:z.name}}
+function calcJerseyDelivery(r){const cfg=JD(),j=getJdlv(),qty=totalQtyOf(r),multi=qty>=cfg.freeQtyThreshold;
+ const goodsByn=r.reduce((a,x)=>a+itemByn(x.p,x.c.dlv)*itemQty(x.c),0);
+ const goodsRub=r.reduce((a,x)=>a+itemRub(x.p,x.c.dlv)*itemQty(x.c),0);
+ const ask=r.some(x=>!x.p.byn);
+ const byBaseByn=cfg.belarusByn,byBaseRub=Math.round(byBaseByn*RUB);
+ const rawCity=String(j.city||'').trim();
+ const dispCity=(j.zone&&!j.custom&&j.matchedName)?j.matchedName:rawCity;
+ let methodTitle='',dlvByn=0,dlvRub=0,known=true,free=false,disc=false,needsCity=false,dlvText='';
+ if(j.method==='minsk'){methodTitle='Минск (самовывоз)';dlvByn=0;dlvRub=0;free=true;dlvText='Бесплатно (0 BYN / 0 ₽)'}
+ else if(j.method==='by'){methodTitle='Беларусь (Европочта / Белпочта)';if(multi){dlvByn=0;dlvRub=0;free=true;dlvText='Бесплатно (0 BYN / 0 ₽)'}else{dlvByn=byBaseByn;dlvRub=byBaseRub;dlvText=`${dlvByn} BYN / ${dlvRub.toLocaleString('ru')} ₽`}}
+ else{methodTitle='Россия (СДЭК, ПВЗ)';if(!rawCity){needsCity=true;known=false;dlvByn=null;dlvRub=null;dlvText='укажите город'}else if(j.zone&&!j.custom){const zc=cdekZoneCost(j.zone,qty);dlvByn=zc.byn;dlvRub=zc.rub;known=true;free=zc.free;disc=zc.disc;dlvText=zc.free?'Бесплатно (0 BYN / 0 ₽)':`${zc.byn} BYN / ${zc.rub.toLocaleString('ru')} ₽${zc.disc?' (скидка 50%)':''}`}else{known=false;dlvByn=null;dlvRub=null;dlvText=`уточнит менеджер (от ${cfg.cdekFallbackMinRub} ₽)`}}
+ const totalByn=known?goodsByn+dlvByn:goodsByn;
+ const totalRub=known?goodsRub+dlvRub:goodsRub;
+ return{qty,multi,goodsByn,goodsRub,ask,method:j.method,byShip:j.byShip,city:dispCity,rawCity,zone:j.zone,custom:!!j.custom,methodTitle,dlvByn,dlvRub,known,free,disc,needsCity,dlvText,totalByn,totalRub,byBaseByn,byBaseRub}}
+function jdlvSummaryHtml(c){const cfg=JD();
+ const goodsStr=c.goodsByn?`${c.goodsByn} BYN / ${c.goodsRub.toLocaleString('ru')} ₽${c.ask?' + по запросу':''}`:'Цена по запросу';
+ const totStr=c.goodsByn?`${c.totalByn} BYN / ${c.totalRub.toLocaleString('ru')} ₽${c.ask?' + по запросу':''}`:'—';
+ const totNote=!c.known?(c.needsCity?'<small>+ доставка СДЭК (укажите город)</small>':`<small>+ доставка (уточнит менеджер, от ${cfg.cdekFallbackMinRub} ₽)</small>`):'';
+ return `<div class="sumrow"><span>Товары (${c.qty} шт.)</span><b>${goodsStr}</b></div>
+  <div class="sumrow"><span>Доставка</span><b class="${c.free?'free':''}">${esc(c.dlvText)}</b></div>
+  <div class="sumrow big"><span>Итого</span><b>${totStr}${totNote}</b></div>`}
+function cdekDropdownHtml(query,qty){const cfg=JD();const list=window.cdekSearch?window.cdekSearch(query,10):[];
+ const rows=list.map(item=>{const zc=cdekZoneCost(item.zone,qty);
+  const pr=zc.free?'<em class="free">Бесплатно</em>':`<em>${zc.rub.toLocaleString('ru')} ₽${zc.disc?' (−50%)':''}</em>`;
+  const subTxt=item.kind==='r'?'Регион · Зона '+item.zone:`${item.sub} · Зона ${item.zone}`;
+  return `<button type="button" class="cdek-opt" data-cdek-pick="${esc(item.name)}" data-cdek-zone="${item.zone}"><span><b>${esc(item.name)}</b><small>${esc(subTxt)}</small></span>${pr}</button>`}).join('');
+ const other=`<button type="button" class="cdek-opt cdek-other" data-cdek-other="1"><span><b>Другой город РФ (менеджер уточнит тариф, от ${cfg.cdekFallbackMinRub} ₽)</b><small>Введи название своего города вручную</small></span></button>`;
+ return rows+other}
+function cdekStatusHtml(c){const cfg=JD();
+ if(c.needsCity)return 'Начни вводить город или область и выбери из списка';
+ if(c.zone&&!c.custom){const zc=cdekZoneCost(c.zone,c.qty);return `Выбрано: <b>${esc(c.city)}</b> (Зона ${c.zone}${zc.free?' · бесплатно от 2 шт.':zc.disc?' · скидка 50% от 2 шт.':''})`}
+ return `Введён город: <b>${esc(c.city)}</b> — тариф уточнит менеджер (от ${cfg.cdekFallbackMinRub} ₽)`}
+function jdlvWidgetHtml(r,opts={}){const c=calcJerseyDelivery(r),cfg=JD();
+ const bySub=c.multi?'Бесплатно (от 2 вещей)':`${c.byBaseByn} BYN / ${c.byBaseRub.toLocaleString('ru')} ₽`;
+ const ruSub=c.method==='ru'&&!c.needsCity?(c.free?'Бесплатно (от 2 вещей)':c.dlvText):'Расчёт по городу или области';
+ const hint=c.qty===1?'<div class="jdlv-hint promo">Добавь ещё 1 вещь — доставка будет бесплатной 🎁</div>':`<div class="jdlv-hint">🎁 В корзине ${c.qty} шт.: Минск, Беларусь и РФ (зоны 1–2) — бесплатно, Сибирь и ДВ — скидка 50%</div>`;
+ return `<div class="box" id="jdlv_box"><h4>Доставка</h4>${hint}
+  <div class="dlvpick" style="margin:0">
+   <button type="button" class="dlvopt ${c.method==='minsk'?'on':''}" data-jdlv="minsk"><span>📍 Минск (самовывоз)<small>0 BYN / 0 ₽</small></span><span class="rd"></span></button>
+   <button type="button" class="dlvopt ${c.method==='by'?'on':''}" data-jdlv="by"><span>🇧🇾 Беларусь (Европочта / Белпочта)<small>${bySub}</small></span><span class="rd"></span></button>
+   <button type="button" class="dlvopt ${c.method==='ru'?'on':''}" data-jdlv="ru"><span>🇷🇺 Россия (СДЭК, ПВЗ)<small id="jdlv_rusub">${esc(ruSub)}</small></span><span class="rd"></span></button>
+  </div>
+  ${c.method==='by'&&opts.showByShip?`<div style="margin-top:10px"><p style="font-size:12.5px;color:var(--mut);font-weight:700;margin-bottom:6px">Служба доставки по РБ</p><div class="opts">${['Европочта','Белпочта'].map(s=>`<button type="button" class="chip ${c.byShip===s?'on':''}" data-byship="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`:''}
+  ${c.method==='ru'?`<div class="cdek-wrap" id="cdek_wrap"><input id="cdek_q" class="cdek-in" type="text" autocomplete="off" placeholder="Введите ваш город или область" value="${esc(c.rawCity)}"><div class="cdek-err hidden" id="cdek_err"></div><div class="cdek-sel" id="cdek_sel">${cdekStatusHtml(c)}</div><div class="cdek-dd hidden" id="cdek_dd"></div></div>`:''}
+ </div>
+ <div class="box" id="jdlv_sum">${jdlvSummaryHtml(c)}</div>`}
+function bindJdlvWidget(r,rerender){const box=$('#jdlv_box');if(!box)return;const j=getJdlv();
+ box.querySelectorAll('[data-jdlv]').forEach(b=>b.onclick=()=>{j.method=b.dataset.jdlv;save();const y=window.scrollY;rerender();window.scrollTo(0,y)});
+ box.querySelectorAll('[data-byship]').forEach(b=>b.onclick=()=>{j.byShip=b.dataset.byship;save();const y=window.scrollY;rerender();window.scrollTo(0,y)});
+ const inp=$('#cdek_q'),dd=$('#cdek_dd'),sel=$('#cdek_sel'),err=$('#cdek_err'),sum=$('#jdlv_sum'),rsub=$('#jdlv_rusub');
+ if(!inp||!dd)return;
+ const refreshUi=()=>{const c=calcJerseyDelivery(r);if(sum)sum.innerHTML=jdlvSummaryHtml(c);if(sel)sel.innerHTML=cdekStatusHtml(c);if(rsub)rsub.textContent=c.needsCity?'Расчёт по городу или области':(c.free?'Бесплатно (от 2 вещей)':c.dlvText)};
+ const openDd=()=>{dd.innerHTML=cdekDropdownHtml(inp.value,totalQtyOf(r));dd.classList.remove('hidden')};
+ inp.onfocus=openDd;
+ inp.onclick=openDd;
+ inp.oninput=()=>{const v=inp.value.trim();inp.classList.remove('err');if(err){err.classList.add('hidden');err.textContent=''}
+  j.city=v;const exact=v&&window.cdekFindExact?window.cdekFindExact(v):null;
+  if(exact){j.zone=exact.zone;j.matchedName=exact.name;j.custom=false}else if(v){j.zone=null;j.matchedName='';j.custom=true}else{j.zone=null;j.matchedName='';j.custom=false}
+  openDd();refreshUi()};
+ inp.onblur=()=>save();
+ dd.onclick=e=>{const pk=e.target.closest('[data-cdek-pick]');if(pk){j.city=pk.dataset.cdekPick;j.matchedName=pk.dataset.cdekPick;j.zone=+pk.dataset.cdekZone;j.custom=false;inp.value=j.city;inp.classList.remove('err');if(err){err.classList.add('hidden');err.textContent=''}dd.classList.add('hidden');save();refreshUi();return}
+  const oth=e.target.closest('[data-cdek-other]');if(oth){j.custom=true;j.zone=null;j.matchedName='';j.city=inp.value.trim();dd.classList.add('hidden');save();refreshUi();if(!j.city){inp.focus();if(sel)sel.innerHTML='Введи название своего города РФ в поле выше — менеджер уточнит тариф (от '+JD().cdekFallbackMinRub+' ₽)'}}};
+ if(window._cdekOutside)document.removeEventListener('click',window._cdekOutside);
+ window._cdekOutside=e=>{const w=$('#cdek_wrap'),d=$('#cdek_dd');if(w&&d&&!w.contains(e.target))d.classList.add('hidden')};
+ document.addEventListener('click',window._cdekOutside)}
+function validateJdlv(r){const c=calcJerseyDelivery(r);if(!c.needsCity)return true;
+ const inp=$('#cdek_q'),err=$('#cdek_err');
+ if(inp){inp.classList.add('err');inp.scrollIntoView({behavior:'smooth',block:'center'});inp.focus()}
+ if(err){err.textContent='Укажите город или область для расчёта доставки СДЭК';err.classList.remove('hidden')}
+ toast('Укажите город для доставки СДЭК');return false}
+function syncJdlvToProf(){const j=getJdlv();if(j.method==='minsk'){PROF.country='by';PROF.ship='Минск (самовывоз)';if(!PROF.city)PROF.city='Минск'}else if(j.method==='by'){PROF.country='by';PROF.ship=j.byShip||'Европочта'}else{PROF.country='ru';PROF.ship='СДЭК (ПВЗ)';if(j.city)PROF.city=j.city}}
+
 // ---- оформление заказа ----
 const COUNTRIES=[['by','🇧🇾 Беларусь'],['ru','🇷🇺 Россия'],['kz','🇰🇿 Казахстан'],['other','🌍 Другая']];
 const SHIPS={by:['Европочта','Белпочта'],ru:['СДЭК'],kz:['Уточнить у менеджера'],other:['Уточнить у менеджера']};
@@ -320,6 +429,43 @@ function totalFor(r,ct){const q=r.filter(x=>itemByn(x.p,x.c.dlv));if(!q.length)r
  if(ct==='ru')return sum(x=>itemRub(x.p,x.c.dlv))+' ₽';if(ct==='kz'&&q.every(x=>x.c.dlv!=='express'&&kzt(x.p)))return sum(x=>kzt(x.p))+' ₸';if(ct==='by')return sum(x=>itemByn(x.p,x.c.dlv))+' BYN';return `${sum(x=>itemByn(x.p,x.c.dlv))} BYN / ${sum(x=>itemRub(x.p,x.c.dlv))} ₽`}
 function readForm(){FIELDS.forEach(([k])=>{const e=$('#f_'+k);if(e)PROF[k]=e.value.trim()})}
 function checkoutView(){const r=coItems();if(!r.length){view.innerHTML=`<div class="empty"><b>Нечего оформлять</b>Добавь товары в корзину</div>`;return}
+ if(hasInStockJersey(r)){
+  const calc=calcJerseyDelivery(r),ct=calc.method==='ru'?'ru':'by';
+  const payList=ct==='by'&&r.some(x=>x.p.ship==='warehouse'||x.p.stock==='Под заказ'||hasExpress(x.p))?['Перевод с карты любого банка','Криптовалюта']:PAYS[ct];
+  if(!payList.includes(PROF.pay))PROF.pay=payList[0];
+  const chips=(list,key)=>list.map(v=>`<button class="chip ${PROF[key]===v?'on':''}" data-set="${key}" data-val="${esc(v)}">${esc(v)}</button>`).join('');
+  const showFields=FIELDS.filter(([k])=>!(calc.method==='ru'&&k==='city')&&!(calc.method==='minsk'&&k==='city'));
+  const itemLine=(x,i)=>`${i+1}. ${x.p.title}, размер ${x.c.size}${itemQty(x.c)>1?`, ${itemQty(x.c)} шт.`:''}${hasExpress(x.p)?`, тариф: ${dlvShort(x.c.dlv)} (${x.c.dlv==='express'?'4–10 дн.':'18–35 дн.'})`:''} — ${priceFor(x.p,'',x.c.dlv)}`;
+  view.innerHTML=r.map(({c,p})=>`<div class="cl"><div class="im">${p.photos&&p.photos.length?`<img ${isrc(p.photos[0])} alt="">`:shirt(p)}</div><div class="tx"><b>${esc(p.title)}</b><span>Размер: ${esc(c.size)}${itemQty(c)>1?` · ${itemQty(c)} шт.`:''}${hasExpress(p)?` · ${dlvLabel(c.dlv)}`:''}</span><i>${priceFor(p,'',c.dlv)}</i></div></div>`).join('')+
+   jdlvWidgetHtml(r,{showByShip:true})+
+   `<div class="box form"><p class="lb">Оплата</p><div class="opts">${chips(payList,'pay')+(ct==='by'&&PROF.pay==='Перевод с карты любого банка'?`<div style="font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.45">Подойдёт карта любого банка Беларуси: ${BY_BANKS} и др.</div>`:'')}</div>
+   <p class="lb" style="margin-top:18px;color:var(--txt);font-size:14px">Данные для доставки <span style="color:var(--mut);font-weight:500">(необязательно)</span></p>${showFields.map(([k,t,ph,ty])=>`<p class="lb">${t}</p>${ty==='area'?`<textarea id="f_${k}" placeholder="${ph}">${esc(PROF[k]||'')}</textarea>`:`<input id="f_${k}" type="${ty==='tel'?'tel':'text'}" placeholder="${ph}" value="${esc(PROF[k]||'')}">`}`).join('')}</div>
+   <div style="font-size:12.5px;color:var(--mut);line-height:1.5;margin:12px 2px 0">Менеджер проверит наличие и подтвердит заказ.<br>🔒 Данные не сохраняются на сайте: они просто попадут в сообщение менеджеру, и ты сам решишь, отправлять его или нет.</div>
+   <div style="height:150px"></div><div class="fixed"><button class="btn btn-y" id="send">Отправить заказ менеджеру</button><button class="btn btn-g" id="justwrite" style="width:100%;margin-top:8px">Написать менеджеру</button></div>`;
+  bindJdlvWidget(r,()=>{readForm();checkoutView()});
+  $('#justwrite').onclick=()=>{const msg='Здравствуйте! Интересует:\n'+r.map((x,i)=>itemLine(x,i)).join('\n');openTg(`https://t.me/${MANAGER}?text=${encodeURIComponent(msg)}`)};
+  view.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{readForm();PROF[b.dataset.set]=b.dataset.val;save();const y=window.scrollY;checkoutView();window.scrollTo(0,y)});
+  view.querySelectorAll('.form input,.form textarea').forEach(i=>i.onchange=()=>{readForm();save()});
+  $('#send').onclick=()=>{readForm();if(!validateJdlv(r))return;syncJdlvToProf();save();
+   const c2=calcJerseyDelivery(r),cfg=JD();
+   const shipStr=c2.method==='by'?`${c2.methodTitle} — ${c2.byShip}`:c2.methodTitle;
+   const cityLine=c2.method==='ru'?`\nГород / область: ${c2.city}${c2.zone&&!c2.custom?` (Зона ${c2.zone})`:' (тариф уточнить)'}`:(c2.method==='by'&&PROF.city?`\nГород: ${PROF.city}`:'');
+   const goodsLine=c2.goodsByn?`\nТовары (${c2.qty} шт.): ${c2.goodsByn} BYN / ${c2.goodsRub.toLocaleString('ru')} ₽`:'';
+   const totalLine=c2.goodsByn?(c2.known?`\nИтого: ${c2.totalByn} BYN / ${c2.totalRub.toLocaleString('ru')} ₽`:`\nИтого: ${c2.goodsByn} BYN / ${c2.goodsRub.toLocaleString('ru')} ₽ + доставка (уточнит менеджер, от ${cfg.cdekFallbackMinRub} ₽)`):'';
+   const msg='Здравствуйте! Хочу заказать:\n'+r.map((x,i)=>itemLine(x,i)).join('\n')+
+    goodsLine+
+    `\nСпособ доставки: ${shipStr}`+
+    cityLine+
+    `\nСтоимость доставки: ${c2.dlvText}`+
+    totalLine+
+    (PROF.addr?`\nАдрес / отделение: ${PROF.addr}`:'')+
+    (PROF.name?`\nПолучатель: ${PROF.name}`:'')+
+    (PROF.phone?`\nТелефон: ${PROF.phone}`:'')+
+    `\nОплата: ${PROF.pay}`+
+    (PROF.tgnick?`\nTelegram: ${PROF.tgnick}`:'')+
+    (PROF.comment?`\nКомментарий: ${PROF.comment}`:'');
+   r.forEach(x=>track('order',x.p));openTg(`https://t.me/${MANAGER}?text=${encodeURIComponent(msg)}`)};
+  return}
  const ct=PROF.country||'';if(ct&&!SHIPS[ct].includes(PROF.ship))PROF.ship=SHIPS[ct][0];const payList=c=>c==='by'&&r.some(x=>x.p.ship==='warehouse'||x.p.stock==='Под заказ'||hasExpress(x.p))?['Перевод с карты любого банка','Криптовалюта']:PAYS[c];
  if(ct&&!payList(ct).includes(PROF.pay))PROF.pay=payList(ct)[0];
  const chips=(list,key)=>list.map(v=>`<button class="chip ${PROF[key]===v?'on':''}" data-set="${key}" data-val="${esc(v)}">${esc(v)}</button>`).join('');
@@ -368,8 +514,17 @@ function favView(){const r=FAV.map(id=>P.find(p=>p.id===id)).filter(Boolean);
  view.innerHTML=r.length?`<div class="count">${r.length} шт.</div><div class="grid">${r.map(card).join('')}</div>`:`<div class="empty"><b>Пока пусто</b>Нажми 🤍 на товаре, чтобы сохранить его сюда</div>`}
 function cartView(){const r=CART.map(c=>({c,p:P.find(p=>p.id===c.id)})).filter(x=>x.p);
  if(!r.length){view.innerHTML=`<div class="empty"><b>Корзина пуста</b>Добавь товары кнопкой «В корзину»</div>`;return}
+ const itemsHtml=r.map(({c,p})=>{const exp=hasExpress(p),cb=itemByn(p,c.dlv),cr=itemRub(p,c.dlv),kz=c.dlv!=='express'?kzt(p):0,q=itemQty(c);return`<div class="cl"><button class="im" data-id="${p.id}">${p.photos&&p.photos.length?`<img ${isrc(p.photos[0])} alt="">`:shirt(p)}</button><div class="tx"><b>${esc(p.title)}</b><span>Размер: ${esc(c.size)}${q>1?` · ${q} шт.`:''}${p.auth==='original'?' · Оригинал':''}${exp?` · ${dlvShort(c.dlv)}`:''}</span>${exp?`<div class="cdlv"><button class="${c.dlv!=='express'?'on':''}" data-cdlv="${p.id}" data-val="standard">Стандарт (18–35 дн.)</button><button class="${c.dlv==='express'?'on':''}" data-cdlv="${p.id}" data-val="express">⚡ Экспресс (4–10 дн.)</button></div>`:''}<i>${cb?`${cb} BYN / ${cr.toLocaleString('ru')} ₽${kz?` / ${kz.toLocaleString('ru')} ₸`:''}`:'Цена по запросу'}</i></div><button class="rm" data-rm="${p.id}">✕</button></div>`}).join('');
+ if(hasInStockJersey(r)){
+  const qty=totalQtyOf(r);
+  view.innerHTML=itemsHtml+jdlvWidgetHtml(r)+
+   `<div style="font-size:13px;color:var(--mut);margin:10px 2px 0">Дальше укажешь контакты — менеджеру уйдёт готовый заказ с выбранной доставкой.</div>
+   <div style="height:90px"></div><div class="fixed"><button class="btn btn-y" id="checkout">Оформить заказ · ${qty} шт.</button></div>`;
+  bindJdlvWidget(r,cartView);
+  $('#checkout').onclick=()=>{if(!validateJdlv(r))return;syncJdlvToProf();save();go('checkout',{buy:null})};
+  return}
  const byn=r.reduce((a,x)=>a+itemByn(x.p,x.c.dlv),0),rb=r.reduce((a,x)=>a+itemRub(x.p,x.c.dlv),0),ask=r.some(x=>!x.p.byn);
- view.innerHTML=r.map(({c,p})=>{const exp=hasExpress(p),cb=itemByn(p,c.dlv),cr=itemRub(p,c.dlv),kz=c.dlv!=='express'?kzt(p):0;return`<div class="cl"><button class="im" data-id="${p.id}">${p.photos&&p.photos.length?`<img ${isrc(p.photos[0])} alt="">`:shirt(p)}</button><div class="tx"><b>${esc(p.title)}</b><span>Размер: ${esc(c.size)}${p.auth==='original'?' · Оригинал':''}${exp?` · ${dlvShort(c.dlv)}`:''}</span>${exp?`<div class="cdlv"><button class="${c.dlv!=='express'?'on':''}" data-cdlv="${p.id}" data-val="standard">Стандарт (18–35 дн.)</button><button class="${c.dlv==='express'?'on':''}" data-cdlv="${p.id}" data-val="express">⚡ Экспресс (4–10 дн.)</button></div>`:''}<i>${cb?`${cb} BYN / ${cr.toLocaleString('ru')} ₽${kz?` / ${kz.toLocaleString('ru')} ₸`:''}`:'Цена по запросу'}</i></div><button class="rm" data-rm="${p.id}">✕</button></div>`}).join('')+
+ view.innerHTML=itemsHtml+
  `<div class="box"><div class="total"><span>Итого, ${r.length} шт.</span><b>${byn?`${byn} BYN`:'—'}</b></div>${byn?`<div class="total" style="margin-top:0"><span></span><span>${rb.toLocaleString('ru')} ₽${ask?' + товары с ценой по запросу':''}</span></div>`:''}<div style="font-size:13px;color:var(--mut);margin-top:6px">Дальше укажешь страну, город и контакты — менеджеру уйдёт готовый заказ одним сообщением.</div></div>
  <div style="height:90px"></div><div class="fixed"><button class="btn btn-y" id="checkout">Оформить заказ · ${r.length} шт.</button></div>`;
  $('#checkout').onclick=()=>go('checkout',{buy:null})}
