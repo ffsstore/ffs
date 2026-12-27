@@ -3522,26 +3522,6 @@
   ]
  },
  {
-  "id": 41,
-  "cat": "jersey",
-  "auth": "replica",
-  "title": "Арсенал 26/27 домашняя · игровая",
-  "club": "Арсенал",
-  "league": "АПЛ",
-  "era": "Современные",
-  "named": "Без фамилии",
-  "sleeve": "Короткий",
-  "version": "Игровая",
-  "size": "M",
-  "byn": 40,
-  "rub": 1290,
-  "stock": "В наличии",
-  "photos": [
-   "img/ars2627_1_w.jpg",
-   "img/ars2627_2_w.jpg"
-  ]
- },
- {
   "id": 40,
   "cat": "jersey",
   "auth": "replica",
