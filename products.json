@@ -3522,26 +3522,6 @@
   ]
  },
  {
-  "id": 42,
-  "cat": "jersey",
-  "auth": "replica",
-  "title": "Ювентус 14/15 домашняя Тевес 10",
-  "club": "Ювентус",
-  "league": "Серия А",
-  "era": "Ретро",
-  "named": "С фамилией",
-  "sleeve": "Короткий",
-  "version": "Фанатская",
-  "size": "L",
-  "byn": 70,
-  "rub": 2090,
-  "stock": "В наличии",
-  "photos": [
-   "img/juv1415_1_w.jpg",
-   "img/juv1415_2_w.jpg"
-  ]
- },
- {
   "id": 41,
   "cat": "jersey",
   "auth": "replica",
