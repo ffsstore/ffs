@@ -3478,26 +3478,6 @@
   ]
  },
  {
-  "id": 46,
-  "cat": "jersey",
-  "auth": "replica",
-  "title": "Интер 19/20 гостевая",
-  "club": "Интер",
-  "league": "Серия А",
-  "era": "Ретро",
-  "named": "Без фамилии",
-  "sleeve": "Короткий",
-  "version": "Фанатская",
-  "size": "M",
-  "byn": 60,
-  "rub": 1590,
-  "stock": "В наличии",
-  "photos": [
-   "img/int1920_1_w.jpg",
-   "img/int1920_2_w.jpg"
-  ]
- },
- {
   "id": 45,
   "cat": "jersey",
   "auth": "replica",
