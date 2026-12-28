@@ -3478,30 +3478,6 @@
   ]
  },
  {
-  "id": 44,
-  "cat": "boots",
-  "auth": "original",
-  "title": "Nike Phantom GT2 Elite FG · Qatar (золото/чёрные)",
-  "brand": "Nike",
-  "model": "Phantom GT2 Elite",
-  "size": "42.5 (27 см)",
-  "surface": "FG (натуральный газон)",
-  "state": "Б/у",
-  "byn": 360,
-  "rub": 11490,
-  "stock": "В наличии",
-  "note": "Б/у, следы носки на подошве. В комплекте фирменный мешок Nike",
-  "photos": [
-   "img/gt2b_1.jpg",
-   "img/gt2b_2.jpg",
-   "img/gt2b_3.jpg",
-   "img/gt2b_4.jpg",
-   "img/gt2b_5.jpg",
-   "img/gt2b_6.jpg"
-  ],
-  "ship": "warehouse"
- },
- {
   "id": 43,
   "cat": "jersey",
   "auth": "replica",
