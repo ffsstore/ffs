@@ -3606,26 +3606,6 @@
   ]
  },
  {
-  "id": 30,
-  "cat": "jersey",
-  "auth": "replica",
-  "title": "Боруссия Дортмунд 11/12 домашняя",
-  "club": "Боруссия Дортмунд",
-  "league": "Бундеслига",
-  "era": "Ретро",
-  "named": "Без фамилии",
-  "sleeve": "Короткий",
-  "version": "Фанатская",
-  "size": "S",
-  "byn": 70,
-  "rub": 2090,
-  "stock": "В наличии",
-  "photos": [
-   "img/bvb1112_1_w.jpg",
-   "img/bvb1112_2_w.jpg"
-  ]
- },
- {
   "id": 29,
   "cat": "jersey",
   "auth": "replica",
