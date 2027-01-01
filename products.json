@@ -3646,26 +3646,6 @@
   ]
  },
  {
-  "id": 28,
-  "cat": "jersey",
-  "auth": "replica",
-  "title": "Челси 23/24 гостевая · игровая",
-  "club": "Челси",
-  "league": "АПЛ",
-  "era": "Современные",
-  "named": "Без фамилии",
-  "sleeve": "Короткий",
-  "version": "Игровая",
-  "size": "M",
-  "byn": 60,
-  "rub": 1890,
-  "stock": "В наличии",
-  "photos": [
-   "img/che2324_1_w.jpg",
-   "img/che2324_2_w.jpg"
-  ]
- },
- {
   "id": 27,
   "cat": "jersey",
   "auth": "replica",
